@@ -230,7 +230,7 @@ _SHELL_SUMMARY = """
 """
 
 
-def wrap_calculator_shell(html, controls_title="Your numbers", chart_title="Year-1 cost"):
+def wrap_calculator_shell(html, controls_title="Your numbers", chart_title="Year-1 cost", extra_cta_html=""):
     """Put a legacy calc-box on the shared workbench. Pages that already use it are left in place, aside from the wrapping hero."""
     html = html.replace(
         '<section class="hero">',
@@ -262,6 +262,13 @@ def wrap_calculator_shell(html, controls_title="Your numbers", chart_title="Year
             'class="calc-box editorial-workbench',
             1,
         )
+        result = _SHELL_RESULT
+        if extra_cta_html:
+            result = result.replace(
+                "See pricing &rarr;</a>\n      </div>",
+                "See pricing &rarr;</a>\n        " + extra_cta_html + "\n      </div>",
+                1,
+            )
         wrapped = (
             '<div class="unified-inspector-tray">\n'
             + open_tag
@@ -276,7 +283,7 @@ def wrap_calculator_shell(html, controls_title="Your numbers", chart_title="Year
             + '</div>\n'
             + rest
             + '\n</div>\n'
-            + _SHELL_RESULT
+            + result
             + '\n</div>\n</section>\n</div>\n'
             + _SHELL_SUMMARY
         )
@@ -472,6 +479,7 @@ def render_related_links(rel_path, prefix):
     sign_rel = "pricing/pandadoc-vs-docusign-vs-jotform-sign-year-1-cost/index.html"
     apollo_rel = "pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/index.html"
     jotform_team_rel = "pricing/jotform-multi-user-vs-enterprise-year-1-cost/index.html"
+    jotform_tier_rel = "pricing/jotform-pricing-tier-calculator/index.html"
     # CRM pages show each other first. The Close vs Pipedrive page leads with
     # the seat-bucket and Close vs HubSpot pages, then HubSpot and Gong.
     close_pipedrive_rel = "compare/close-vs-pipedrive-year-1-cost-calculator/index.html"
@@ -560,6 +568,12 @@ def render_related_links(rel_path, prefix):
             "compare/typeform-vs-jotform-response-limit-and-hipaa-cost/index.html",
             sign_rel,
             "compliance/hipaa-baa-and-soc2-pricing-tiers/index.html",
+        ]
+    elif rel_path == jotform_tier_rel:
+        preferred = [
+            "compare/typeform-vs-jotform-response-limit-and-hipaa-cost/index.html",
+            sign_rel,
+            "guides/jotform-wix-app-setup-and-pricing-guide/index.html",
         ]
     elif rel_path == radar_rel:
         preferred = [

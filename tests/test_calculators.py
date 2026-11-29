@@ -538,6 +538,18 @@ class TestSaaSBillCalculators(unittest.TestCase):
         self.assertIn('"FAQPage"', html)
         self.assertIn("/go/whop", html)
         self.assertNotIn("whop.com/sell?a=", html)
+        result = html.split('id="shell-result"', 1)[1].split("</section>", 1)[0]
+        self.assertIn('href="#comparison"', result)
+        self.assertIn("See pricing", result)
+        self.assertIn('href="/go/whop"', result)
+        self.assertIn("See Whop pricing", result)
+        self.assertIn('rel="sponsored nofollow noopener"', result)
+        self.assertIn("ctaHref: low.url", html)
+        self.assertIn("Start selling on Whop", html)
+        self.assertIn("0.5% disputes, Whop currency conversion and Radar on, US bank payout", html)
+        self.assertIn("$5,379 a month on Whop", html)
+        self.assertIn("$5,845", html)
+        self.assertIn("Whop currency conversion on", html)
         self.assertIn("Verified source", html)
         self.assertIn('itemprop="dateModified"', html)
         self.assertIn("byline-bar", html)
@@ -1064,7 +1076,8 @@ class TestSaaSBillCalculators(unittest.TestCase):
             html = f.read()
         for required_token in [
             "#JotformPartner",
-            "https://www.jotform.com/?partner=eriben02",
+            "/go/jotform-pricing",
+            'rel="sponsored nofollow noopener"',
             "https://www.wix.com/app-market/web-solution/jotform",
             "https://info149840.wixsite.com/my-site-1",
             "https://form.jotform.com/262996430206056",
@@ -1081,15 +1094,60 @@ class TestSaaSBillCalculators(unittest.TestCase):
             "/pricing/jotform-pricing-tier-calculator/",
         ]:
             self.assertIn(required_token, html, f"Missing '{required_token}' in {guide_rel}")
+        self.assertRegex(html, r"/go/jotform(?!-pricing)")
+        self.assertNotIn("partner=eriben02", html)
+        self.assertNotIn("https://www.jotform.com/pricing/?partner=", html)
         for bad in ["—", "&mdash;", "SaaSTruth", "Erik", "Bengtsson"]:
             self.assertNotIn(bad, html, f"Forbidden token '{bad}' in {guide_rel}")
 
         with open(os.path.join(PUBLIC_DIR, calc_rel), encoding="utf-8") as f:
             calc_html = f.read()
-        self.assertIn("https://www.jotform.com/?partner=eriben02", calc_html)
+        self.assertIn("/go/jotform-pricing", calc_html)
+        self.assertRegex(calc_html, r"/go/jotform(?!-pricing)")
+        self.assertNotIn("partner=eriben02", calc_html)
+        self.assertIn('href="https://www.jotform.com/pricing/"', calc_html)
         self.assertIn("/guides/jotform-wix-app-setup-and-pricing-guide/", calc_html)
+        grid = re.search(r'class="related-calc-grid">(.*?)</div>\s*<details', calc_html, re.S)
+        self.assertIsNotNone(grid)
+        cards = grid.group(1)
+        self.assertIn("typeform-vs-jotform-response-limit-and-hipaa-cost/", cards)
+        self.assertIn("pandadoc-vs-docusign-vs-jotform-sign-year-1-cost/", cards)
+        self.assertIn("jotform-wix-app-setup-and-pricing-guide/", cards)
+        self.assertNotIn("hubspot-true-cost-and-onboarding-fees/", cards)
+        self.assertNotIn("close-crm-vs-hubspot", cards)
         for bad in ["—", "&mdash;", "SaaSTruth", "Erik", "Bengtsson"]:
             self.assertNotIn(bad, calc_html, f"Forbidden token '{bad}' in {calc_rel}")
+
+        with open(os.path.join(DATA_DIR, "affiliate_links.json"), encoding="utf-8") as f:
+            jotform = json.load(f)["jotform"]
+        self.assertEqual(jotform["custom_links"]["pricing_go"], "/go/jotform-pricing")
+        self.assertEqual(
+            jotform["custom_links"]["pricing"],
+            "https://www.jotform.com/pricing/?partner=saasbill",
+        )
+        pricing_go = os.path.join(PUBLIC_DIR, "go", "jotform-pricing", "index.html")
+        hipaa_go = os.path.join(PUBLIC_DIR, "go", "jotform", "index.html")
+        with open(pricing_go, encoding="utf-8") as f:
+            pricing_html = f.read()
+        with open(hipaa_go, encoding="utf-8") as f:
+            hipaa_html = f.read()
+        with open(os.path.join(BASE_DIR, "go", "jotform-pricing", "index.html"), encoding="utf-8") as f:
+            self.assertEqual(pricing_html, f.read())
+        self.assertIn('content="0;url=https://www.jotform.com/pricing/?partner=saasbill"', pricing_html)
+        self.assertIn('location.replace("https://www.jotform.com/pricing/?partner=saasbill")', pricing_html)
+        self.assertIn('rel="sponsored nofollow"', pricing_html)
+        self.assertIn('<meta name="robots" content="noindex,nofollow">', pricing_html)
+        self.assertIn("https://www.jotform.com/hipaa/pricing/?partner=saasbill", hipaa_html)
+        self.assertNotIn("/go/jotform-pricing", hipaa_html)
+        for hipaa_rel in (
+            "compare/typeform-vs-jotform-response-limit-and-hipaa-cost/index.html",
+            "pricing/docusign-envelope-allowance-and-api-overage-calculator/index.html",
+            "pricing/jotform-multi-user-vs-enterprise-year-1-cost/index.html",
+        ):
+            with open(os.path.join(PUBLIC_DIR, hipaa_rel), encoding="utf-8") as f:
+                hipaa_page = f.read()
+            self.assertIn('href="/go/jotform"', hipaa_page, hipaa_rel)
+            self.assertNotIn("/go/jotform-pricing", hipaa_page, hipaa_rel)
 
 
 

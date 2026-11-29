@@ -5,11 +5,17 @@ Builds:
 2. /pricing/jotform-pricing-tier-calculator/index.html
    (Interactive 2026 Jotform Starter, Bronze, Silver & Gold HIPAA pricing calculator)
 """
+import os
+import shutil
+
 from layout import render_page, SITE_ORIGIN, wrap_calculator_shell
 
-JOTFORM_PARTNER_URL = "https://www.jotform.com/?partner=eriben02"
-JOTFORM_PRICING_PARTNER_URL = "https://www.jotform.com/pricing/?partner=eriben02"
-JOTFORM_HIPAA_PARTNER_URL = "/go/jotform"
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+# Paid and free signup clicks on these two pages go through /go/jotform-pricing
+# (partner id saasbill, pricing page). HIPAA Gold stays on /go/jotform.
+JOTFORM_PRICING_GO = "/go/jotform-pricing"
+JOTFORM_HIPAA_GO = "/go/jotform"
+JOTFORM_REL = "sponsored nofollow noopener"
 WIX_APP_MARKET_URL = "https://www.wix.com/app-market/web-solution/jotform"
 LIVE_WIX_DEMO_URL = "https://info149840.wixsite.com/my-site-1"
 LIVE_JOTFORM_URL = "https://form.jotform.com/262996430206056"
@@ -30,7 +36,7 @@ def build_jotform_wix_guide():
   <p class="paid-partnership-note">Paid partnership with Jotform (#JotformPartner). Some links are affiliate links.</p>
 
   <div class="cta-stack" style="flex-direction:row; flex-wrap:wrap; gap:12px; margin-top:18px;">
-    <a class="btn-cta" href="{JOTFORM_PARTNER_URL}" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="hero-primary">Try Jotform Free (5 Forms Included) &rarr;</a>
+    <a class="btn-cta" href="{JOTFORM_PRICING_GO}" target="_blank" rel="{JOTFORM_REL}" data-track="vendor-cta" data-vendor="jotform" data-cta-location="hero-primary">Try Jotform Free (5 Forms Included) &rarr;</a>
     <a class="btn-secondary" href="{WIX_APP_MARKET_URL}" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="hero-wix-market">Open Jotform in Wix App Market &nearr;</a>
     <a class="btn-secondary" href="{LIVE_WIX_DEMO_URL}" target="_blank" rel="noopener">View Our Live Wix Demo Site &nearr;</a>
   </div>
@@ -73,7 +79,7 @@ def build_jotform_wix_guide():
       <span class="guide-step-num">Step 1</span>
       <h3>Build the B2B Custom Quote &amp; Bulk Order Form in Jotform Form Builder</h3>
     </div>
-    <p>Log into <a href="{JOTFORM_PARTNER_URL}" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="step-1">Jotform</a> and click <strong>Create Form &rarr; Start From Scratch</strong> (or choose one of 10,000+ B2B quote templates). For our wholesale inquiry workflow (<a href="{LIVE_JOTFORM_URL}" target="_blank" rel="noopener">form.jotform.com/262996430206056</a>), we added <strong>Company Name</strong>, <strong>Business Email</strong>, <strong>Product Category</strong> (Industrial Hardware &amp; Sensors), <strong>Estimated Order Volume (Units)</strong>, <strong>Target Delivery Timeline</strong>, and <strong>Custom Specifications / Notes</strong>.</p>
+    <p>Log into <a href="{JOTFORM_PRICING_GO}" target="_blank" rel="{JOTFORM_REL}" data-track="vendor-cta" data-vendor="jotform" data-cta-location="step-1">Jotform</a> and click <strong>Create Form &rarr; Start From Scratch</strong> (or choose one of 10,000+ B2B quote templates). For our wholesale inquiry workflow (<a href="{LIVE_JOTFORM_URL}" target="_blank" rel="noopener">form.jotform.com/262996430206056</a>), we added <strong>Company Name</strong>, <strong>Business Email</strong>, <strong>Product Category</strong> (Industrial Hardware &amp; Sensors), <strong>Estimated Order Volume (Units)</strong>, <strong>Target Delivery Timeline</strong>, and <strong>Custom Specifications / Notes</strong>.</p>
     <figure class="guide-figure">
       <img src="../../assets/guides/jotform-wix/step1-jotform-builder.webp" alt="Step 1: Building the B2B Custom Quote and Bulk Order Inquiry form inside Jotform Form Builder" loading="lazy" width="1280" height="742" />
       <figcaption>Step 1: Configuring our B2B Custom Quote &amp; Bulk Order Inquiry form (#262996430206056) inside the Jotform Form Builder.</figcaption>
@@ -145,7 +151,7 @@ def build_jotform_wix_guide():
       <figcaption>Step 5: The completed Wix submission verified inside Jotform Tables with all B2B quote fields structured.</figcaption>
     </figure>
     <div class="cta-stack" style="flex-direction:row; flex-wrap:wrap; gap:12px; margin-top:14px;">
-      <a class="btn-cta" href="{JOTFORM_PARTNER_URL}" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="step-5-cta">Build Your First Wix Form on Jotform Free &rarr;</a>
+      <a class="btn-cta" href="{JOTFORM_PRICING_GO}" target="_blank" rel="{JOTFORM_REL}" data-track="vendor-cta" data-vendor="jotform" data-cta-location="step-5-cta">Build Your First Wix Form on Jotform Free &rarr;</a>
       <a class="btn-secondary" href="{WIX_APP_MARKET_URL}" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="step-5-wix">Get the Jotform Wix App &nearr;</a>
     </div>
   </div>
@@ -228,6 +234,7 @@ function updateJotformWixCalc() {{
   const tfYr = tfMo * 12;
   const savedVsTf = Math.max(0, tfYr - recYr);
   const modeLabel = mode === 'hipaa' ? 'HIPAA BAA required' : (mode === 'annual' ? 'annual billing' : 'monthly billing');
+  const jotformCta = mode === 'hipaa' ? '{JOTFORM_HIPAA_GO}' : '{JOTFORM_PRICING_GO}';
 
   document.getElementById('jw-summary').innerHTML = `
     <div class="summary-card result-card card-lowest">
@@ -236,7 +243,7 @@ function updateJotformWixCalc() {{
       <div class="summary-scenario">Based on ${{vol.toLocaleString('en-US')}} submissions/mo, ${{modeLabel}}</div>
       <div class="summary-breakdown">${{recLimit}} &middot; $0 Wix App installation fee</div>
       <div class="summary-actions" style="margin-top:8px;">
-        <a class="btn-cta" href="{JOTFORM_PARTNER_URL}" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="jw-summary">Start with ${{recTier.split(' (')[0]}} &rarr;</a>
+        <a class="btn-cta" href="${{jotformCta}}" target="_blank" rel="{JOTFORM_REL}" data-track="vendor-cta" data-vendor="jotform" data-cta-location="jw-summary">Start with ${{recTier.split(' (')[0]}} &rarr;</a>
       </div>
     </div>
     <div class="summary-card result-card card-hidden">
@@ -257,7 +264,8 @@ function updateJotformWixCalc() {{
       limits: '5 forms · 100 submissions/mo · 10 payment submissions/mo',
       hidden: 'Includes Jotform badge at bottom of embedded Wix form',
       total: '$0 / yr',
-      url: '{JOTFORM_PARTNER_URL}',
+      url: '{JOTFORM_PRICING_GO}',
+      rel: '{JOTFORM_REL}',
       cta: 'Start Free on Jotform →'
     }},
     {{
@@ -266,7 +274,8 @@ function updateJotformWixCalc() {{
       limits: '25 forms · 1,000 submissions/mo · 100 payment submissions/mo',
       hidden: '$0 onboarding · Removes Jotform branding on Wix',
       total: '$' + ((mode === 'monthly' ? 39 : 34) * 12).toLocaleString('en-US') + ' / yr',
-      url: '{JOTFORM_PRICING_PARTNER_URL}',
+      url: '{JOTFORM_PRICING_GO}',
+      rel: '{JOTFORM_REL}',
       cta: 'View Jotform Bronze →'
     }},
     {{
@@ -275,7 +284,8 @@ function updateJotformWixCalc() {{
       limits: '50 forms · 2,500 submissions/mo · 250 payment submissions/mo',
       hidden: '$0 onboarding · Only $5/mo more than Bronze on annual billing',
       total: '$' + ((mode === 'monthly' ? 49 : 39) * 12).toLocaleString('en-US') + ' / yr',
-      url: '{JOTFORM_PRICING_PARTNER_URL}',
+      url: '{JOTFORM_PRICING_GO}',
+      rel: '{JOTFORM_REL}',
       cta: 'View Jotform Silver →'
     }},
     {{
@@ -284,7 +294,8 @@ function updateJotformWixCalc() {{
       limits: '100 forms · 10,000 submissions/mo · HIPAA features',
       hidden: '$0 onboarding',
       total: '$' + ((mode === 'monthly' ? 129 : 99) * 12).toLocaleString('en-US') + ' / yr',
-      url: '{JOTFORM_HIPAA_PARTNER_URL}',
+      url: '{JOTFORM_HIPAA_GO}',
+      rel: '{JOTFORM_REL}',
       cta: 'View Jotform Gold →'
     }},
     {{
@@ -294,6 +305,7 @@ function updateJotformWixCalc() {{
       hidden: 'Advanced multi-step conditional logic, BAA & PDF workflows require upgrades',
       total: 'Varies by Wix Business plan',
       url: '{WIX_APP_MARKET_URL}',
+      rel: 'nofollow noopener',
       cta: 'Compare in Wix App Market →'
     }}
   ];
@@ -307,10 +319,15 @@ function updateJotformWixCalc() {{
       baseLabel: recLimit,
       hiddenLabel: 'This tier price is the advertised rate',
       bestHtml: '<strong>Recommended:</strong> ' + recTier + ' at $' + recYr.toLocaleString('en-US') + '/yr.',
-      ctaHref: '{JOTFORM_PARTNER_URL}',
+      ctaHref: jotformCta,
       ctaLabel: 'View Jotform pricing',
       ctaVendor: 'jotform'
     }});
+    var shellCta = document.getElementById('shell-cta');
+    if (shellCta && shellCta.getAttribute('href').indexOf('/go/') === 0) {{
+      shellCta.target = '_blank';
+      shellCta.rel = '{JOTFORM_REL}';
+    }}
   }}
   document.getElementById('jw-tbody').innerHTML = tableRows.map(r => `
     <tr>
@@ -319,7 +336,7 @@ function updateJotformWixCalc() {{
       <td data-label="Form & Submission Limits">${{r.limits}}</td>
       <td data-label="Hidden Cost Highlight">${{r.hidden}}</td>
       <td data-label="True Year-1 Cost"><strong>${{r.total}}</strong></td>
-      <td data-label="Official Link"><a class="btn-secondary" href="${{r.url}}" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="jw-table">${{r.cta}}</a></td>
+      <td data-label="Official Link"><a class="btn-secondary" href="${{r.url}}" target="_blank" rel="${{r.rel}}" data-track="vendor-cta" data-vendor="jotform" data-cta-location="jw-table">${{r.cta}}</a></td>
     </tr>
   `).join('');
 }}
@@ -356,6 +373,7 @@ updateJotformWixCalc();
         slug,
         wrap_calculator_shell(body),
         faqs=faqs,
+        published_date="2026-10-30",
         extra_schema={
             "@type": "HowTo",
             "name": "How to Embed a B2B Custom Quote Form on Wix Using the Jotform Wix App",
@@ -456,6 +474,7 @@ function runJfTierCalc() {{
   }}
 
   const modeDesc = mode === 'hipaa' ? 'HIPAA BAA required' : (isMonthly ? 'monthly billing' : 'annual billing');
+  const jotformCta = mode === 'hipaa' ? '{JOTFORM_HIPAA_GO}' : '{JOTFORM_PRICING_GO}';
   document.getElementById('jf-tier-summary').innerHTML = `
     <div class="summary-card result-card card-lowest">
       <div class="summary-label">Recommended Jotform Tier</div>
@@ -463,7 +482,7 @@ function runJfTierCalc() {{
       <div class="summary-scenario">Based on ${{subs.toLocaleString('en-US')}} submissions/mo, ${{modeDesc}}</div>
       <div class="summary-breakdown">$0 mandatory onboarding &middot; Works natively with the Jotform Wix App</div>
       <div class="summary-actions" style="margin-top:8px;">
-        <a class="btn-cta" href="{JOTFORM_PARTNER_URL}" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="jf-tier-summary">View Jotform pricing &rarr;</a>
+        <a class="btn-cta" href="${{jotformCta}}" target="_blank" rel="{JOTFORM_REL}" data-track="vendor-cta" data-vendor="jotform" data-cta-location="jf-tier-summary">View Jotform pricing &rarr;</a>
       </div>
     </div>
     <div class="summary-card result-card card-hidden">
@@ -475,10 +494,10 @@ function runJfTierCalc() {{
   `;
 
   const rows = [
-    {{name: 'Jotform Starter (Free)', rate: '$0/mo', quotas: '5 forms · 100 submissions/mo · 100 MB storage', hidden: 'Jotform branding shown on embedded forms', total: '$0/yr', url: '{JOTFORM_PARTNER_URL}'}},
-    {{name: 'Jotform Bronze', rate: '$' + bronzeMo + '/mo', quotas: '25 forms · 1,000 submissions/mo · 1 GB storage', hidden: '$0 onboarding · Custom branding unlocked', total: '$' + (bronzeMo * 12).toLocaleString('en-US') + '/yr', url: '{JOTFORM_PRICING_PARTNER_URL}'}},
-    {{name: 'Jotform Silver', rate: '$' + silverMo + '/mo', quotas: '50 forms · 2,500 submissions/mo · 10 GB storage', hidden: 'Lowest cost per submission ($0.015/submission at capacity)', total: '$' + (silverMo * 12).toLocaleString('en-US') + '/yr', url: '{JOTFORM_PRICING_PARTNER_URL}'}},
-    {{name: 'Jotform Gold', rate: '$' + goldMo + '/mo', quotas: '100 forms · 10,000 submissions/mo · 100 GB storage', hidden: 'HIPAA features, BAA available to eligible customers', total: '$' + (goldMo * 12).toLocaleString('en-US') + '/yr', url: '{JOTFORM_HIPAA_PARTNER_URL}'}}
+    {{name: 'Jotform Starter (Free)', rate: '$0/mo', quotas: '5 forms · 100 submissions/mo · 100 MB storage', hidden: 'Jotform branding shown on embedded forms', total: '$0/yr', url: '{JOTFORM_PRICING_GO}'}},
+    {{name: 'Jotform Bronze', rate: '$' + bronzeMo + '/mo', quotas: '25 forms · 1,000 submissions/mo · 1 GB storage', hidden: '$0 onboarding · Custom branding unlocked', total: '$' + (bronzeMo * 12).toLocaleString('en-US') + '/yr', url: '{JOTFORM_PRICING_GO}'}},
+    {{name: 'Jotform Silver', rate: '$' + silverMo + '/mo', quotas: '50 forms · 2,500 submissions/mo · 10 GB storage', hidden: 'Lowest cost per submission ($0.015/submission at capacity)', total: '$' + (silverMo * 12).toLocaleString('en-US') + '/yr', url: '{JOTFORM_PRICING_GO}'}},
+    {{name: 'Jotform Gold', rate: '$' + goldMo + '/mo', quotas: '100 forms · 10,000 submissions/mo · 100 GB storage', hidden: 'HIPAA features, BAA available to eligible customers', total: '$' + (goldMo * 12).toLocaleString('en-US') + '/yr', url: '{JOTFORM_HIPAA_GO}'}}
   ];
 
   if (typeof window.saasbillApplyWorkbench === 'function') {{
@@ -490,10 +509,15 @@ function runJfTierCalc() {{
       baseLabel: modeDesc,
       hiddenLabel: 'This tier price is the advertised rate',
       bestHtml: '<strong>Recommended:</strong> ' + bestName + ' at $' + bestYr.toLocaleString('en-US') + '/yr.',
-      ctaHref: '{JOTFORM_PARTNER_URL}',
+      ctaHref: jotformCta,
       ctaLabel: 'View Jotform pricing',
       ctaVendor: 'jotform'
     }});
+    var shellCta = document.getElementById('shell-cta');
+    if (shellCta && shellCta.getAttribute('href').indexOf('/go/') === 0) {{
+      shellCta.target = '_blank';
+      shellCta.rel = '{JOTFORM_REL}';
+    }}
   }}
   document.getElementById('jf-tier-tbody').innerHTML = rows.map(r => `
     <tr>
@@ -502,7 +526,7 @@ function runJfTierCalc() {{
       <td data-label="Included Quotas">${{r.quotas}}</td>
       <td data-label="Hidden Cost Highlight">${{r.hidden}}</td>
       <td data-label="True Year-1 Cost"><strong>${{r.total}}</strong></td>
-      <td data-label="Action"><a class="btn-secondary" href="${{r.url}}" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="jf-tier-table">View Jotform pricing &rarr;</a></td>
+      <td data-label="Action"><a class="btn-secondary" href="${{r.url}}" target="_blank" rel="{JOTFORM_REL}" data-track="vendor-cta" data-vendor="jotform" data-cta-location="jf-tier-table">View Jotform pricing &rarr;</a></td>
     </tr>
   `).join('');
 }}
@@ -528,9 +552,18 @@ runJfTierCalc();
         ),
     ]
 
-    render_page(rel, title, desc, slug, wrap_calculator_shell(body), faqs=faqs)
+    render_page(rel, title, desc, slug, wrap_calculator_shell(body), faqs=faqs, published_date="2026-10-30")
+
+
+def copy_published(rel):
+    src = os.path.join(BASE_DIR, "public", rel)
+    dst = os.path.join(BASE_DIR, rel)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    shutil.copyfile(src, dst)
 
 
 if __name__ == "__main__":
     build_jotform_wix_guide()
     build_jotform_pricing_calculator()
+    copy_published("guides/jotform-wix-app-setup-and-pricing-guide/index.html")
+    copy_published("pricing/jotform-pricing-tier-calculator/index.html")
