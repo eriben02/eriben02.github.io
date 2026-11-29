@@ -33,6 +33,7 @@ def render_intercom_calculator_body(
     static_seats="$3,132",
     static_hidden="$17,820",
     static_hidden_sub="Fin AI $0.99/resolution meter",
+    after_hero_html="",
 ):
     if static_best_html is None:
         static_best_html = '<strong>Lowest cost:</strong> <a href="https://www.freshworks.com/freshdesk/pricing/" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="freshdesk-support" data-cta-location="workbench-best-option">Freshdesk (Freshworks) ($10,855/yr)</a> &middot; saves $10,445/yr'
@@ -80,7 +81,7 @@ def render_intercom_calculator_body(
   <h1>{h1}</h1>
   <p class="lead">{lead}</p>
 </section>
-
+{after_hero_html}
 <div class="unified-inspector-tray" id="unified-inspector-tray">
   <svg class="inspector-left-rail" id="inspector-left-rail" aria-hidden="true" overflow="visible">
     <path id="rail-svg-path" fill="none" stroke="#536B56" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" d="" />
@@ -1094,9 +1095,10 @@ def build_all():
             compare_mode="intercom_vs_freshdesk",
             page_id="intercom-vs-freshdesk-cost-comparison",
             calc_heading="Intercom vs. Freshdesk Year-1 Cost &amp; AI Resolution Calculator (2026)",
-            editorial_html=IF_EDITORIAL,
+            editorial_html=_seat_price_link(IF_EDITORIAL, "../"),
         ),
         faqs=if_faqs,
+        published_date="2026-10-30",
     )
     render_page(
         "intercom-vs-zendesk-cost-comparison/index.html",
@@ -1110,9 +1112,10 @@ def build_all():
             compare_mode="intercom_vs_zendesk",
             page_id="intercom-vs-zendesk-cost-comparison",
             calc_heading="Intercom vs. Zendesk Year-1 Cost &amp; AI Resolution Calculator (2026)",
-            editorial_html=IZ_EDITORIAL,
+            editorial_html=_seat_price_link(IZ_EDITORIAL, "../"),
         ),
         faqs=iz_faqs,
+        published_date="2026-10-30",
     )
 
 
@@ -1159,7 +1162,7 @@ zd_faqs = [
 ]
 
 
-def _zendesk_body(prefix, h1, lead, compare_mode, page_id, legacy_summary_id, calc_heading=None, editorial_html=None):
+def _zendesk_body(prefix, h1, lead, compare_mode, page_id, legacy_summary_id, calc_heading=None, editorial_html=None, after_hero_html=""):
     return render_intercom_calculator_body(
         prefix=prefix,
         h1=h1,
@@ -1179,7 +1182,20 @@ def _zendesk_body(prefix, h1, lead, compare_mode, page_id, legacy_summary_id, ca
         static_seats="$5,940",
         static_hidden="$26,100",
         static_hidden_sub="Zendesk AI $1.50/resolution overage",
+        after_hero_html=after_hero_html,
     )
+
+
+def _seat_price_link(editorial_html, prefix):
+    """One sentence pointing at the Zendesk vs Freshdesk seat table. Not used on that page itself."""
+    href = prefix + "zendesk-vs-freshdesk-cost-comparison/"
+    if href in editorial_html:
+        return editorial_html
+    note = (
+        "<p>Published seat prices for every Zendesk and Freshdesk tier are on the "
+        f'<a href="{href}" data-track="internal-audit">Zendesk vs Freshdesk Year-1 comparison</a>.</p>\n'
+    )
+    return editorial_html.replace("</section>", note + "</section>", 1)
 
 
 def build_zendesk_cluster():
@@ -1192,34 +1208,60 @@ def build_zendesk_cluster():
         title,
         description,
         "/zendesk-ai-cost-calculator/",
-        _zendesk_body("../", h1, lead, "zendesk_ai", "zendesk-ai-cost-calculator", "zd-summary"),
+        _zendesk_body(
+            "../",
+            h1,
+            lead,
+            "zendesk_ai",
+            "zendesk-ai-cost-calculator",
+            "zd-summary",
+            editorial_html=_seat_price_link(ZENDESK_EDITORIAL, "../"),
+        ),
         faqs=zd_faqs,
+        published_date="2026-10-30",
     )
     render_page(
         "pricing/zendesk-ai-resolution-and-automated-outcome-cost/index.html",
         title,
         description,
         "/pricing/zendesk-ai-resolution-and-automated-outcome-cost/",
-        _zendesk_body("../../", h1, lead, "zendesk_ai", "zendesk-ai-resolution-cost", "zd-summary"),
+        _zendesk_body(
+            "../../",
+            h1,
+            lead,
+            "zendesk_ai",
+            "zendesk-ai-resolution-cost",
+            "zd-summary",
+            editorial_html=_seat_price_link(ZENDESK_EDITORIAL, "../../"),
+        ),
         faqs=zd_faqs,
         published_date="2026-10-25",
     )
+    zf_title = "Zendesk vs Freshdesk Year-1 cost 2026"
+    zf_full_title = zf_title + " – saasbill.io"
+    zf_description = "2026 Year-1 cost comparison of Zendesk vs Freshdesk: per-agent annual and monthly prices, plus a 5-agent seat total."
+    if len(zf_full_title) > 60:
+        raise SystemExit("Zendesk vs Freshdesk title is %s chars: %s" % (len(zf_full_title), zf_full_title))
+    if len(zf_description) > 155:
+        raise SystemExit("Zendesk vs Freshdesk description is %s chars" % len(zf_description))
     render_page(
         "zendesk-vs-freshdesk-cost-comparison/index.html",
-        "Zendesk vs Freshdesk AI cost – saasbill.io",
-        "Zendesk Suite Team is $32,700 and Freshdesk Freddy AI is $10,855 for 10 agents and 1,500 resolutions a month.",
+        zf_title,
+        zf_description,
         "/zendesk-vs-freshdesk-cost-comparison/",
         _zendesk_body(
             "../",
-            "Zendesk vs Freshdesk at 1,500 resolutions",
-            "For 10 agents and 1,500 resolutions a month, Zendesk Suite Team is $32,700 and Freshdesk Freddy AI is $10,855, a $21,845 gap (2026).",
+            "Zendesk vs Freshdesk Year-1 cost",
+            "Zendesk Support Team and Freshdesk Growth both list $19 per agent per month on annual billing. Five agents cost $1,140 in Year 1 on either plan, before AI add-ons (checked 29 Nov 2026).",
             "zendesk_vs_freshdesk",
             "zendesk-vs-freshdesk-cost-comparison",
             "zd-summary",
             calc_heading="Zendesk vs. Freshdesk Year-1 Cost &amp; AI Resolution Calculator (2026)",
             editorial_html=ZF_EDITORIAL,
+            after_hero_html=ZF_SEAT_TABLE,
         ),
         faqs=zf_faqs,
+        published_date="2026-10-30",
     )
 
 
@@ -1263,21 +1305,101 @@ IZ_EDITORIAL = """
 </section>
 """
 
+# Seat rates read on 29 Nov 2026. Year-1 = per-agent monthly rate × 12 × 5 agents.
+# Zendesk annual/monthly: Support Team 19/25, Suite Team 55/69, Suite Professional 115/149.
+# Suite Enterprise + Copilot: no dollar amount on the pricing page.
+# Freshdesk annual/monthly from the pricing-page plan data: Growth 19/23, Pro 55/66, Enterprise 89/107.
+ZF_SEAT_TABLE = """
+<section class="editorial-below-section" id="seat-prices">
+  <h2>Plan prices for 5 agents</h2>
+  <p>Year-1 annual is the annual per-agent rate times 12 times 5. Year-1 monthly is the month-to-month rate times 12 times 5. AI add-ons are not in this table.</p>
+  <div class="table-wrap editorial-gap-table mobile-cards">
+    <table>
+      <caption>Zendesk and Freshdesk seat prices, checked 29 Nov 2026</caption>
+      <thead>
+        <tr>
+          <th>Plan</th>
+          <th>Annual billing</th>
+          <th>Monthly billing</th>
+          <th>5 agents, Year-1 annual</th>
+          <th>5 agents, Year-1 monthly</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Plan">Zendesk Support Team</td>
+          <td data-label="Annual billing">$19/agent</td>
+          <td data-label="Monthly billing">$25/agent</td>
+          <td data-label="5 agents, Year-1 annual">$1,140</td>
+          <td data-label="5 agents, Year-1 monthly">$1,500</td>
+        </tr>
+        <tr>
+          <td data-label="Plan">Zendesk Suite Team</td>
+          <td data-label="Annual billing">$55/agent</td>
+          <td data-label="Monthly billing">$69/agent</td>
+          <td data-label="5 agents, Year-1 annual">$3,300</td>
+          <td data-label="5 agents, Year-1 monthly">$4,140</td>
+        </tr>
+        <tr>
+          <td data-label="Plan">Zendesk Suite Professional</td>
+          <td data-label="Annual billing">$115/agent</td>
+          <td data-label="Monthly billing">$149/agent</td>
+          <td data-label="5 agents, Year-1 annual">$6,900</td>
+          <td data-label="5 agents, Year-1 monthly">$8,940</td>
+        </tr>
+        <tr>
+          <td data-label="Plan">Zendesk Suite Enterprise + Copilot</td>
+          <td data-label="Annual billing">unknown</td>
+          <td data-label="Monthly billing">unknown</td>
+          <td data-label="5 agents, Year-1 annual">unknown</td>
+          <td data-label="5 agents, Year-1 monthly">unknown</td>
+        </tr>
+        <tr>
+          <td data-label="Plan">Freshdesk Growth</td>
+          <td data-label="Annual billing">$19/agent</td>
+          <td data-label="Monthly billing">$23/agent</td>
+          <td data-label="5 agents, Year-1 annual">$1,140</td>
+          <td data-label="5 agents, Year-1 monthly">$1,380</td>
+        </tr>
+        <tr>
+          <td data-label="Plan">Freshdesk Pro</td>
+          <td data-label="Annual billing">$55/agent</td>
+          <td data-label="Monthly billing">$66/agent</td>
+          <td data-label="5 agents, Year-1 annual">$3,300</td>
+          <td data-label="5 agents, Year-1 monthly">$3,960</td>
+        </tr>
+        <tr>
+          <td data-label="Plan">Freshdesk Enterprise</td>
+          <td data-label="Annual billing">$89/agent</td>
+          <td data-label="Monthly billing">$107/agent</td>
+          <td data-label="5 agents, Year-1 annual">$5,340</td>
+          <td data-label="5 agents, Year-1 monthly">$6,420</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Zendesk Suite Enterprise + Copilot is listed as contact sales, so its price is unknown. Freshdesk's pricing page shows the annual rate on the plan card. The monthly rate is published on the same plan and shows when billing is set to monthly.</p>
+  <p class="src-cluster"><a class="src-link" href="https://www.zendesk.com/pricing/">Zendesk pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span></p>
+  <p class="src-cluster"><a class="src-link" href="https://www.freshworks.com/freshdesk/pricing/">Freshdesk pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span></p>
+  <p>The calculator below adds AI usage for 10 agents. Related pages: <a href="../intercom-vs-zendesk-cost-comparison/" data-track="internal-audit">Intercom vs Zendesk</a>, <a href="../intercom-vs-freshdesk-cost-comparison/" data-track="internal-audit">Intercom vs Freshdesk</a>, and <a href="../zendesk-ai-cost-calculator/" data-track="internal-audit">Zendesk AI cost</a>.</p>
+</section>
+"""
+
 ZF_EDITORIAL = """
 <section class="editorial-below-section">
-  <h2>How Freshdesk saves $21,845 in Year 1 compared to Zendesk Suite Professional + AI</h2>
+  <h2>Why the Year-1 gap is $21,845 at 10 agents and 1,500 resolutions</h2>
   <div class="methodology-grid fine-print-grid">
     <div class="methodology-item">
-      <strong>1. Seat price</strong>
-      Freshdesk Growth is $19 per agent per month billed annually. Zendesk Suite Team in this calculator is $55. Suite Professional is $115, and Copilot is another $50 per agent if you add it.
+      <strong>1. Seats are the table above</strong>
+      This calculator uses Freshdesk Growth and Zendesk Suite Team. Copilot is not included in the $32,700.
     </div>
     <div class="methodology-item">
       <strong>2. Freddy sessions vs. Zendesk resolutions</strong>
-      Freshdesk bills $49 per 100 Freddy sessions after 500 one-time free sessions. Zendesk includes a small monthly allowance, then $1.50 committed or $2.00 on monthly billing.
+      Freshdesk bills $49 per 100 Freddy sessions after 500 one-time sessions. Zendesk includes a small monthly allowance, then $1.50 committed or $2.00 pay-as-you-go.
     </div>
     <div class="methodology-item">
-      <strong>3. The default savings are $21,845</strong>
-      At 10 agents and 1,500 AI resolutions a month, Freshdesk is $10,855 and Suite Team is $32,700. Ticket exports exist on both, so the Year-1 gap is the number to compare before a migration.
+      <strong>3. The default gap is $21,845</strong>
+      At 10 agents and 1,500 AI resolutions a month, Freshdesk is $10,855 and Suite Team is $32,700. That gap is seats plus AI, not the seat table alone.
     </div>
   </div>
 </section>
@@ -1315,16 +1437,24 @@ iz_faqs = [
 
 zf_faqs = [
     (
-        "How do Zendesk and Freshdesk seat prices compare before AI?",
-        "Freshdesk Growth is $19 per agent per month billed annually ($2,280 a year for 10 agents). Zendesk Suite Team is $55 ($6,600). Suite Professional is $115 ($13,800) before any resolution overage or the $50 Copilot add-on.",
+        "Which is cheaper, Zendesk or Freshdesk?",
+        "At the lowest published annual price, neither is cheaper. Zendesk Support Team and Freshdesk Growth are both $19 per agent per month, so 5 agents are $1,140 in Year 1 for seats. Freshdesk Pro and Zendesk Suite Team are both $55 per agent per month on annual billing ($3,300 for 5 agents). Freshdesk Enterprise is $89 per agent per month annual ($5,340 for 5 agents). Zendesk Suite Enterprise has no published price.",
     ),
     (
-        "How do Freddy AI sessions differ from Zendesk automated resolutions?",
-        "Freddy AI Agent includes 500 one-time sessions, then $49 per 100 sessions. Zendesk includes 5 automated resolutions per Suite Team agent each month (10 on Suite Professional) and then bills $1.50 committed or $2.00 pay-as-you-go. At 1,500 resolutions a month those meters, not the seat price alone, create most of the Year-1 gap.",
+        "Zendesk vs Freshdesk for small teams?",
+        "For 5 agents on annual billing, the lowest seat bill is $1,140 on Zendesk Support Team or Freshdesk Growth. Zendesk's Support Team card is email and ticketing. Messaging, live chat, and telephony are on Suite Team at $55 per agent per month ($3,300 for 5 agents). Month to month, those two lowest plans are $25 on Zendesk ($1,500 for 5 agents) and $23 on Freshdesk ($1,380 for 5 agents).",
     ),
     (
-        "Can you move tickets if you switch from Zendesk to Freshdesk?",
-        "Both products expose ticket export. Freshdesk documents ticket XML, CSV, and API export. A migration still needs a field map and a cutover window, but the Year-1 price gap at 10 agents and 1,500 resolutions is $21,845 ($10,855 on Freshdesk versus $32,700 on Suite Team) before you add that project time.",
+        "Do Zendesk and Freshdesk have a free plan?",
+        "Neither pricing page lists a $0 plan. Zendesk's pricing FAQ describes a 14-day trial of Suite Professional, and a startups program that is a 6-month trial for up to 50 agents. Freshdesk's pricing FAQ says a new account gets the Enterprise plan for 14 days, then you pick a paid plan. Freshdesk Growth's feature list says Everything in Free and..., but the page does not publish a Free plan price.",
+    ),
+    (
+        "What do Zendesk AI agents and Freshdesk Freddy cost?",
+        "Zendesk's comparison table includes 5 automated resolutions per agent per month on Support Team and Suite Team, and 10 on Suite Professional. Extra committed resolutions are $1.50, and pay-as-you-go resolutions are $2.00, on those three plans. The Copilot add-on is $50 per agent per month paid yearly, and the page says it can be added to Professional and higher. A monthly Copilot price is unknown. Freshdesk includes 500 Freddy AI Agent sessions once per account on Growth, Pro, and Enterprise, then $49 per 100 sessions. Freddy AI Copilot is listed at $29 per agent per month on the Pro and Enterprise add-ons, and is not listed on the Growth add-ons. The page does not split that $29 into an annual rate and a monthly rate.",
+    ),
+    (
+        "How does Intercom compare with Zendesk and Freshdesk on price?",
+        "On Intercom's annual pricing view, Essential shows $29 per seat per month crossed out and $19 per seat per month for new customers (the card says 35% off). Advanced is $85 per seat per month and Expert is $132. Fin is $0.99 per outcome. The page structured data lists Essential at $29, Advanced at $99, and Expert at $139 per seat per month, and does not say that those are the monthly billing rates, so this page does not treat them as a second price. Five new-customer Essential seats at $19 are $1,140 in Year 1 before outcomes, the same seat total as the lowest Zendesk and Freshdesk annual plans. Outcomes are extra.",
     ),
 ]
 
