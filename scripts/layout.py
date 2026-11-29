@@ -485,6 +485,7 @@ def render_related_links(rel_path, prefix):
     close_pipedrive_rel = "compare/close-vs-pipedrive-year-1-cost-calculator/index.html"
     pipedrive_year1_rel = "pricing/pipedrive-true-year-1-cost-calculator/index.html"
     pipedrive_hubspot_rel = "compare/pipedrive-vs-hubspot-sales-hub-year-1-cost/index.html"
+    salesforce_rel = "compare/pipedrive-vs-salesforce-starter-and-pro-suite-cost/index.html"
     crm_order = [
         close_pipedrive_rel,
         pipedrive_year1_rel,
@@ -495,9 +496,16 @@ def render_related_links(rel_path, prefix):
         "pricing/gong-io-platform-fee-and-seat-minimum-calculator/index.html",
         "hubspot-onboarding-fee-calculator/index.html",
         "faq/does-hubspot-charge-onboarding-fees-2026/index.html",
-        "compare/pipedrive-vs-salesforce-starter-and-pro-suite-cost/index.html",
+        salesforce_rel,
     ]
-    if rel_path in crm_order:
+    # This comparison should point at the three Pipedrive CRM siblings, in that order.
+    if rel_path == salesforce_rel:
+        preferred = [
+            pipedrive_hubspot_rel,
+            close_pipedrive_rel,
+            pipedrive_year1_rel,
+        ]
+    elif rel_path in crm_order:
         preferred = [rel for rel in crm_order if rel != rel_path]
     elif rel_path in (chargeback_rel, chargeback_mirror):
         preferred = [
