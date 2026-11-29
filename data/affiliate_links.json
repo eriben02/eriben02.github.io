@@ -156,6 +156,7 @@
     "custom_links": {
       "homepage": "https://www.jotform.com/?partner=saasbill",
       "pricing": "https://www.jotform.com/pricing/?partner=saasbill",
+      "pricing_go": "/go/jotform-pricing",
       "hipaa_pricing": "https://www.jotform.com/hipaa/pricing/?partner=saasbill",
       "ai_agents": "https://www.jotform.com/ai/agents/?partner=saasbill"
     },

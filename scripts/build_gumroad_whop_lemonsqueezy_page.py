@@ -2,7 +2,12 @@
 All fee figures verified 2026-10-26 against the official pages listed in SOURCES.
 The Python calc() mirrors the JS calcPlatforms() 1:1 (tests/test_calculators.py checks both)."""
 import json
+import os
+import shutil
+
 from layout import render_page, wrap_calculator_shell
+
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 SLUG = "/compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/"
 REL = "compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/index.html"
@@ -10,6 +15,10 @@ TITLE = "Gumroad vs Whop vs Lemon Squeezy fees – saasbill.io"
 CHECKED = "Oct 26, 2026"
 CHECKED_ISO = "2026-10-26"
 WHOP_URL = "/go/whop"
+WHOP_RESULT_CTA = (
+    '<a class="btn-secondary" href="/go/whop" target="_blank" rel="sponsored nofollow noopener" '
+    'data-track="vendor-cta" data-vendor="whop-payments" data-cta-location="workbench">See Whop pricing &rarr;</a>'
+)
 GUMROAD_URL = "https://gumroad.com/pricing"
 LS_URL = "https://www.lemonsqueezy.com/pricing"
 
@@ -109,7 +118,7 @@ body = f"""
   <h1>Gumroad (10%) vs. Whop (2.7%) vs. Lemon Squeezy (5%) Take-Rate &amp; Chargeback Calculator (2026)</h1>
   <p class="lead">Headline rates hide the real take: Gumroad’s 10% excludes card processing, Lemon Squeezy adds 1.5% for international and PayPal buyers, and Whop’s 2.7% does not include tax handling. Enter your price and volume to see net payouts side by side.</p>
   <div class="geo-direct-answer">
-    <p><strong>The short version:</strong> As of {CHECKED}, a $29 product selling 200 times a month (${f(G)} gross, 30% international buyers, 10% PayPal) nets <strong>${f(g['net'])} on Gumroad</strong> (${f(g['total'])} in fees, {pct(g['total'], G)}%: 10% + 50¢ plus 2.9% + 30¢ card processing), <strong>${f(l['net'])} on Lemon Squeezy</strong> (${f(l['total'])}, {pct(l['total'], G)}%: 5% + 50¢ plus surcharges and $15 per dispute) and <strong>${f(w['net'])} on Whop</strong> (${f(w['total'])}, {pct(w['total'], G)}%, including the optional 2% “Whop collects and remits” tax service; ${f(E_NOTAX['whop']['net'])} if you handle tax yourself). Over a year that is a <strong>${f((w['net'] - g['net']) * 12)}</strong> difference between Gumroad and Whop.</p>
+    <p><strong>The short version:</strong> As of {CHECKED}, the calculator opens on a $29 product selling 200 times a month (${f(G)} gross, 30% international buyers, 10% PayPal, one-time sales, 0.5% disputes, Whop currency conversion and Radar on, US bank payout). That nets <strong>${f(g['net'])} a month on Gumroad</strong> (${f(g['total'])} in fees, {pct(g['total'], G)}%: 10% + 50¢ plus 2.9% + 30¢ card processing), <strong>${f(l['net'])} a month on Lemon Squeezy</strong> (${f(l['total'])}, {pct(l['total'], G)}%: 5% + 50¢ plus surcharges and $15 per dispute) and <strong>${f(w['net'])} a month on Whop</strong> (${f(w['total'])}, {pct(w['total'], G)}%, including the optional 2% “Whop collects and remits” tax service; ${f(E_NOTAX['whop']['net'])} a month if you handle tax yourself). Over a year that is a <strong>${f((w['net'] - g['net']) * 12)}</strong> difference between Gumroad and Whop.</p>
   </div>
 </section>
 
@@ -321,7 +330,10 @@ function updateTr() {{
   document.getElementById('tr-dispute-val').textContent = o.dispute.toFixed(1);
   const R = calcPlatforms(o), G = R.gmv;
   const taxLabel = {{remit: 'Whop collects & remits tax (+2%)', collect: 'Whop collects tax, you remit (+2%)', none: 'you handle tax on Whop'}}[o.whop_tax];
-  const scenarioLine = `Based on ${{o.sales.toLocaleString('en-US')}} sales/mo at $${{o.price}} (${{trFmt(G)}}/mo gross, ${{trFmt(G*12)}}/yr), ${{o.intl}}% international, ${{o.paypal}}% PayPal, ${{o.sub ? 'subscriptions' : 'one-time'}}, ${{o.dispute.toFixed(1)}}% disputes, ${{taxLabel}}`;
+  const fxLabel = o.whop_fx ? 'Whop currency conversion on' : 'no Whop currency conversion';
+  const riskLabel = o.whop_risk ? 'Radar and 3DS on' : 'Radar and 3DS off';
+  const payoutLabel = o.payout === 'us' ? 'US bank payout' : 'payout outside the US';
+  const scenarioLine = `Based on ${{o.sales.toLocaleString('en-US')}} sales/mo at $${{o.price}} (${{trFmt(G)}}/mo gross, ${{trFmt(G*12)}}/yr), ${{o.intl}}% international, ${{o.paypal}}% PayPal, ${{o.discover}}% Discover, ${{o.sub ? 'subscriptions' : 'one-time'}}, ${{o.dispute.toFixed(1)}}% disputes, ${{taxLabel}}, ${{fxLabel}}, ${{riskLabel}}, ${{payoutLabel}}`;
   const rows = [
     {{id: 'gumroad', name: 'Gumroad', sub: '10% + 50¢' + (o.discover ? ' · ' + o.discover + '% Discover at 30%' : '') + (G > 20000 ? ' · 5% + 50¢ above $20k/mo' : ''), base: R.gumroad.platform, addon: R.gumroad.processing + R.gumroad.discover,
      addonText: trFmt(R.gumroad.processing) + ' card processing' + (R.gumroad.discover ? ' + ' + trFmt(R.gumroad.discover) + ' Discover' : ''), hidden: R.gumroad.processing, hiddenText: 'card processing (2.9% + 30¢), which is not included in Gumroad’s 10% + 50¢',
@@ -424,5 +436,18 @@ extra = {"@type": "Dataset", "name": f"Gumroad, Whop & Lemon Squeezy seller fee 
          "isBasedOn": [u for _, u in SOURCES], "license": "https://creativecommons.org/licenses/by/4.0/"}
 
 if __name__ == "__main__":
-    render_page(REL, TITLE, DESC, SLUG, wrap_calculator_shell(body), faqs=faqs, extra_schema=extra, published_date=CHECKED_ISO)
+    render_page(
+        REL,
+        TITLE,
+        DESC,
+        SLUG,
+        wrap_calculator_shell(body, extra_cta_html=WHOP_RESULT_CTA),
+        faqs=faqs,
+        extra_schema=extra,
+        published_date=CHECKED_ISO,
+    )
+    src = os.path.join(BASE_DIR, "public", REL)
+    dst = os.path.join(BASE_DIR, REL)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    shutil.copyfile(src, dst)
     print(json.dumps({"example": E, "example_whop_no_tax": E_NOTAX["whop"]}, indent=1))

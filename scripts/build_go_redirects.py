@@ -41,6 +41,13 @@ GO_PAGES = {
     "jotform": "jotform",
 }
 
+# slug -> (affiliate key, custom_links key). These are extra /go/ paths for an
+# approved URL that is not the vendor's destination_url. Jotform's /go/jotform
+# stays on HIPAA pricing. /go/jotform-pricing uses custom_links.pricing.
+GO_CUSTOM = {
+    "jotform-pricing": ("jotform", "pricing"),
+}
+
 # CF_WEB_ANALYTICS contains {token} braces. Double them so str.format leaves
 # the snippet unchanged and only substitutes {attr} and {js}.
 TEMPLATE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -59,30 +66,49 @@ def load_affiliates():
         return json.load(f)
 
 
+def require_https(url, label):
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or not parsed.netloc:
+        raise SystemExit("affiliate_links.json %s must be an https URL, got %r" % (label, url))
+    return url
+
+
 def go_target(affiliates, key):
     entry = affiliates[key]
     url = entry.get("go_url") or entry.get("destination_url") or ""
-    parsed = urlparse(url)
-    if parsed.scheme != "https" or not parsed.netloc:
-        raise SystemExit("affiliate_links.json %s.go_url must be an https URL, got %r" % (key, url))
-    return url
+    return require_https(url, "%s.go_url" % key)
+
+
+def custom_target(affiliates, key, custom_key):
+    links = affiliates[key].get("custom_links") or {}
+    url = links.get(custom_key) or ""
+    return require_https(url, "%s.custom_links.%s" % (key, custom_key))
 
 
 def render_redirect(url):
     return TEMPLATE.format(attr=html.escape(url, quote=True), js=json.dumps(url))
 
 
+def write_redirect(rel, url):
+    page = render_redirect(url)
+    for root in (PUBLIC_DIR, BASE_DIR):
+        path = os.path.join(root, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(page)
+
+
 def build():
     affiliates = load_affiliates()
     written = []
-    for slug, key in GO_PAGES.items():
+    pages = [(slug, go_target(affiliates, key)) for slug, key in GO_PAGES.items()]
+    pages.extend(
+        (slug, custom_target(affiliates, key, custom_key))
+        for slug, (key, custom_key) in GO_CUSTOM.items()
+    )
+    for slug, url in pages:
         rel = os.path.join("go", slug, "index.html")
-        page = render_redirect(go_target(affiliates, key))
-        for root in (PUBLIC_DIR, BASE_DIR):
-            path = os.path.join(root, rel)
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(page)
+        write_redirect(rel, url)
         written.append(rel)
     print("Wrote /go/ redirects: " + ", ".join(written))
     return written
