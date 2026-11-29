@@ -240,6 +240,7 @@ SHARED_TAIL = """
     </table></div></div>
   </details>
   <p class="summary-interpretation"><a href="{sibling}" data-track="internal-audit">{sibling_label} &rarr;</a></p>
+  <p class="summary-interpretation"><a href="{salesforce}" data-track="internal-audit">Pipedrive vs Salesforce Year-1 cost &rarr;</a></p>
 </section>
 """
 
@@ -432,7 +433,7 @@ def table_section(rows, fine):
 """ % (rows, fine)
 
 
-def tail(pricing, hs, sibling, sibling_label):
+def tail(pricing, hs, sibling, sibling_label, salesforce):
     return SHARED_TAIL.format(
         pro=unit(hs["professional"]["annual"]),
         pro_on=money(hs["professional"]["onboarding"]),
@@ -443,6 +444,7 @@ def tail(pricing, hs, sibling, sibling_label):
         sources=sources_table(pricing, hs),
         sibling=sibling,
         sibling_label=sibling_label,
+        salesforce=salesforce,
     )
 
 
@@ -503,7 +505,7 @@ def build():
 </section>
 {shell_for(pd_controls(data), "/go/pipedrive", data["pipedrive"]["ctaLabel"], "pipedrive-crm", pd_run["best"], pd_run["scenario"], pd_run["cards"], "py-cards")}
 {table_section(pd_run["table"], fine)}
-{tail(pricing, hs, "../compare/pipedrive-vs-hubspot-sales-hub-year-1-cost/", "Compare Pipedrive with HubSpot Sales Hub")}
+{tail(pricing, hs, "../compare/pipedrive-vs-hubspot-sales-hub-year-1-cost/", "Compare Pipedrive with HubSpot Sales Hub", "../compare/pipedrive-vs-salesforce-starter-and-pro-suite-cost/")}
 <script>
 {core}
 {PD_JS % PD_SLUG}
@@ -516,7 +518,7 @@ def build():
 </section>
 {shell_for(hs_controls(data), "/go/pipedrive", data["pipedrive"]["ctaLabel"], "pipedrive-crm", hs_run["best"], hs_run["scenario"], hs_run["cards"], "py-cards")}
 {table_section(hs_run["table"], fine)}
-{tail(pricing, hs, "../pricing/pipedrive-true-year-1-cost-calculator/", "Open the Pipedrive Year-1 calculator")}
+{tail(pricing, hs, "../pricing/pipedrive-true-year-1-cost-calculator/", "Open the Pipedrive Year-1 calculator", "../pipedrive-vs-salesforce-starter-and-pro-suite-cost/")}
 <script>
 {core}
 {HS_JS % HS_SLUG}
