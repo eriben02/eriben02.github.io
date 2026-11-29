@@ -174,6 +174,9 @@ def build_faqs(pricing, runs):
         return s
 
     return [
+        ("Close vs Pipedrive: which costs less for a calling team?",
+         "On 5 reps, annual billing, email tracking, and 500 billed minutes a month, Close is %s and Pipedrive plus a dialer is %s. Close is lower on that example. Checked 29 Nov 2026."
+         % (money(d["close"]["total"]), money(d["pipedrive"]["total"]))),
         ("Is Close or Pipedrive cheaper for a team that makes calls?",
          "It depends on plan needs and call volume. For %d reps on annual billing with email tracking, click-to-call and %d billed minutes per rep per month (an example assumption), %s comes to %s and %s to %s in Year 1. With sequences, a power dialer and 1,000 minutes, %s comes to %s and %s to %s."
          % (d["seats"], minutes, name(d, "close"), money(d["close"]["total"]), name(d, "pipedrive"), money(d["pipedrive"]["total"]),
@@ -201,7 +204,7 @@ def build_faqs(pricing, runs):
         ("Are prices in USD and do they include VAT?",
          "All prices are in USD from the vendors' US pricing pages. Pipedrive states its prices are VAT %s. Close's VAT treatment is unknown here. Pipedrive may show localized prices outside the US."
          % vat_pd),
-    ]
+    ][:5]
 
 
 def pill(status):
@@ -409,6 +412,18 @@ def body_html(pricing, affiliates, runs, data, core):
     shell = shell.replace('<div class="workbench-grid">', '<div class="workbench-grid wb-fill-chart">', 1)
     shell = shell.replace('<div class="wb-best-option" id="shell-best"></div>',
                           '<div class="wb-best-option" id="shell-best">%s</div>' % d["best"], 1)
+    close_row = d["r"]["close"]
+    for old, new in (
+        ('id="shell-product">Year-1 total<', 'id="shell-product">Close %s<' % close_row["planLabel"]),
+        ('id="shell-big">$0<', 'id="shell-big">%s<' % money(close_row["total"])),
+        ('id="shell-amt-base">$0<', 'id="shell-amt-base">%s<' % money(close_row["seat"])),
+        ('id="shell-amt-hidden">$0<', 'id="shell-amt-hidden">%s<' % money(close_row["usage"] + close_row["numbers"])),
+        ('id="shell-sub">Matches advertised price ($0 hidden fees).</p>',
+         'id="shell-sub">Seats plus call minutes and numbers.</p>'),
+    ):
+        if old not in shell:
+            raise SystemExit("missing close shell text: " + old)
+        shell = shell.replace(old, new, 1)
     # Same verdict-section as the shared shell, with the three equal cards this
     # comparison needs instead of the generic sticker / gap pair.
     v_start = shell.index('<section class="verdict-section"')
@@ -418,12 +433,23 @@ def body_html(pricing, affiliates, runs, data, core):
 </section>
 """
 
-    lead = "Pipedrive has no built-in calling, and Close bills most outbound calls at about $0.02 a minute."
+    close_total = money(d["r"]["close"]["total"])
+    pipe_total = money(d["r"]["pipedrive"]["total"])
+    lead = (
+        "For 5 reps with email tracking and 500 billed minutes a month, Close is %s in Year 1 and Pipedrive plus a dialer is %s. "
+        "Close is lower on this example."
+    ) % (close_total, pipe_total)
 
     return f"""
 <section class="hero editorial-hero editorial-hero-wrap">
-  <h1>Close vs Pipedrive (2026): True Year-1 Cost for Your Sales Team, Calling Included</h1>
+  <h1>Close vs Pipedrive cost</h1>
   <p class="lead">{lead}</p>
+  <p class="src-cluster"><a class="src-link" href="https://www.close.com/pricing" target="_blank" rel="noopener">Close pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span> <a class="src-link" href="https://www.pipedrive.com/en/pricing" target="_blank" rel="noopener">Pipedrive pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span></p>
+  <div class="cta-stack">
+    <a class="btn-cta" href="/go/pipedrive" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="pipedrive" data-cta-location="hero">See Pipedrive pricing &rarr;</a>
+  </div>
+  <p class="summary-caveat">Close is lower on the example above. This link is there to check the current plan on the vendor page.</p>
+  <p class="summary-caveat"><a class="footer-disclosure" href="../../index.html#methodology">Some links are affiliate links. They never change the math.</a></p>
 </section>
 
 {shell}
@@ -507,8 +533,15 @@ def body_html(pricing, affiliates, runs, data, core):
     </div>
   </details>
 
-  <p class="summary-interpretation"><a href="../monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/" data-track="internal-audit">Seat buckets instead? monday CRM vs Pipedrive vs HubSpot &rarr;</a></p>
-  <p class="summary-interpretation"><a href="../pipedrive-vs-salesforce-starter-and-pro-suite-cost/" data-track="internal-audit">Pipedrive vs Salesforce Year-1 cost &rarr;</a></p>
+  <p class="summary-interpretation"><a href="../monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/" data-track="internal-audit">Pipedrive vs Monday CRM cost 2026</a> &middot; <a href="../pipedrive-vs-salesforce-starter-and-pro-suite-cost/" data-track="internal-audit">Pipedrive vs Salesforce Year-1 cost</a></p>
+</section>
+<section>
+  <h2>Who should pick which</h2>
+  <ul class="key-list">
+    <li>The team calls from the CRM and wants one vendor for seats and dialing: Close includes calling. Minutes and numbers are extra.</li>
+    <li>The team already has a dialer, or can add one: Pipedrive has no built-in calling. This page prices Aircall as the reference dialer.</li>
+    <li>On the 5-rep example above, Close is lower. If you turn calling off, rerun the inputs. The lower total can change.</li>
+  </ul>
 </section>
 
 <script>
@@ -539,7 +572,7 @@ def llms_lines():
            "Close %s %s" % (d["close"]["planLabel"], money(d["close"]["total"])),
            "Pipedrive %s + Aircall %s %s" % (d["pipedrive"]["planLabel"], d["pipedrive"]["dialerLabel"], money(d["pipedrive"]["total"])))
     )
-    page = "- [Close vs. Pipedrive Year-1 Cost Calculator (Calling Included)](https://saasbill.io%s): Cheapest plan for your needs on each side, Close call minutes and numbers vs. a third-party dialer for Pipedrive, with sources and verification dates." % SLUG
+    page = "- [Close vs Pipedrive cost](https://saasbill.io%s): For 5 reps with email tracking and 500 billed minutes a month, one example is on the page. Close includes calling. Pipedrive needs a dialer. Checked 29 Nov 2026." % SLUG
     return finding, page
 
 
@@ -557,16 +590,17 @@ def build():
     core = js_core(data)
     runs = run_node(core, scenarios())
     d = runs["default"]["r"]
-    desc = ("For 5 reps, one example is %s on Close and %s on Pipedrive plus a dialer. Prices checked %s."
-            % (money(d["close"]["total"]), money(d["pipedrive"]["total"]), human(oldest_verified(pricing))))
+    desc = ("Close vs Pipedrive: for 5 reps, Close is %s and Pipedrive plus a dialer is %s. Close is lower on that example. Checked 29 Nov 2026."
+            % (money(d["close"]["total"]), money(d["pipedrive"]["total"])))
     render_page(
         REL,
-        "Close vs Pipedrive cost with calling – saasbill.io",
+        "Close vs Pipedrive cost – saasbill.io",
         desc,
         SLUG,
         body_html(pricing, affiliates, runs, data, core),
         faqs=build_faqs(pricing, runs),
         published_date="2026-10-30",
+        modified_datetime="2026-11-29T00:00:00+00:00",
     )
     copy_to_root(REL)
     return runs

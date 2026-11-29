@@ -13,6 +13,15 @@ PUBLIC_DIR = os.path.join(BASE_DIR, "public")
 sys.path.insert(0, os.path.join(BASE_DIR, "scripts"))
 from layout import CF_WEB_ANALYTICS  # noqa: E402
 
+# These pages repeat the footer sentence next to the first partner button.
+HERO_AFFILIATE_NOTE = {
+    "compare/typeform-vs-jotform-response-limit-and-hipaa-cost/index.html",
+    "pricing/jotform-multi-user-vs-enterprise-year-1-cost/index.html",
+    "pricing/jotform-pricing-tier-calculator/index.html",
+    "compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/index.html",
+    "compare/close-vs-pipedrive-year-1-cost-calculator/index.html",
+}
+
 
 def load_tools_and_affiliates():
     with open(os.path.join(DATA_DIR, "tools.json")) as f:
@@ -362,7 +371,8 @@ class TestSaaSBillCalculators(unittest.TestCase):
             self.assertIn("Based on ", html, f"Missing scenario description ('Based on ...') in {rel}")
             self.assertIn("Based on ", html, f"Missing scenario note in {rel}")
             self.assertIn('data-track="vendor-cta"', html, f"Missing data-track='vendor-cta' in {rel}")
-            self.assertEqual(html.count("Some links are affiliate links. They never change the math."), 1, f"Footer disclosure should appear once in {rel}")
+            disclosure_count = 2 if rel in HERO_AFFILIATE_NOTE else 1
+            self.assertEqual(html.count("Some links are affiliate links. They never change the math."), disclosure_count, f"Footer disclosure count in {rel}")
             self.assertIn('class="footer-disclosure"', html, f"Missing footer disclosure link in {rel}")
             self.assertNotIn('<span class="direct-link-tag">', html, f"Per-button .direct-link-tag should be removed in {rel}")
             self.assertIn("window.__saasbillEvents", html, f"Missing local __saasbillEvents instrumentation in {rel}")
@@ -912,7 +922,8 @@ class TestSaaSBillCalculators(unittest.TestCase):
         for rel in pages:
             with open(os.path.join(PUBLIC_DIR, rel), encoding="utf-8") as f:
                 html = f.read()
-            self.assertEqual(html.count(expected_disclosure), 1, f"Footer disclosure should appear once in {rel}")
+            disclosure_count = 2 if rel in HERO_AFFILIATE_NOTE else 1
+            self.assertEqual(html.count(expected_disclosure), disclosure_count, f"Footer disclosure count in {rel}")
             self.assertIn('class="footer-disclosure"', html, f"Missing footer disclosure link in {rel}")
             self.assertNotIn("calc-affiliate-disclosure", html, f"Body affiliate line still present in {rel}")
             self.assertNotIn("may earn a commission", html, f"Commission sentence still present in {rel}")
@@ -949,7 +960,7 @@ class TestSaaSBillCalculators(unittest.TestCase):
                 self.assertNotIn('class="footer-disclosure"', html, rel)
                 self.assertNotIn("/go/1password", html, rel)
                 continue
-            self.assertEqual(html.count(footer), 1, rel)
+            self.assertEqual(html.count(footer), 2 if rel in HERO_AFFILIATE_NOTE else 1, rel)
             self.assertIn('class="footer-disclosure"', html, rel)
             self.assertIn("index.html#methodology", html, rel)
             if any(marker in html for marker in markers):
@@ -1102,10 +1113,12 @@ class TestSaaSBillCalculators(unittest.TestCase):
 
         with open(os.path.join(PUBLIC_DIR, calc_rel), encoding="utf-8") as f:
             calc_html = f.read()
-        self.assertIn("/go/jotform-pricing", calc_html)
+        self.assertIn('href="/go/jotform-pricing"', calc_html)
         self.assertRegex(calc_html, r"/go/jotform(?!-pricing)")
         self.assertNotIn("partner=eriben02", calc_html)
         self.assertIn('href="https://www.jotform.com/pricing/"', calc_html)
+        self.assertIn("What does Jotform Bronze include?", calc_html)
+        self.assertIn("Jotform Bronze price and limits", calc_html)
         self.assertIn("/guides/jotform-wix-app-setup-and-pricing-guide/", calc_html)
         grid = re.search(r'class="related-calc-grid">(.*?)</div>\s*<details', calc_html, re.S)
         self.assertIsNotNone(grid)

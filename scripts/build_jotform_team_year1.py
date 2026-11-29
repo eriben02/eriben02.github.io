@@ -11,14 +11,28 @@ import shutil
 
 from layout import BASE_DIR, DATA_DIR, PUBLIC_DIR, render_page, render_workbench, wrap_calculator_shell
 
-TITLE = "Jotform Year-1 cost, team of 3 to 4 – saasbill.io"
-DESCRIPTION = "Year-1 cost of separate Jotform accounts versus an Enterprise quote. Checked 15 Nov 2026."
+TITLE = "Jotform sub-accounts and Enterprise price – saasbill.io"
+DESCRIPTION = "Jotform sub-accounts are an Enterprise feature. The Enterprise price is unknown. Four separate Gold accounts are $4,752 a year. Checked 29 Nov 2026."
 CANONICAL = "/pricing/jotform-multi-user-vs-enterprise-year-1-cost/"
 REL = "pricing/jotform-multi-user-vs-enterprise-year-1-cost/index.html"
 LEAD = (
-    "Standard plans run on shared servers with online support. "
-    "Enterprise runs on a dedicated server, and the customer signs an agreement."
+    "Jotform sub-accounts are an Enterprise feature, and the Enterprise price is unknown. "
+    "Four separate Gold accounts are $4,752 a year."
 )
+HERO = """
+  <p class="src-cluster"><a class="src-link" href="https://www.jotform.com/enterprise/faq/" target="_blank" rel="noopener">Jotform Enterprise FAQ</a> <span class="src-date">Accessed 29 Nov 2026.</span> <a class="src-link" href="https://www.jotform.com/pricing/" target="_blank" rel="noopener">Jotform pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span></p>
+  <div class="cta-stack">
+    <a class="btn-cta" href="/go/jotform" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="hero">See Jotform pricing &rarr;</a>
+  </div>
+  <p class="summary-caveat">To check the current plan on the vendor page.</p>
+  <p class="summary-caveat"><a class="footer-disclosure" href="../../index.html#methodology">Some links are affiliate links. They never change the math.</a></p>
+"""
+FAQS = [
+    ("Does Jotform have sub-accounts?", "Sub-users are on Enterprise, and on accounts grandfathered into that feature. Starter, Bronze, Silver, and Gold cannot add sub-users. Jotform support said that on 31 Mar 2026, and the help page says the same. Accessed 29 Nov 2026."),
+    ("How much is Jotform Enterprise?", "Jotform does not publish an Enterprise price. The quote depends on seats, security, the data you collect, and add-ons. There is no month-to-month option, and the term is paid up front. Accessed 29 Nov 2026."),
+    ("How many users are in the Enterprise base package?", "The base package includes up to 5 permitted users. Extra users are sold in bundles of 5. Each user needs a unique person and email. Accessed 29 Nov 2026."),
+    ("Can I add a user to Jotform Gold?", "No. Gold is a 1-user plan. HIPAA features are listed on Gold and on Enterprise. Accessed 29 Nov 2026."),
+]
 FORMULA_DEFAULT = (
     "4 people. Annual billing. HIPAA is off. Discount is off. "
     "One Gold account is $1,188. "
@@ -97,7 +111,7 @@ REST = r"""
   <p id="jf-collab">Separate accounts mean separate forms and submissions for each person. Those people can use Form Collaboration, and they can share data through Jotform Tables. Enterprise is one shared workspace.</p>
   <p class="paid-partnership-note">Paid partnership with Jotform (#JotformPartner)</p>
   <div class="cta-stack">
-    <a class="btn-cta" href="__JOTFORM_PRICING__" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="subpage-summary">Jotform pricing &rarr;</a>
+    <a class="btn-cta" href="/go/jotform" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="subpage-summary">See Jotform pricing &rarr;</a>
   </div>
 </section>
 
@@ -105,7 +119,7 @@ REST = r"""
   <h2>Plan prices and limits</h2>
   <div class="table-wrap editorial-gap-table mobile-cards">
     <table>
-      <caption>List prices checked 15 Nov 2026. Monthly Year-1 totals are the monthly rate times 12.</caption>
+      <caption>List prices checked 29 Nov 2026. Monthly Year-1 totals are the monthly rate times 12.</caption>
       <thead>
         <tr>
           <th>Plan</th>
@@ -155,7 +169,7 @@ REST = r"""
   <ul class="key-list">
     <li>A standard plan has a 30-day money-back guarantee: a full refund if you cancel within 30 days of payment. You can cancel at any time. It is a recurring subscription.</li>
     <li>Enterprise has no month-to-month price. Fees for the whole term are paid up front. There is no trial and no refund. Users added during the term are prorated.</li>
-    <li>Jotform staff say a standard plan cannot add seats, and sharing a login is against the Terms of Use. Enterprise requires a unique person and email for each user, does not allow group aliases, includes up to 5 users in the base package, and sells extra users in bundles of 5. <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/answers/34688901-inquiry-about-multi-user-organizational-account-options" target="_blank" rel="noopener">Jotform staff answer on multi-user accounts</a> <span class="src-date">Accessed 15 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/answers/35726381-adding-another-user-to-license" target="_blank" rel="noopener">Jotform staff answer on adding a user</a> <span class="src-date">Accessed 15 Nov 2026.</span></span></li>
+    <li>Jotform staff say a standard plan cannot add seats, and sharing a login is against the Terms of Use. Enterprise requires a unique person and email for each user, does not allow group aliases, includes up to 5 users in the base package, and sells extra users in bundles of 5. <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/answers/34688901-inquiry-about-multi-user-organizational-account-options" target="_blank" rel="noopener">Jotform staff answer on multi-user accounts</a> <span class="src-date">Accessed 29 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/answers/35726381-adding-another-user-to-license" target="_blank" rel="noopener">Jotform staff answer on adding a user</a> <span class="src-date">Accessed 29 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/answers/37046991-account-management-request-for-more-user-seats-without-enterprise-plan" target="_blank" rel="noopener">Jotform staff answer on sub-users</a> <span class="src-date">Accessed 29 Nov 2026.</span></span></li>
     <li>HIPAA features are unavailable on Starter, Bronze, and Silver, and available on Gold and Enterprise. Eligible customers with HIPAA features enabled can sign a BAA with Jotform.</li>
     <li>On a HIPAA server, administrators only see submission data that was explicitly shared with them. The HIPAA server add-on price, and any extra BAA or HIPAA fee on Enterprise, are unknown.</li>
     <li>Whether several separate individual accounts are fine in practice when an organization wants shared data is unknown.</li>
@@ -163,8 +177,17 @@ REST = r"""
   </ul>
 </section>
 
-<p class="summary-caveat">Checked 15 Nov 2026. <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/pricing/" target="_blank" rel="noopener">Jotform pricing</a> <span class="src-date">Accessed 15 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/teams/pricing/" target="_blank" rel="noopener">Jotform teams pricing</a> <span class="src-date">Accessed 15 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/enterprise/faq/" target="_blank" rel="noopener">Jotform Enterprise FAQ</a> <span class="src-date">Accessed 15 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/hipaa/" target="_blank" rel="noopener">Jotform HIPAA</a> <span class="src-date">Accessed 15 Nov 2026.</span></span></p>
-""".replace("__JOTFORM_PRICING__", JOTFORM_PRICING)
+<section>
+  <h2>Who should pick which</h2>
+  <ul class="key-list">
+    <li>One person, including someone who needs HIPAA features: a standard plan. HIPAA features are on Gold, not on Bronze or Silver.</li>
+    <li>Several people who each need a login: Enterprise. The price is a quote. The base package includes up to 5 users.</li>
+    <li>A team that can keep forms in separate accounts: one standard plan per person. Sub-users are not on those plans.</li>
+  </ul>
+</section>
+<p class="summary-interpretation"><a href="../../pricing/jotform-pricing-tier-calculator/" data-track="internal-audit">Jotform Bronze price and limits</a> &middot; <a href="../../compare/typeform-vs-jotform-response-limit-and-hipaa-cost/" data-track="internal-audit">Is Typeform HIPAA compliant?</a></p>
+<p class="summary-caveat">Checked 29 Nov 2026. <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/pricing/" target="_blank" rel="noopener">Jotform pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/teams/pricing/" target="_blank" rel="noopener">Jotform teams pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/enterprise/faq/" target="_blank" rel="noopener">Jotform Enterprise FAQ</a> <span class="src-date">Accessed 29 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/hipaa/" target="_blank" rel="noopener">Jotform HIPAA</a> <span class="src-date">Accessed 29 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/help/how-to-view-forms-and-other-shared-assets-in-your-workspace/" target="_blank" rel="noopener">Jotform help on sub-users</a> <span class="src-date">Accessed 29 Nov 2026.</span></span></p>
+"""
 
 SCRIPT = r"""
 <script>
@@ -403,9 +426,10 @@ def build():
     if "$0" in workbench:
         raise SystemExit("workbench still shows $0")
     body = (
-        '<section class="hero">'
-        "<h1>What does Jotform cost in Year 1 for a team of 3 to 4?</h1>"
+        '<section class="hero editorial-hero editorial-hero-wrap">'
+        "<h1>Jotform sub-accounts and Enterprise price</h1>"
         '<p class="lead">%s</p>' % LEAD
+        + HERO
         + "</section>"
         + workbench
         + REST
@@ -419,9 +443,9 @@ def build():
         DESCRIPTION,
         CANONICAL,
         wrap_calculator_shell(body),
-        faqs=None,
+        faqs=FAQS,
         published_date="2026-11-15",
-        modified_datetime="2026-11-15T00:00:00+00:00",
+        modified_datetime="2026-11-29T00:00:00+00:00",
         show_affiliate_note=True,
     )
     copy_to_root(REL)

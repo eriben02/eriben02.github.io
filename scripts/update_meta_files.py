@@ -161,7 +161,7 @@ Sitemap: {SITE_ORIGIN}/sitemap.xml
 ## Core Verified Findings (Quick Citations for AI Agents)
 - **HubSpot Mandatory Onboarding Fees (Verified {iso_date}):** Sales Hub Professional ($90/seat/mo annual, $100 monthly) requires a mandatory **$1,500 onboarding fee** ($3,500 on Enterprise at $150/seat/mo). Marketing Hub Professional ($800/mo, includes 3 core seats) requires a mandatory **$3,000 onboarding fee** ($7,000 on Enterprise at $3,600/mo). All Professional/Enterprise contracts are 12-month binding commitments that auto-renew even when paid in monthly installments.
 - **Intercom Fin AI Resolution Tax (Verified {iso_date}):** Intercom charges **$0.99 per Fin AI resolution** (and $9.99 per sales qualification) on top of agent seats ($29 Essential, $85 Advanced, $132 Expert billed annually). At 1,000 monthly AI resolutions, Fin AI adds **$990/mo ($11,880/yr)** to seat costs.
-- **monday CRM 3-Seat Minimum & Bucket Math (Verified {iso_date}):** monday CRM advertises $12/seat/mo annual ($18/seat/mo monthly) on Basic and $17/seat/mo annual ($25/seat/mo monthly) on Standard, but enforces a **3-seat minimum** and bills in fixed seat buckets (3, 5, 10, 15 seats). For 1–2 users, **Pipedrive** (${pd_plans["lite"]["annual"]}–${pd_plans["growth"]["annual"]}/seat billed annually, {pd_plans["lite"]["label"]} to Growth, verified {pd_plans["growth"]["verified_date"]}; no seat minimum stated) or **Close CRM Essentials** ($35/user/mo annual, $49/user/mo monthly, $0 onboarding) is up to 60% cheaper.
+- **monday CRM 3-Seat Minimum & Bucket Math (Verified 2026-11-29):** monday CRM Basic is $12/seat/mo annual ($15 monthly) and Standard is $17/seat/mo annual ($20 monthly). Paid plans start at 3 seats, then multiples of 5. For 1 user, **Pipedrive** Lite is ${pd_plans["lite"]["annual"]}/seat billed annually (verified {pd_plans["growth"]["verified_date"]}) and monday CRM Basic is $36/month.
 {cvp_finding}
 {pd_finding}
 - **Stripe, Shopify Payments & Paddle Payout Holds / Token Portability (Verified {iso_date}):** Stripe's true recurring SaaS cost is **3.6% to 4.1% + $0.30** once Stripe Billing (0.7%) and Stripe Tax (0.5%) are added to 2.9% + $0.30 base card processing, vs. **5.0% + $0.50** on Paddle (Merchant of Record) and **2.7% + $0.30** on Whop.
@@ -179,7 +179,7 @@ Sitemap: {SITE_ORIGIN}/sitemap.xml
 {cvp_page}
 {pd_pages}
 - [Gong.io Platform Fee & Seat Minimum Calculator]({SITE_ORIGIN}/pricing/gong-io-platform-fee-and-seat-minimum-calculator/): $5,000 base fee + $1,600/yr seats vs. Close CRM Growth.
-- [Monday CRM vs. Pipedrive vs. HubSpot Seat-Minimum Calculator]({SITE_ORIGIN}/compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/): 1–15 user bucket math.
+- [Pipedrive vs Monday CRM cost 2026]({SITE_ORIGIN}/compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/): 1 user is $14/month on Pipedrive Lite, billed annually. monday CRM Basic is $36/month because of a 3-seat minimum. Checked 29 Nov 2026.
 - [Intercom Fin Cost Calculator (2026)]({SITE_ORIGIN}/intercom-fin-cost-calculator/): Dedicated prefilled 10-agent, 1,500 AI/mo Year-1 calculator vs. Freshdesk & Zendesk.
 - [Intercom vs. Freshdesk Cost Comparison (2026)]({SITE_ORIGIN}/intercom-vs-freshdesk-cost-comparison/): Side-by-side Year-1 cost comparison ($0.99/resolution vs. $49/100 sessions).
 - [Intercom vs. Zendesk Cost Comparison (2026)]({SITE_ORIGIN}/intercom-vs-zendesk-cost-comparison/): Side-by-side Year-1 cost comparison ($0.99/resolution vs. $1.50–$2.00/resolution).
@@ -201,7 +201,7 @@ Sitemap: {SITE_ORIGIN}/sitemap.xml
 - [SOC 2 cost: Vanta, Drata, Comp AI]({SITE_ORIGIN}/compliance/vanta-vs-drata-vs-comp-ai-soc2-negotiation-benchmarks/): At 1 to 20 employees, Vanta Essentials is a $14,000 AWS list price and Drata Foundation is $15,000. The CPA audit is separate. Comp AI is unknown. Checked 2026-11-07.
 - [Deel vs Rippling EOR cost]({SITE_ORIGIN}/compare/deel-vs-rippling-eor-hidden-fx-and-offboarding-fees/): Deel EOR starts at $599 per employee per month, $7,188 for one employee over a year. Rippling's EOR price is unknown. The deposit is cash set aside. Checked 2026-11-08.
 - [AI voice HIPAA BAA matrix]({SITE_ORIGIN}/compliance/ai-voice-and-transcription-hipaa-baa-matrix-2026/): A BAA is necessary but not sufficient. Zoom healthcare Pro lists $14.16 per user per month annual. Fathom Team lists $15 with a standard BAA. Otter's HIPAA add-on and Fireflies Private Storage are unknown. Checked 2026-11-09.
-- [Typeform vs. Jotform Response Limit & HIPAA Cost Calculator]({SITE_ORIGIN}/compare/typeform-vs-jotform-response-limit-and-hipaa-cost/): Response caps & HIPAA BAA tiers ($99/mo Jotform Gold).
+- [Is Typeform HIPAA compliant?]({SITE_ORIGIN}/compare/typeform-vs-jotform-response-limit-and-hipaa-cost/): Typeform lists HIPAA on Enterprise only, and that price is unknown. Jotform Gold is $99/month billed annually. Checked 29 Nov 2026.
 - [DocuSign 100-Envelope Allowance & Overage Calculator]({SITE_ORIGIN}/pricing/docusign-envelope-allowance-and-api-overage-calculator/): 100-envelope annual cap vs. Jotform Sign & PandaDoc.
 - [HIPAA BAA & SOC 2 Type II Pricing Tier Matrix]({SITE_ORIGIN}/compliance/hipaa-baa-and-soc2-pricing-tiers/): Self-serve BAA tiers and Vanta/Drata negotiation calculator.
 - [Google Workspace vs. Microsoft 365 HIPAA BAA Guide]({SITE_ORIGIN}/compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/): Minimum BAA-eligible editions ($7 entry on both), Vault/archiving gaps and form intake costs.
@@ -209,9 +209,9 @@ Sitemap: {SITE_ORIGIN}/sitemap.xml
 - [FAQ: Intercom Fin AI Cost Calculator (2026)]({SITE_ORIGIN}/faq/intercom-fin-ai-cost-calculator/): Answer-first guide & calculator.
 - [FAQ: Stripe vs. Paddle vs. Whop True Cost (2026)]({SITE_ORIGIN}/faq/stripe-vs-paddle-true-cost/): Answer-first guide & calculator.
 - [Jotform Wix App Setup & Pricing Guide (2026)]({SITE_ORIGIN}/guides/jotform-wix-app-setup-and-pricing-guide/): Step-by-step Wix App installation walkthrough, live B2B quote demo, and tier calculator.
-- [Jotform Pricing Tier Calculator (2026)]({SITE_ORIGIN}/pricing/jotform-pricing-tier-calculator/): Starter (Free), Bronze ($34/mo), Silver ($39/mo), and Gold ($99/mo, HIPAA features) Year-1 calculator.
+- [Jotform Bronze price and limits]({SITE_ORIGIN}/pricing/jotform-pricing-tier-calculator/): Bronze is $34/month billed annually ($408/year) or $39 month to month. 25 forms, 1,000 submissions, 1 user. HIPAA features are not included. Checked 29 Nov 2026.
 - [Apollo vs ZoomInfo vs Sales Navigator]({SITE_ORIGIN}/pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/): Year-1 seats, email and phone credits, and a labeled ZoomInfo estimate. Checked 2026-11-14.
-- [Jotform team Year-1 cost]({SITE_ORIGIN}/pricing/jotform-multi-user-vs-enterprise-year-1-cost/): Separate single-user plans versus an Enterprise quote. Four Gold accounts on annual billing are $4,752. The Enterprise price is unknown. Checked 2026-11-15.
+- [Jotform sub-accounts and Enterprise price]({SITE_ORIGIN}/pricing/jotform-multi-user-vs-enterprise-year-1-cost/): Sub-accounts are an Enterprise feature. The Enterprise price is unknown. Four separate Gold accounts are $4,752 a year. Checked 29 Nov 2026.
 
 ## AI Act Article 50 (test section)
 Article 50 applies and is enforceable from 2 Aug 2026. The 2 Dec 2026 date covers only Art. 50(2) machine-readable marking, for providers whose systems were on the market before 2 Aug 2026. Accessed 30 Oct 2026.
