@@ -1156,7 +1156,7 @@ class TestSaaSBillCalculators(unittest.TestCase):
     def test_zendesk_and_hubspot_high_intent_calculators(self):
         """Zendesk spotlight pages and the HubSpot onboarding calculator: leads, disclosure, and Year-1 math."""
         zendesk_lead = "10 agents and 1,500 resolutions a month cost $32,700 on Zendesk Suite Team and $10,855 on Freshdesk (2026 prices on this page)."
-        zendesk_vs_lead = "For 10 agents and 1,500 resolutions a month, Zendesk Suite Team is $32,700 and Freshdesk Freddy AI is $10,855, a $21,845 gap (2026)."
+        zendesk_vs_lead = "Zendesk Support Team and Freshdesk Growth both list $19 per agent per month on annual billing. Five agents cost $1,140 in Year 1 on either plan, before AI add-ons (checked 29 Nov 2026)."
         hubspot_pricing_lead = "Five Sales Hub Professional seats are $6,900: $5,400 plus a $1,500 onboarding fee (HubSpot pricing, Oct 2026)."
         hubspot_root_lead = "Sales Hub Professional is $1,500 and Marketing Hub Enterprise is $7,000 (HubSpot catalog, 2026). Five Sales Pro seats are $6,900 in Year 1."
         zendesk_pages = [
@@ -1177,8 +1177,8 @@ class TestSaaSBillCalculators(unittest.TestCase):
             (
                 "zendesk-vs-freshdesk-cost-comparison/index.html",
                 "https://saasbill.io/zendesk-vs-freshdesk-cost-comparison/",
-                "Zendesk vs Freshdesk AI cost – saasbill.io",
-                "Zendesk vs Freshdesk at 1,500 resolutions",
+                "Zendesk vs Freshdesk Year-1 cost 2026 – saasbill.io",
+                "Zendesk vs Freshdesk Year-1 cost",
                 zendesk_vs_lead,
             ),
         ]
@@ -1217,6 +1217,48 @@ class TestSaaSBillCalculators(unittest.TestCase):
             self.assertEqual(out["zd"], 32700)
             self.assertEqual(out["fd"], 10855)
             self.assertEqual(out["saved"], 21845)
+            if rel == "zendesk-vs-freshdesk-cost-comparison/index.html":
+                title_text = re.search(r"<title>(.*?)</title>", html).group(1)
+                desc_text = re.search(r'<meta name="description" content="(.*?)"', html).group(1)
+                self.assertLessEqual(len(title_text), 60, title_text)
+                self.assertLessEqual(len(desc_text), 155, desc_text)
+                self.assertIn("2026", title_text)
+                self.assertIn("Year-1", title_text)
+                self.assertIn("Zendesk vs Freshdesk", title_text)
+                self.assertIn('id="seat-prices"', html)
+                self.assertIn("Zendesk Suite Enterprise + Copilot", html)
+                for price in ("$1,140", "$1,500", "$3,300", "$4,140", "$6,900", "$8,940", "$1,380", "$3,960", "$5,340", "$6,420", "$23/agent", "$107/agent"):
+                    self.assertIn(price, html, price)
+                self.assertIn(">unknown<", html)
+                self.assertIn("Accessed 29 Nov 2026.", html)
+                self.assertIn("https://www.zendesk.com/pricing/", html)
+                self.assertIn("https://www.freshworks.com/freshdesk/pricing/", html)
+                for question in (
+                    "Which is cheaper, Zendesk or Freshdesk?",
+                    "Zendesk vs Freshdesk for small teams?",
+                    "Do Zendesk and Freshdesk have a free plan?",
+                    "What do Zendesk AI agents and Freshdesk Freddy cost?",
+                    "How does Intercom compare with Zendesk and Freshdesk on price?",
+                ):
+                    self.assertEqual(html.count(question), 2, question)
+                self.assertIn('"@type": "FAQPage"', html)
+                self.assertIn('href="../intercom-vs-zendesk-cost-comparison/"', html)
+                self.assertIn('href="../intercom-vs-freshdesk-cost-comparison/"', html)
+                self.assertIn('href="../zendesk-ai-cost-calculator/"', html)
+                self.assertIn("/go/zendesk", html)
+                self.assertIn("/go/freshdesk", html)
+                self.assertIn("Some links are affiliate links. They never change the math.", html)
+
+        for inbound in (
+            "zendesk-ai-cost-calculator/index.html",
+            "pricing/zendesk-ai-resolution-and-automated-outcome-cost/index.html",
+            "intercom-vs-zendesk-cost-comparison/index.html",
+            "intercom-vs-freshdesk-cost-comparison/index.html",
+        ):
+            with open(os.path.join(PUBLIC_DIR, inbound), encoding="utf-8") as f:
+                inbound_html = f.read()
+            self.assertIn("zendesk-vs-freshdesk-cost-comparison/", inbound_html, inbound)
+            self.assertIn("Zendesk vs Freshdesk Year-1 comparison", inbound_html, inbound)
 
         with open(os.path.join(PUBLIC_DIR, "pricing/hubspot-true-cost-and-onboarding-fees/index.html"), encoding="utf-8") as f:
             pricing_html = f.read()

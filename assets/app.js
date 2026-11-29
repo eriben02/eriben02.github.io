@@ -218,7 +218,7 @@ if (typeof window !== "undefined") window.quotePayProfile = quotePayProfile;
     helpdesk: [
       ["./intercom-fin-cost-calculator/", "Intercom Fin AI Cost Calculator", "Year-1 price at $0.99 per resolution versus Freshdesk and Zendesk."],
       ["./zendesk-ai-cost-calculator/", "Zendesk AI Cost Calculator", "Suite seats plus the per-resolution add-on versus Freshdesk and Intercom."],
-      ["./zendesk-vs-freshdesk-cost-comparison/", "Zendesk vs. Freshdesk Cost Comparison", "Year-1 pricing with AI resolutions side by side."]
+      ["./zendesk-vs-freshdesk-cost-comparison/", "Zendesk vs. Freshdesk Cost Comparison", "Year-1 seat prices for every published plan, plus AI usage."]
     ],
     crm: [
       ["./pricing/hubspot-true-cost-and-onboarding-fees/", "HubSpot True Cost &amp; Onboarding", "What HubSpot costs in Year 1 once mandatory onboarding is included."],

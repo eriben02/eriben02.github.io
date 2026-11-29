@@ -477,7 +477,7 @@ function helpdeskCopy() {
     ],
     "zendesk-vs-freshdesk-cost-comparison/index.html": [
       "Zendesk vs. Freshdesk Year-1 Cost &amp; AI Resolution Calculator (2026)",
-      "How Freshdesk saves $21,845 in Year 1 compared to Zendesk Suite Professional + AI",
+      "Why the Year-1 gap is $21,845 at 10 agents and 1,500 resolutions",
       "Head-to-Head Savings:"
     ]
   };

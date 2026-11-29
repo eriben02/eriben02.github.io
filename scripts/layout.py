@@ -421,7 +421,7 @@ def render_related_links(rel_path, prefix):
         ("intercom-vs-zendesk-cost-comparison/index.html", "Intercom vs. Zendesk Cost Comparison", "Real Year-1 price and per-resolution overage."),
         ("pricing/intercom-fin-ai-resolution-cost-calculator/index.html", "Intercom Fin cost per AI resolution", "Year-1 price at $0.99 per AI resolution."),
         ("zendesk-ai-cost-calculator/index.html", "Zendesk AI Cost Calculator", "Suite seats plus the per-resolution add-on versus Freshdesk and Intercom."),
-        ("zendesk-vs-freshdesk-cost-comparison/index.html", "Zendesk vs. Freshdesk Cost Comparison", "Year-1 pricing with AI resolutions side by side."),
+        ("zendesk-vs-freshdesk-cost-comparison/index.html", "Zendesk vs. Freshdesk Cost Comparison", "Year-1 seat prices for every published plan, plus AI usage."),
         ("hubspot-onboarding-fee-calculator/index.html", "HubSpot Onboarding Fee Calculator", "Mandatory setup from $1,500 to $7,000 plus the Year-1 license."),
         ("pricing/zendesk-ai-resolution-and-automated-outcome-cost/index.html", "Zendesk automated resolution cost", "Year-1 total with the seat add-on and the per-resolution cost."),
         ("pricing/stripe-billing-0-7-percent-recurring-tax-calculator/index.html", "Stripe Billing 0.7% Fee, Tax &amp; Chargeback Calculator", "Recurring revenue tax, Stripe Tax, and subscription chargebacks versus Whop and Paddle."),
