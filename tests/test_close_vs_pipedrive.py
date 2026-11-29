@@ -219,7 +219,7 @@ class TestCloseVsPipedriveLinks(unittest.TestCase):
         self.assertIn('id="shell-cta" target="_blank" rel="sponsored nofollow noopener"', html)
         self.assertIn("Try Close (14-day trial) &rarr;", html)
         self.assertIn("Try Pipedrive (14-day trial) &rarr;", html)
-        self.assertEqual(html.count("Some links are affiliate links. They never change the math."), 1)
+        self.assertEqual(html.count("Some links are affiliate links. They never change the math."), 2)
         self.assertIn('class="footer-disclosure" href="../../index.html#methodology"', html)
         self.assertNotIn("SaaSBill may earn a commission", html)
         self.assertNotIn("calc-affiliate-disclosure", html)
@@ -382,8 +382,8 @@ class TestCloseVsPipedriveSources(unittest.TestCase):
                 self.assertIn(round(float(m.replace(",", "")), 2), allowed, "$" + m)
         self.assertIn("$2,760", answer)
         self.assertIn("$4,428", answer)
-        self.assertNotIn("$2,760", lead)
-        self.assertNotIn("$4,428", lead)
+        self.assertIn("$2,760", lead)
+        self.assertIn("$4,428", lead)
         self.assertIn("$1,668/yr less than Pipedrive", answer)
         self.assertIn("$1,668/yr less than Pipedrive", best)
         # Secondary Pipedrive monthly prices never render as numbers.
@@ -404,11 +404,12 @@ class TestCloseVsPipedrivePublishing(unittest.TestCase):
         for bad in ("Erik", "Bengtsson", "SaaSTruth", "\u2014", "&mdash;", "Best option", "Winner"):
             self.assertNotIn(bad, pub, bad)
         self.assertIn(URL, read(os.path.join(ROOT, "sitemap.xml")))
-        self.assertIn("<h1>Close vs Pipedrive (2026): True Year-1 Cost for Your Sales Team, Calling Included</h1>", pub)
+        self.assertIn("<h1>Close vs Pipedrive cost</h1>", pub)
         lead = re.search(r'<p class="lead">(.*?)</p>', pub, re.S).group(1)
-        self.assertEqual(lead.count(". "), 0)
-        self.assertNotIn("$2,760", lead)
-        self.assertNotIn("$4,428", lead)
+        self.assertIn("$2,760", lead)
+        self.assertIn("$4,428", lead)
+        self.assertIn('href="/go/pipedrive"', pub)
+        self.assertIn("See Pipedrive pricing", pub)
         self.assertIn("$2,760", pub)
         self.assertIn("$4,428", pub)
         self.assertIn('"inLanguage": "en-US"', pub)
@@ -428,7 +429,7 @@ class TestCloseVsPipedrivePublishing(unittest.TestCase):
         self.assertNotIn("cp-seg", pub)
         # Footer link wall is collapsed, as on every other page.
         self.assertRegex(pub, r"<details[^>]*>\s*<summary>Browse all calculators and guides</summary>")
-        self.assertEqual(pub.count('class="faq-item"'), 8)
+        self.assertEqual(pub.count('class="faq-item"'), 5)
 
     def test_cloudflare_beacon_static(self):
         html = page()

@@ -498,12 +498,21 @@ def render_related_links(rel_path, prefix):
         "faq/does-hubspot-charge-onboarding-fees-2026/index.html",
         salesforce_rel,
     ]
-    # This comparison should point at the three Pipedrive CRM siblings, in that order.
+    pipedrive_cluster = [
+        close_pipedrive_rel,
+        "compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/index.html",
+        salesforce_rel,
+    ]
+    # Salesforce keeps the three Pipedrive siblings from the search pre-render, in that order.
     if rel_path == salesforce_rel:
         preferred = [
             pipedrive_hubspot_rel,
             close_pipedrive_rel,
             pipedrive_year1_rel,
+        ]
+    elif rel_path in pipedrive_cluster:
+        preferred = [rel for rel in pipedrive_cluster if rel != rel_path] + [
+            rel for rel in crm_order if rel != rel_path and rel not in pipedrive_cluster
         ]
     elif rel_path in crm_order:
         preferred = [rel for rel in crm_order if rel != rel_path]
@@ -582,6 +591,12 @@ def render_related_links(rel_path, prefix):
             "compare/typeform-vs-jotform-response-limit-and-hipaa-cost/index.html",
             sign_rel,
             "guides/jotform-wix-app-setup-and-pricing-guide/index.html",
+        ]
+    elif rel_path == "compare/typeform-vs-jotform-response-limit-and-hipaa-cost/index.html":
+        preferred = [
+            jotform_tier_rel,
+            jotform_team_rel,
+            sign_rel,
         ]
     elif rel_path == radar_rel:
         preferred = [

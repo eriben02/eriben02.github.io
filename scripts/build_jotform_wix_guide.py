@@ -392,15 +392,24 @@ updateJotformWixCalc();
 def build_jotform_pricing_calculator():
     rel = "pricing/jotform-pricing-tier-calculator/index.html"
     slug = "/pricing/jotform-pricing-tier-calculator/"
-    title = "Jotform pricing: Bronze, Silver, Gold – saasbill.io"
+    title = "Jotform Bronze price and limits – saasbill.io"
     desc = (
-        "Starter is $0. Bronze is $34, Silver is $39, and Gold is $99 a month, billed annually. Gold is the HIPAA tier."
+        "Jotform Bronze is $34 a month billed annually ($408 a year), or $39 month to month. "
+        "It includes 25 forms and 1,000 submissions a month for 1 user. HIPAA features are not included. Checked 29 Nov 2026."
     )
+    pricing_go = "/go/jotform-pricing"
+    hipaa_go = "/go/jotform"
 
     body = f"""
-<section class="hero">
-  <h1>Jotform Pricing Tier Calculator (2026): Starter, Bronze, Silver &amp; Gold True Year-1 Cost</h1>
-  <p class="lead">In 2026, Jotform costs $0/month on Starter (100 submissions/mo), $34/month billed annually on Bronze (1,000 submissions/mo), $39/month billed annually on Silver (2,500 submissions/mo), and $99/month billed annually on Gold, with 10,000 submissions/month (source: Jotform official pricing page, verified Oct 2026). Eligible customers with HIPAA features enabled can sign a BAA with Jotform (source: Jotform HIPAA page, checked 15 Nov 2026). Because Silver costs only $5/month ($60/year) more than Bronze on annual billing while increasing monthly submissions 2.5x and storage 10x, Silver is the sweet spot for growing B2B teams.</p>
+<section class="hero editorial-hero editorial-hero-wrap">
+  <h1>Jotform Bronze price and limits</h1>
+  <p class="lead">Jotform Bronze is $34 a month billed annually ($408 a year), or $39 month to month. It includes 25 forms and 1,000 submissions a month for 1 user, and HIPAA features are not included.</p>
+  <p class="src-cluster"><a class="src-link" href="https://www.jotform.com/pricing/" target="_blank" rel="noopener">Jotform pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span></p>
+  <div class="cta-stack">
+    <a class="btn-cta" href="{pricing_go}" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="hero">See Jotform pricing &rarr;</a>
+  </div>
+  <p class="summary-caveat">To check the current plan on the vendor page.</p>
+  <p class="summary-caveat"><a class="footer-disclosure" href="../../index.html#methodology">Some links are affiliate links. They never change the math.</a></p>
 </section>
 
 <section class="calc-box" aria-label="Jotform 2026 Tier Calculator">
@@ -419,11 +428,17 @@ def build_jotform_pricing_calculator():
     </div>
   </div>
 
-  <div id="jf-tier-summary" class="summary-strip" aria-live="polite"></div>
+  <div id="jf-tier-summary" class="summary-strip" aria-live="polite">
+    <div class="summary-card result-card card-lowest">
+      <div class="summary-label">Lowest Year-1 cost</div>
+      <div class="summary-metric">$408 / yr &middot; Jotform Bronze</div>
+      <div class="summary-scenario">Based on 800 submissions a month, annual billing</div>
+    </div>
+  </div>
 
   <div class="table-wrap mobile-cards">
     <table>
-      <caption>2026 Jotform Pricing Tiers &amp; Limits (Verified Oct 27, 2026)</caption>
+      <caption>Jotform list prices checked 29 Nov 2026.</caption>
       <thead>
         <tr>
           <th>Jotform Tier</th>
@@ -439,7 +454,7 @@ def build_jotform_pricing_calculator():
   </div>
 
   <p style="margin-top:14px; font-size:0.88rem; color:var(--muted);">
-    Embedding forms on Wix? Read our step-by-step <a href="../../guides/jotform-wix-app-setup-and-pricing-guide/" data-track="internal-audit">Jotform Wix App Setup &amp; Pricing Guide (with live video walkthrough) &rarr;</a> or compare against Typeform in our <a href="../../compare/typeform-vs-jotform-response-limit-and-hipaa-cost/" data-track="internal-audit">Typeform vs. Jotform Calculator &rarr;</a>
+    <a href="../../compare/typeform-vs-jotform-response-limit-and-hipaa-cost/" data-track="internal-audit">Is Typeform HIPAA compliant?</a> &middot; <a href="../../pricing/jotform-multi-user-vs-enterprise-year-1-cost/" data-track="internal-audit">Jotform sub-accounts and Enterprise price</a>
   </p>
 </section>
 
@@ -474,30 +489,24 @@ function runJfTierCalc() {{
   }}
 
   const modeDesc = mode === 'hipaa' ? 'HIPAA BAA required' : (isMonthly ? 'monthly billing' : 'annual billing');
-  const jotformCta = mode === 'hipaa' ? '{JOTFORM_HIPAA_GO}' : '{JOTFORM_PRICING_GO}';
+  const tierHref = mode === 'hipaa' ? '{JOTFORM_HIPAA_GO}' : '{JOTFORM_PRICING_GO}';
+  const tierCta = mode === 'hipaa' ? 'See Jotform HIPAA pricing' : 'See Jotform pricing';
   document.getElementById('jf-tier-summary').innerHTML = `
     <div class="summary-card result-card card-lowest">
-      <div class="summary-label">Recommended Jotform Tier</div>
-      <div class="summary-metric" style="color:var(--emerald);">$${{bestYr.toLocaleString('en-US')}} / yr &middot; ${{bestName}}</div>
+      <div class="summary-label">Lowest Year-1 cost</div>
+      <div class="summary-metric">$${{bestYr.toLocaleString('en-US')}} / yr &middot; ${{bestName}}</div>
       <div class="summary-scenario">Based on ${{subs.toLocaleString('en-US')}} submissions/mo, ${{modeDesc}}</div>
-      <div class="summary-breakdown">$0 mandatory onboarding &middot; Works natively with the Jotform Wix App</div>
       <div class="summary-actions" style="margin-top:8px;">
-        <a class="btn-cta" href="${{jotformCta}}" target="_blank" rel="{JOTFORM_REL}" data-track="vendor-cta" data-vendor="jotform" data-cta-location="jf-tier-summary">View Jotform pricing &rarr;</a>
+        <a class="btn-cta" href="${{tierHref}}" target="_blank" rel="{JOTFORM_REL}" data-track="vendor-cta" data-vendor="jotform" data-cta-location="jf-tier-summary">${{tierCta}} &rarr;</a>
       </div>
-    </div>
-    <div class="summary-card result-card card-hidden">
-      <div class="summary-label">Silver versus Bronze</div>
-      <div class="summary-metric" style="color:var(--rose);">Only +$60 / yr from Bronze to Silver</div>
-      <div class="summary-scenario">Based on annual billing ($34/mo Bronze vs. $39/mo Silver)</div>
-      <div class="summary-breakdown">Paying $5/mo extra for Silver gives 2.5x more monthly submissions (2,500 vs. 1,000) and 10x more file storage (10 GB vs. 1 GB).</div>
     </div>
   `;
 
   const rows = [
-    {{name: 'Jotform Starter (Free)', rate: '$0/mo', quotas: '5 forms · 100 submissions/mo · 100 MB storage', hidden: 'Jotform branding shown on embedded forms', total: '$0/yr', url: '{JOTFORM_PRICING_GO}'}},
-    {{name: 'Jotform Bronze', rate: '$' + bronzeMo + '/mo', quotas: '25 forms · 1,000 submissions/mo · 1 GB storage', hidden: '$0 onboarding · Custom branding unlocked', total: '$' + (bronzeMo * 12).toLocaleString('en-US') + '/yr', url: '{JOTFORM_PRICING_GO}'}},
-    {{name: 'Jotform Silver', rate: '$' + silverMo + '/mo', quotas: '50 forms · 2,500 submissions/mo · 10 GB storage', hidden: 'Lowest cost per submission ($0.015/submission at capacity)', total: '$' + (silverMo * 12).toLocaleString('en-US') + '/yr', url: '{JOTFORM_PRICING_GO}'}},
-    {{name: 'Jotform Gold', rate: '$' + goldMo + '/mo', quotas: '100 forms · 10,000 submissions/mo · 100 GB storage', hidden: 'HIPAA features, BAA available to eligible customers', total: '$' + (goldMo * 12).toLocaleString('en-US') + '/yr', url: '{JOTFORM_HIPAA_GO}'}}
+    {{name: 'Jotform Starter (Free)', rate: '$0/mo', quotas: '5 forms, 100 submissions/mo, 100 MB', hidden: 'Jotform branding stays on the form', total: '$0/yr', url: '{JOTFORM_PRICING_GO}'}},
+    {{name: 'Jotform Bronze', rate: '$' + bronzeMo + '/mo', quotas: '25 forms, 1,000 submissions/mo, 1 GB, 1 user', hidden: 'HIPAA features are not on Bronze', total: '$' + (bronzeMo * 12).toLocaleString('en-US') + '/yr', url: '{JOTFORM_PRICING_GO}'}},
+    {{name: 'Jotform Silver', rate: '$' + silverMo + '/mo', quotas: '50 forms, 2,500 submissions/mo, 10 GB, 1 user', hidden: 'HIPAA features are not on Silver', total: '$' + (silverMo * 12).toLocaleString('en-US') + '/yr', url: '{JOTFORM_PRICING_GO}'}},
+    {{name: 'Jotform Gold', rate: '$' + goldMo + '/mo', quotas: '100 forms, 10,000 submissions/mo, 100 GB, 1 user', hidden: 'HIPAA features are on Gold', total: '$' + (goldMo * 12).toLocaleString('en-US') + '/yr', url: '{JOTFORM_HIPAA_GO}'}}
   ];
 
   if (typeof window.saasbillApplyWorkbench === 'function') {{
@@ -508,9 +517,9 @@ function runJfTierCalc() {{
       total: bestYr,
       baseLabel: modeDesc,
       hiddenLabel: 'This tier price is the advertised rate',
-      bestHtml: '<strong>Recommended:</strong> ' + bestName + ' at $' + bestYr.toLocaleString('en-US') + '/yr.',
-      ctaHref: jotformCta,
-      ctaLabel: 'View Jotform pricing',
+      bestHtml: '<strong>Lowest Year-1 cost:</strong> ' + bestName + ' at $' + bestYr.toLocaleString('en-US') + '/yr.',
+      ctaHref: tierHref,
+      ctaLabel: tierCta,
       ctaVendor: 'jotform'
     }});
     var shellCta = document.getElementById('shell-cta');
@@ -526,7 +535,7 @@ function runJfTierCalc() {{
       <td data-label="Included Quotas">${{r.quotas}}</td>
       <td data-label="Hidden Cost Highlight">${{r.hidden}}</td>
       <td data-label="True Year-1 Cost"><strong>${{r.total}}</strong></td>
-      <td data-label="Action"><a class="btn-secondary" href="${{r.url}}" target="_blank" rel="{JOTFORM_REL}" data-track="vendor-cta" data-vendor="jotform" data-cta-location="jf-tier-table">View Jotform pricing &rarr;</a></td>
+      <td data-label="Action"><a class="btn-secondary" href="${{r.url}}" target="_blank" rel="{JOTFORM_REL}" data-track="vendor-cta" data-vendor="jotform" data-cta-location="jf-tier-table">See Jotform pricing &rarr;</a></td>
     </tr>
   `).join('');
 }}
@@ -543,16 +552,58 @@ runJfTierCalc();
 
     faqs = [
         (
-            "How much does Jotform cost per month in 2026?",
-            "On annual billing in 2026, Jotform Starter is free ($0/mo for 5 forms and 100 submissions/mo), Bronze is $34/mo (25 forms, 1,000 submissions/mo), Silver is $39/mo (50 forms, 2,500 submissions/mo), and Gold is $99/mo (100 forms, 10,000 submissions/mo).",
+            "What does Jotform Bronze include?",
+            "25 forms, 1,000 submissions a month, 1 GB of upload space, and 1 user. HIPAA features are not on Bronze. Accessed 29 Nov 2026.",
         ),
         (
-            "Does Jotform charge extra to embed forms on Wix?",
-            "No. The official Jotform Wix App is free to install from the Wix App Market across all Jotform tiers, including the free Starter plan.",
+            "How much is Jotform Bronze if you pay month to month?",
+            "Bronze is $39 a month, which is $468 over 12 months. Annual billing is $34 a month, $408 for the year. Accessed 29 Nov 2026.",
+        ),
+        (
+            "Is Jotform Bronze HIPAA compliant?",
+            "No. Jotform lists HIPAA features on Gold and Enterprise only. Accessed 29 Nov 2026.",
+        ),
+        (
+            "What is the next plan after Jotform Bronze?",
+            "Silver is $39 a month billed annually, with 50 forms and 2,500 submissions a month. It is still 1 user, and HIPAA features are not included. Accessed 29 Nov 2026.",
         ),
     ]
 
-    render_page(rel, title, desc, slug, wrap_calculator_shell(body), faqs=faqs, published_date="2026-10-30")
+    who = """
+<section>
+  <h2>Who should pick which</h2>
+  <ul class="key-list">
+    <li>Up to 1,000 submissions a month, one user, no HIPAA: Bronze.</li>
+    <li>You need HIPAA features: Gold, not Bronze. Enterprise is a quote.</li>
+    <li>More than one person needs a login: Enterprise. Bronze cannot add a user.</li>
+  </ul>
+</section>
+"""
+    body = body.replace("</section>\n\n<script>", "</section>\n" + who + "\n<script>", 1)
+    page = wrap_calculator_shell(body)
+    for old, new in (
+        ('id="shell-product">Year-1 total<', 'id="shell-product">Jotform Bronze<'),
+        ('id="shell-big">$0<', 'id="shell-big">$408<'),
+        ('id="shell-sub">Matches advertised price ($0 hidden fees).</p>', 'id="shell-sub">800 submissions a month, annual billing.</p>'),
+        ('id="shell-sticker">$0<', 'id="shell-sticker">$408<'),
+        ('id="shell-sticker-note">Advertised price<', 'id="shell-sticker-note">Jotform Bronze<'),
+        ('id="shell-gap">$0<', 'id="shell-gap">$0<'),
+        ('href="#comparison" data-track="vendor-cta" data-vendor="saasbill" data-cta-location="workbench">See pricing &rarr;</a>',
+         'href="/go/jotform-pricing" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="workbench">See Jotform pricing &rarr;</a>'),
+    ):
+        if old not in page:
+            raise SystemExit("missing bronze shell text: " + old)
+        page = page.replace(old, new, 1)
+    render_page(
+        rel,
+        title,
+        desc,
+        slug,
+        page,
+        faqs=faqs,
+        published_date="2026-10-30",
+        modified_datetime="2026-11-29T00:00:00+00:00",
+    )
 
 
 def copy_published(rel):

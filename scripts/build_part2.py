@@ -268,16 +268,20 @@ def _fill_pd(text):
                 .replace("__PD_LITE__", str(PD_LITE))
                 .replace("__PD_GROWTH_3__", str(3 * PD_GROWTH))
                 .replace("__PD_GROWTH__", str(PD_GROWTH))
+                .replace("__PD_LITE_YEAR__", str(PD_LITE * 12))
                 .replace("__PD_VERIFIED__", PD_VERIFIED_HUMAN))
 
 
 p4_body = """
-<section class="hero">
-  <h1>Why a "$12/seat" CRM costs $36 a month for a solo founder.</h1>
-  <p class="lead">A solo user on monday CRM Basic pays $36 a month for 3 seats (monday.com pricing). Pipedrive and Close bill each seat you use.</p>
-  <div class="geo-direct-answer">
-    <p><strong>The short version:</strong> For <strong>1 user</strong>, <strong>Pipedrive</strong> ($__PD_LITE__/mo __PD_LITE_LABEL__ or $__PD_GROWTH__/mo Growth, billed annually) is up to <strong>60% cheaper</strong> than <strong>monday CRM</strong> because monday CRM enforces a <strong>3-seat minimum</strong> ($36/mo Basic [$12/seat annual, $18/seat monthly] or $51/mo Standard [$17/seat annual, $25/seat monthly] minimum). For <strong>2 users</strong>, monday CRM still bills for 3 seats ($25.50/user/mo effective rate on Standard). At <strong>exactly 3, 5, or 10 users</strong>, however, monday CRM becomes the lowest-cost full-featured CRM at $51/mo (3 users) vs. $__PD_GROWTH_3__/mo on Pipedrive Growth and $270/mo (+ $1,500 onboarding) on HubSpot Sales Pro.</p>
+<section class="hero editorial-hero editorial-hero-wrap">
+  <h1>Pipedrive vs Monday CRM cost 2026</h1>
+  <p class="lead">For 1 user, Pipedrive Lite is $__PD_LITE__ a month billed annually ($__PD_LITE_YEAR__ a year). monday CRM Basic bills a 3-seat minimum at $12 a seat, so 1 user is $36 a month ($432 a year).</p>
+  <p class="src-cluster"><a class="src-link" href="https://www.pipedrive.com/en/pricing" target="_blank" rel="noopener">Pipedrive pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span> <a class="src-link" href="https://monday.com/pricing" target="_blank" rel="noopener">monday.com pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span></p>
+  <div class="cta-stack">
+    <a class="btn-cta" href="/go/pipedrive" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="pipedrive" data-cta-location="hero">See Pipedrive pricing &rarr;</a>
   </div>
+  <p class="summary-caveat">To check the current plan on the vendor page.</p>
+  <p class="summary-caveat"><a class="footer-disclosure" href="../../index.html#methodology">Some links are affiliate links. They never change the math.</a></p>
 </section>
 
 <section class="calc-box">
@@ -291,17 +295,24 @@ p4_body = """
     <div class="control-group">
       <label for="sm-tier">Plan tier comparison</label>
       <select id="sm-tier">
-        <option value="entry">Entry / Basic ($12/seat annual · $18 monthly)</option>
-        <option value="standard" selected>Standard / Pro ($17/seat annual · $25 monthly)</option>
+        <option value="entry" selected>Basic ($12/seat annual, $15 monthly)</option>
+        <option value="standard">Standard ($17/seat annual, $20 monthly)</option>
       </select>
     </div>
   </div>
-  <div id="sm-summary" class="summary-strip" aria-live="polite"></div>
+  <div id="sm-summary" class="summary-strip" aria-live="polite">
+    <div class="summary-card card-lowest">
+      <div class="summary-label">Lowest Year-1 cost</div>
+      <div class="summary-metric">$168 / yr (Pipedrive)</div>
+      <div class="summary-scenario">1 user, Basic tier, annual billing. monday CRM Basic is $432 for the 3-seat minimum.</div>
+      <div class="summary-actions"><a class="btn-cta" href="/go/pipedrive" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="pipedrive" data-cta-location="summary-card">See Pipedrive pricing &rarr;</a></div>
+    </div>
+  </div>
   <p class="summary-interpretation"><strong>How to read this comparison:</strong> Lowest cost depends on whether your team size lands on a 1:1 seat count (1, 2, 4, 6&ndash;9 users) or cleanly matches monday CRM&rsquo;s 3, 5, 10, or 15-seat buckets.</p>
   <p class="summary-interpretation"><a href="../close-vs-pipedrive-year-1-cost-calculator/" data-track="internal-audit">Comparing only Close and Pipedrive? Include calling costs &rarr;</a></p>
   <div class="table-wrap mobile-cards">
     <table>
-      <caption>Effective Per-User CRM Cost After Seat Minimums &amp; Seat Buckets (USD, verified Oct 25, 2026; Pipedrive verified __PD_VERIFIED__)</caption>
+      <caption>Seat prices checked 29 Nov 2026. Pipedrive annual prices checked __PD_VERIFIED__. HubSpot Sales Hub dollars were not readable on the public pricing page that day, so that row is unknown.</caption>
       <thead>
         <tr>
           <th>CRM Platform</th>
@@ -318,14 +329,15 @@ p4_body = """
 </section>
 
 <section>
-  <h2>When to pick Pipedrive vs. monday CRM</h2>
-  <p class="section-tldr">Choose <strong>Pipedrive</strong> or <strong>Close CRM</strong> when you have 1, 2, 4, 6, 7, 8, or 11–12 users, where monday CRM forces you to pay for unused seats. Choose <strong>monday CRM</strong> when your headcount lands cleanly on 3, 5, 10, or 15 users.</p>
-  <div class="evidence-box">
-    <strong>Why monday CRM’s 3-seat minimum and 5-seat increments matter</strong>
-    <p style="margin-top:6px;">monday.com’s pricing selector starts at 3 seats and steps in fixed increments (3, 5, 10, 15, 20, 25...). Teams with 1, 2, 4, or 6–9 users pay for unallocated seats in their bucket.</p>
-    <cite>Source: <a href="https://monday.com/pricing" target="_blank" rel="noopener">monday.com Official Pricing Page &amp; Seat Selector</a></cite>
-  </div>
+  <h2>Who should pick which</h2>
+  <ul class="key-list">
+    <li>1 or 2 people: Pipedrive bills the seats you use. monday CRM paid plans start at 3 seats, then move in steps of 5.</li>
+    <li>Exactly 3, 5, or 10 people: monday CRM Standard is $17 a seat billed annually, so 3 seats are $51 a month. Pipedrive Growth is $__PD_GROWTH__ a seat, so 3 seats are $__PD_GROWTH_3__ a month. monday CRM is lower when the bucket matches the team.</li>
+    <li>You need a HubSpot Sales Hub dollar figure from this check: unknown. The public pricing page did not show a readable seat price on 29 Nov 2026.</li>
+  </ul>
+  <p class="src-cluster"><a class="src-link" href="https://support.monday.com/hc/en-us/articles/4405633151634-Plans-and-pricing-for-monday-com" target="_blank" rel="noopener">monday.com plans and pricing</a> <span class="src-date">Page updated 27 Nov 2026. Accessed 29 Nov 2026.</span></p>
 </section>
+<p class="summary-interpretation"><a href="../close-vs-pipedrive-year-1-cost-calculator/" data-track="internal-audit">Close vs Pipedrive cost</a> &middot; <a href="../pipedrive-vs-salesforce-starter-and-pro-suite-cost/" data-track="internal-audit">Pipedrive vs Salesforce Year-1 cost</a></p>
 
 <script>
 function getMondayBucket(u) {
@@ -341,17 +353,13 @@ function updateSmCalc() {
   const monRate = tier === 'entry' ? 12 : 17;
   const pipeRate = tier === 'entry' ? __PD_LITE__ : __PD_GROWTH__;
   const closeRate = tier === 'entry' ? 35 : 99;
-  const hsRate = tier === 'entry' ? 15 : 90;
-  const hsOnboard = tier === 'entry' ? 0 : 1500;
   const monSeats = getMondayBucket(u);
   const monMo = monSeats * monRate;
   const pipeMo = u * pipeRate;
   const closeMo = u * closeRate;
-  const hsMo = u * hsRate;
   const pipeYr = pipeMo * 12;
   const closeYr = closeMo * 12;
   const monYr = monMo * 12;
-  const hsYr = hsMo * 12 + hsOnboard;
   const unusedSeats = Math.max(0, monSeats - u);
   const unusedCostYr = unusedSeats * monRate * 12;
   const tierLabel = tier === 'entry' ? 'Entry / Basic tier' : 'Standard / Growth tier';
@@ -359,24 +367,19 @@ function updateSmCalc() {
 
   const smSummary = document.getElementById('sm-summary');
   if (smSummary) {
-    const lowestIsPipe = pipeYr <= monYr;
-    const lowName = lowestIsPipe ? 'Pipedrive CRM' : 'monday CRM';
-    const lowYr = lowestIsPipe ? pipeYr : monYr;
-    const lowUrl = lowestIsPipe ? '/go/pipedrive' : 'https://monday.com/pricing';
-    const lowVendor = lowestIsPipe ? 'pipedrive-crm' : 'monday-crm';
-    const lowCta = lowestIsPipe ? 'Explore Pipedrive plans &rarr;' : 'View monday CRM pricing &rarr;';
+    const mondayLower = monYr < pipeYr;
+    const lowName = mondayLower ? 'monday CRM' : 'Pipedrive';
+    const lowYr = mondayLower ? monYr : pipeYr;
     smSummary.innerHTML = `
       <div class="summary-card card-lowest">
-        <div class="summary-label">Lowest Year-1 Total for ${u} User${u === 1 ? '' : 's'}</div>
-        <div class="summary-metric" style="color:var(--emerald);">$${lowYr.toLocaleString()} / yr (${lowName.split(" ")[0]})</div>
+        <div class="summary-label">Lowest Year-1 cost</div>
+        <div class="summary-metric">$${lowYr.toLocaleString()} / yr (${lowName})</div>
         <div class="summary-scenario">${scenarioLine}</div>
-        <div class="summary-breakdown">${lowestIsPipe ? `$${pipeYr.toLocaleString()} licenses (${u} exact seat${u===1?'':'s'}) + $0 onboarding` : `$${monYr.toLocaleString()} licenses (${monSeats}-seat bucket) + $0 onboarding`}</div>
-        <div class="summary-caveat"><strong>Contract note:</strong> ${lowestIsPipe ? 'Pipedrive bills strictly 1:1 per active user with no seat-bucket padding.' : `At ${u} users, monday CRM's ${monSeats}-seat bucket beats 1:1 per-seat pricing.`}</div>
+        <div class="summary-breakdown">${mondayLower ? `monday CRM is lower at this headcount ($${monYr.toLocaleString()} for a ${monSeats}-seat bucket). Pipedrive is $${pipeYr.toLocaleString()}.` : `Pipedrive is $${pipeYr.toLocaleString()} for ${u} seat${u===1?'':'s'}. monday CRM is $${monYr.toLocaleString()} for ${monSeats} seats.`}</div>
         <div class="summary-actions">
           <div class="cta-stack">
-            <a class="btn-cta" href="${lowUrl}" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="${lowVendor}" data-cta-location="summary-card">${lowCta}</a>
+            <a class="btn-cta" href="/go/pipedrive" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="pipedrive" data-cta-location="summary-card">See Pipedrive pricing &rarr;</a>
           </div>
-          <a class="summary-audit-link" href="/go/close" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="close-crm" data-cta-location="summary-card">Check Close CRM (1:1 seats + built-in calling) &rarr;</a>
         </div>
       </div>
       <div class="summary-card card-hidden">
@@ -392,16 +395,12 @@ function updateSmCalc() {
         </div>
       </div>
       <div class="summary-card card-highest">
-        <div class="summary-label">HubSpot (${tier === 'entry' ? 'Starter' : 'Sales Pro'})</div>
-        <div class="summary-metric">$${hsYr.toLocaleString()} / yr</div>
+        <div class="summary-label">HubSpot Sales Hub</div>
+        <div class="summary-metric">unknown</div>
         <div class="summary-scenario">${scenarioLine}</div>
-        <div class="summary-breakdown">$${(hsMo * 12).toLocaleString()} licenses + $${hsOnboard.toLocaleString()} mandatory onboarding</div>
-        <div class="summary-caveat"><strong>Contract note:</strong> ${hsOnboard > 0 ? 'Includes mandatory $1,500 Sales Hub Pro onboarding fee and 12-month commitment.' : 'Starter tier has $0 onboarding fee but limited automation.'}</div>
+        <div class="summary-breakdown">The seat price and onboarding fee were not readable on the public pricing page on 29 Nov 2026.</div>
         <div class="summary-actions">
-          <div class="cta-stack">
-            <a class="btn-secondary" href="https://www.hubspot.com/pricing" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="hubspot" data-cta-location="summary-card">View HubSpot pricing &rarr;</a>
-          </div>
-          <a class="summary-audit-link" href="../../pricing/hubspot-true-cost-and-onboarding-fees/" data-track="internal-audit">Read HubSpot onboarding audit &rarr;</a>
+          <a class="summary-audit-link" href="https://www.hubspot.com/pricing/sales" target="_blank" rel="noopener">HubSpot Sales pricing</a>
         </div>
       </div>
     `;
@@ -415,10 +414,10 @@ function updateSmCalc() {
       total: monYr,
       baseLabel: u + ' users at $' + monRate + '/seat',
       hiddenLabel: unusedSeats + ' unused seats in the ' + monSeats + '-seat bucket',
-      bestHtml: '<strong>Lowest modeled cost:</strong> ' + (pipeYr <= monYr ? 'Pipedrive' : 'monday CRM') + ' at $' + Math.min(pipeYr, monYr).toLocaleString() + '/yr.',
-      ctaHref: pipeYr <= monYr ? '/go/pipedrive' : 'https://monday.com/pricing',
-      ctaLabel: pipeYr <= monYr ? 'Explore Pipedrive plans' : 'View monday CRM pricing',
-      ctaVendor: pipeYr <= monYr ? 'pipedrive-crm' : 'monday-crm'
+      bestHtml: '<strong>Lowest Year-1 cost:</strong> ' + (monYr < pipeYr ? 'monday CRM' : 'Pipedrive') + ' at $' + Math.min(pipeYr, monYr).toLocaleString() + '/yr.',
+      ctaHref: '/go/pipedrive',
+      ctaLabel: 'See Pipedrive pricing',
+      ctaVendor: 'pipedrive'
     });
   }
 
@@ -429,7 +428,7 @@ function updateSmCalc() {
       <td data-label="Billed Seats"><span class="badge badge-low">${u} seat(s) (exact 1:1)</span></td>
       <td data-label="Effective Cost / User" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$${pipeRate.toFixed(2)} / user / mo</td>
       <td data-label="Total Annual Bill" class="price-highlight">$${pipeYr.toLocaleString()} / yr<div class="cell-scenario">${scenarioLine}</div></td>
-      <td data-label="Next Step"><div class="cta-stack"><a class="btn-secondary" href="/go/pipedrive" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="pipedrive-crm" data-cta-location="table-row">Explore Pipedrive plans &rarr;</a></div></td>
+      <td data-label="Next Step"><div class="cta-stack"><a class="btn-secondary" href="/go/pipedrive" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="pipedrive" data-cta-location="table-row">See Pipedrive pricing &rarr;</a></div></td>
     </tr>
     <tr>
       <td data-label="CRM Platform"><strong>Close CRM (${tier === 'entry' ? 'Essentials' : 'Growth'})</strong> <span class="status-pill status-verified">Verified</span><div class="source-inline">Verified source: <a href="https://www.close.com/pricing" target="_blank" rel="noopener">Close pricing &nearr;</a></div></td>
@@ -448,12 +447,12 @@ function updateSmCalc() {
       <td data-label="Next Step"><div class="cta-stack"><a class="btn-secondary" href="https://monday.com/pricing" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="monday-crm" data-cta-location="table-row">View monday CRM pricing &rarr;</a></div></td>
     </tr>
     <tr>
-      <td data-label="CRM Platform"><strong>HubSpot Sales Hub (${tier === 'entry' ? 'Starter' : 'Professional'})</strong> <span class="status-pill status-verified">Verified</span><div class="source-inline">Verified source: <a href="https://www.hubspot.com/pricing/sales" target="_blank" rel="noopener">HubSpot pricing &nearr;</a></div></td>
-      <td data-label="Advertised Price" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$${hsRate}/seat/mo</td>
-      <td data-label="Billed Seats"><span class="badge ${hsOnboard > 0 ? 'badge-high' : 'badge-low'}">${u} seat(s) ${hsOnboard > 0 ? '+ $1,500 onboarding' : ''}</span></td>
-      <td data-label="Effective Cost / User" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$${((hsMo + hsOnboard / 12) / u).toFixed(2)} / user / mo</td>
-      <td data-label="Total Annual Bill" class="price-highlight">$${hsYr.toLocaleString()} / yr<div class="cell-scenario">${scenarioLine}</div></td>
-      <td data-label="Next Step"><div class="cta-stack"><a class="btn-secondary" href="https://www.hubspot.com/pricing" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="hubspot" data-cta-location="table-row">View HubSpot pricing &rarr;</a></div></td>
+      <td data-label="CRM Platform"><strong>HubSpot Sales Hub</strong> <span class="status-pill status-unknown">Unknown</span><div class="source-inline">Source: <a href="https://www.hubspot.com/pricing/sales" target="_blank" rel="noopener">HubSpot pricing</a> &middot; checked 29 Nov 2026</div></td>
+      <td data-label="Advertised Price">unknown</td>
+      <td data-label="Billed Seats">unknown</td>
+      <td data-label="Effective Cost / User">unknown</td>
+      <td data-label="Total Annual Bill">unknown</td>
+      <td data-label="Next Step">The public page did not show a readable seat price.</td>
     </tr>
   `;
 }
@@ -465,18 +464,34 @@ updateSmCalc();
 """
 
 p4_faqs = [
-    ("Can you buy 1 seat of monday CRM in 2026?", "No. monday CRM enforces a mandatory 3-seat minimum on all paid plans. If you are a solo user on the $12/seat Basic plan ($18/seat billed monthly) or $17/seat Standard plan ($25/seat billed monthly), you must pay for 3 seats ($36/month annual or $54/month monthly on Basic; $51/month annual or $75/month monthly on Standard)."),
-    ("How do monday CRM seat buckets work when adding a 4th or 6th user?", "monday CRM bills in fixed seat buckets of 3, 5, 10, and 15 seats. If you have 4 active users, you must pay for the 5-seat bucket; if you have 6 active users, you must pay for the 10-seat bucket."),
-    ("Which CRM is best for a 1-person or 2-person sales team?", "Pipedrive ($" + str(PD_LITE) + "–$" + str(PD_GROWTH) + "/user/month billed annually, " + PD_LITE_LABEL + " to Growth) and Close CRM Essentials ($35/user/month billed annually, $49/user/month billed monthly; or Solo at $9/month for 1 user) bill strictly 1:1 per active user with $0 mandatory onboarding fees, making them significantly more cost-effective than monday CRM or HubSpot Professional for 1–2 users.")
+    ("Pipedrive vs Monday CRM: what does 1 user cost?", "Pipedrive Lite is $" + str(PD_LITE) + " a seat per month billed annually. monday CRM Basic is $12 a seat billed annually, with a 3-seat minimum, so 1 user is $36 a month. Checked 29 Nov 2026."),
+    ("Monday CRM vs Pipedrive at 3 seats?", "monday CRM Standard is $17 a seat billed annually, so 3 seats are $51 a month. Pipedrive Growth is $" + str(PD_GROWTH) + " a seat, so 3 seats are $" + str(3 * PD_GROWTH) + " a month. monday CRM is lower when the seat count matches a bucket. Checked 29 Nov 2026."),
+    ("Does monday CRM have a 3-seat minimum?", "Yes. The pricing page says plans start from 3 users. After 3 seats, buckets ascend in multiples of 5, so 4 users take 5 seats and 6 users take 10. The support article was updated 27 Nov 2026."),
+    ("What is the monday CRM monthly price?", "On the pricing page, Basic is $15 a seat per month and Standard is $20 a seat per month when not billed annually. Annual prices are $12 and $17. Checked 29 Nov 2026."),
 ]
+
+_p4_html = wrap_calculator_shell(_fill_pd(p4_body))
+for _old, _new in (
+    ('id="shell-product">Year-1 total<', 'id="shell-product">monday CRM<'),
+    ('id="shell-big">$0<', 'id="shell-big">$432<'),
+    ('id="shell-sticker">$0<', 'id="shell-sticker">$144<'),
+    ('id="shell-gap">$0<', 'id="shell-gap">+$288<'),
+    ('id="shell-sub">Matches advertised price ($0 hidden fees).</p>', 'id="shell-sub">2 unused seats in the 3-seat minimum.</p>'),
+    ('href="#comparison" data-track="vendor-cta" data-vendor="saasbill" data-cta-location="workbench">See pricing &rarr;</a>',
+     'href="/go/pipedrive" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="pipedrive" data-cta-location="workbench">See Pipedrive pricing &rarr;</a>'),
+):
+    if _old not in _p4_html:
+        raise SystemExit("missing monday shell text: " + _old)
+    _p4_html = _p4_html.replace(_old, _new, 1)
 
 render_page(
     "compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/index.html",
-    "monday CRM 3-seat minimum cost – saasbill.io",
-    "A solo user on monday CRM Basic pays for 3 seats, $36/month. Pipedrive and Close bill the seats you use.",
+    "Pipedrive vs Monday CRM cost 2026 – saasbill.io",
+    "Pipedrive vs Monday CRM: 1 user is $14 a month on Pipedrive Lite, billed annually. monday CRM Basic is $36 a month because of a 3-seat minimum. Checked 29 Nov 2026.",
     "/compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/",
-    wrap_calculator_shell(_fill_pd(p4_body)),
-    faqs=p4_faqs
+    _p4_html,
+    faqs=p4_faqs,
+    modified_datetime="2026-11-29T00:00:00+00:00",
 )
 
 # ---------------------------------------------------------

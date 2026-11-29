@@ -1,8 +1,9 @@
 """Build the 6 queued calculators + 3 high-intent Answer-First FAQ pages for saasbill.io."""
 import json
 import os
+import re
 
-from layout import DATA_DIR, WORKBENCH_JS, render_page, render_workbench
+from layout import DATA_DIR, PUBLIC_DIR, WORKBENCH_JS, render_page, render_workbench
 
 # Pipedrive row on the Close vs HubSpot page: Premium is the current name of the
 # tier that used to be "Professional". Annual price from data/crm_pricing.json.
@@ -16,11 +17,32 @@ PAGES = [
     {
         "rel": "compare/typeform-vs-jotform-response-limit-and-hipaa-cost/index.html",
         "slug": "/compare/typeform-vs-jotform-response-limit-and-hipaa-cost/",
-        "title": "Typeform vs Jotform HIPAA cost – saasbill.io",
-        "desc": "Jotform Gold is $99/month with a BAA option. Typeform HIPAA is an Enterprise quote. Plus caps at 1,000 responses.",
+        "title": "Is Typeform HIPAA compliant? – saasbill.io",
+        "desc": "Typeform HIPAA compliance is listed on Enterprise only, and that price is unknown. Jotform HIPAA pricing is Gold at $99 a month billed annually. Checked 29 Nov 2026.",
         "summary_id": "tf-summary",
-        "h1": "Typeform vs. Jotform True Cost (2026): Response Caps &amp; HIPAA BAA Tiers",
-        "lead": "Jotform Gold lists 10,000 monthly submissions for $99/month billed annually ($1,188/year) in 2026. Eligible customers with HIPAA features enabled can sign a BAA with Jotform. Typeform requires a custom Enterprise contract (benchmark $6,000+/year) for HIPAA compliance and caps Plus plans at 1,000 responses/month (sources: Jotform HIPAA page, checked 15 Nov 2026, and Typeform pricing pages, verified Oct 2026).",
+        "h1": "Is Typeform HIPAA compliant?",
+        "lead": "Typeform lists HIPAA on Enterprise only, and that price is unknown. Jotform Gold lists HIPAA features at $99 a month billed annually ($1,188 a year).",
+        "modified": "2026-11-29T00:00:00+00:00",
+        "published": "2026-10-30",
+        "hero_extra": """  <p class="src-cluster"><a class="src-link" href="https://www.typeform.com/pricing/" target="_blank" rel="noopener">Typeform pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span> <a class="src-link" href="https://www.jotform.com/hipaa/pricing/" target="_blank" rel="noopener">Jotform HIPAA pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span></p>
+  <div class="cta-stack">
+    <a class="btn-cta" href="/go/jotform" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="hero">See Jotform HIPAA pricing &rarr;</a>
+  </div>
+  <p class="summary-caveat">To check the current plan on the vendor page.</p>
+  <p class="summary-caveat"><a class="footer-disclosure" href="../../index.html#methodology">Some links are affiliate links. They never change the math.</a></p>
+""",
+        "summary_html": """<div class="summary-card result-card card-lowest"><div class="summary-label">Jotform Gold, HIPAA list price</div><div class="summary-metric">$1,188 / yr</div><div class="summary-scenario">2,500 responses a month, HIPAA on. Typeform Enterprise price is unknown.</div></div>""",
+        "shell_replacements": [
+            ('id="shell-product">Year-1 total<', 'id="shell-product">Jotform Gold<'),
+            ('id="shell-big">$0<', 'id="shell-big">$1,188<'),
+            ('id="shell-amt-base">$0<', 'id="shell-amt-base">$1,188<'),
+            ('id="shell-amt-hidden">$0<', 'id="shell-amt-hidden">unknown<'),
+            ('id="shell-sub">Matches advertised price ($0 hidden fees).</p>', 'id="shell-sub">Typeform Enterprise price is unknown.</p>'),
+            ('id="shell-sticker">$0<', 'id="shell-sticker">$1,188<'),
+            ('id="shell-gap">$0<', 'id="shell-gap">unknown<'),
+            ('id="shell-cta" class="btn-cta wb-primary-cta" href="/go/jotform" data-track="vendor-cta" data-vendor="jotform" data-cta-location="workbench">See Jotform HIPAA pricing &rarr;</a>',
+             'id="shell-cta" class="btn-cta wb-primary-cta" href="/go/jotform" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="workbench">See Jotform HIPAA pricing &rarr;</a>'),
+        ],
         "ctrl_label": "Monthly Form Submissions",
         "ctrl_min": 100, "ctrl_max": 10000, "ctrl_step": 100, "ctrl_val": 2500, "ctrl_unit": "responses/mo",
         "opt_label": "Compliance Tier",
@@ -28,25 +50,59 @@ PAGES = [
         "opt2_val": "standard", "opt2_text": "Standard Business Forms (No HIPAA BAA)",
         "winner_name": "Jotform Gold",
         "winner_url": "/go/jotform",
-        "winner_cta": "View Jotform HIPAA pricing",
-        "winner_vendor": "jotform-hipaa",
-        "js_logic": """
+        "winner_cta": "See Jotform HIPAA pricing",
+        "winner_vendor": "jotform",
+        "extra_html": """
+<section>
+  <h2>Who should pick which</h2>
+  <ul class="key-list">
+    <li>You need a published HIPAA list price: Jotform Gold. Starter, Bronze, and Silver do not list HIPAA features.</li>
+    <li>You want Typeform and a BAA: that is Enterprise. The price is not on the pricing page.</li>
+    <li>You do not need HIPAA and you collect about 10,000 responses a month: Typeform Business is $91 a month billed annually ($1,092 a year), which is lower than Gold.</li>
+  </ul>
+</section>
+<p class="summary-interpretation"><a href="../../pricing/jotform-pricing-tier-calculator/" data-track="internal-audit">Jotform Bronze price and limits</a> &middot; <a href="../../pricing/jotform-multi-user-vs-enterprise-year-1-cost/" data-track="internal-audit">Jotform sub-accounts and Enterprise price</a></p>
+""",
+        "js_logic": r"""
         const vol = parseInt(document.getElementById('p-slider').value, 10);
         const mode = document.getElementById('p-select').value;
         document.getElementById('p-slider-val').textContent = vol.toLocaleString('en-US') + ' responses/mo';
-        const jfMo = mode === 'hipaa' ? 99 : (vol <= 1000 ? 34 : (vol <= 2500 ? 39 : 99));
+        let jfName = 'Jotform Bronze';
+        let jfMo = 34;
+        if (mode === 'hipaa' || vol > 2500) { jfName = 'Jotform Gold'; jfMo = 99; }
+        else if (vol <= 100) { jfName = 'Jotform Starter'; jfMo = 0; }
+        else if (vol <= 1000) { jfName = 'Jotform Bronze'; jfMo = 34; }
+        else { jfName = 'Jotform Silver'; jfMo = 39; }
         const jfYr = jfMo * 12;
-        const tfMo = mode === 'hipaa' ? 500 : (vol <= 100 ? 25 : (vol <= 1000 ? 50 : 83));
-        const tfYr = tfMo * 12;
-        const saved = Math.max(0, tfYr - jfYr);
+        const jfHref = '/go/jotform';
+        const jfCta = mode === 'hipaa' ? 'See Jotform HIPAA pricing' : 'See Jotform pricing';
+        let tfName = 'Typeform Business';
+        let tfMo = 91;
+        let tfKnown = true;
+        if (mode === 'hipaa' || vol > 10000) { tfName = 'Typeform Enterprise'; tfKnown = false; }
+        else if (vol <= 10) { tfName = 'Typeform Free'; tfMo = 0; }
+        else if (vol <= 100) { tfName = 'Typeform Basic'; tfMo = 28; }
+        else if (vol <= 1000) { tfName = 'Typeform Plus'; tfMo = 56; }
+        else { tfName = 'Typeform Business'; tfMo = 91; }
+        const tfYr = tfKnown ? tfMo * 12 : null;
+        const tfLower = tfKnown && tfYr < jfYr;
         const rows = [
-          {name: mode === 'hipaa' ? 'Jotform Gold' : 'Jotform (Bronze/Silver/Gold)', plan: '$' + jfMo + '/mo annual', base: '$' + jfYr.toLocaleString('en-US') + '/yr', hidden: mode === 'hipaa' ? 'HIPAA features on Gold' : '$0 extra inside the submission tier', total: '$' + jfYr.toLocaleString('en-US') + '/yr', url: '/go/jotform', cta: 'View Jotform HIPAA pricing', vendor: 'jotform-hipaa', status: 'Verified', src: 'https://www.jotform.com/hipaa/pricing/'},
-          {name: mode === 'hipaa' ? 'Typeform Enterprise (HIPAA)' : 'Typeform (Basic/Plus/Business)', plan: mode === 'hipaa' ? 'Custom (~$500/mo est.)' : '$' + tfMo + '/mo annual', base: '$' + tfYr.toLocaleString('en-US') + '/yr', hidden: mode === 'hipaa' ? 'Mandatory Enterprise upgrade for BAA' : 'Hard response tier jumps at 100 & 1,000/mo', total: '$' + tfYr.toLocaleString('en-US') + '/yr', url: 'https://www.typeform.com/pricing/', cta: 'View Typeform pricing', vendor: 'typeform', status: mode === 'hipaa' ? 'Estimated (Benchmark)' : 'Verified', src: 'https://www.typeform.com/pricing/'}
+          {name: jfName, plan: jfMo === 0 ? 'Free' : '$' + jfMo + '/mo annual', base: '$' + jfYr.toLocaleString('en-US') + '/yr', hidden: mode === 'hipaa' ? 'HIPAA features on Gold' : 'List price for this submission tier', total: '$' + jfYr.toLocaleString('en-US') + '/yr', url: jfHref, cta: jfCta, vendor: 'jotform', status: 'Verified', src: 'https://www.jotform.com/pricing/'},
+          {name: tfName, plan: tfKnown ? (tfMo === 0 ? 'Free' : '$' + tfMo + '/mo annual') : 'Custom', base: tfKnown ? '$' + tfYr.toLocaleString('en-US') + '/yr' : 'unknown', hidden: mode === 'hipaa' ? 'HIPAA is listed on Enterprise only' : 'Response cap for this plan', total: tfKnown ? '$' + tfYr.toLocaleString('en-US') + '/yr' : 'unknown', url: 'https://www.typeform.com/pricing/', cta: 'See Typeform pricing', vendor: 'typeform', status: tfKnown ? 'Verified' : 'Unknown', src: 'https://www.typeform.com/pricing/'}
         ];
+        const lowerLine = !tfKnown
+          ? 'Typeform Enterprise price is unknown, so this page does not call a lower HIPAA cost.'
+          : (tfLower
+            ? 'Typeform is lower on this comparison (' + rows[1].total + '). Jotform is still listed below.'
+            : 'Jotform is lower or equal on this comparison.');
+        customSummaryHtml = '<div class="summary-card result-card card-lowest"><div class="summary-label">Lowest Year-1 cost</div><div class="summary-metric">' + (tfLower ? rows[1].total : rows[0].total) + '</div><div class="summary-scenario">' + (tfLower ? tfName : jfName) + ' &middot; ' + document.getElementById('p-slider-val').textContent + '</div><div class="summary-breakdown">' + lowerLine + '</div><div class="summary-actions"><a class="btn-cta" href="' + jfHref + '" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="summary-card">' + jfCta + ' &rarr;</a></div></div>';
+        if (tfLower) rows.reverse();
         """,
         "faqs": [
-            ("Does Typeform offer a HIPAA BAA on Plus or Business plans in 2026?", "No. Typeform signs a HIPAA Business Associate Agreement (BAA) on custom Enterprise contracts. HIPAA features are on the Jotform self-serve Gold plan at $99/month billed annually ($1,188/year)."),
-            ("How many monthly submissions are included in Jotform Gold vs. Typeform Business?", "Both Jotform Gold ($99/mo annual) and Typeform Business ($83/mo annual) include 10,000 monthly submissions. HIPAA features are on Jotform Gold at that price.")
+            ("Is Typeform HIPAA compliant?", "Typeform's pricing page lists Ensure HIPAA Compliance as Enterprise only. The Enterprise price is not published. Accessed 29 Nov 2026."),
+            ("What is Jotform HIPAA pricing?", "Jotform lists HIPAA features on Gold at $99 a month billed annually ($1,188 a year) and on Enterprise at a custom price. Starter, Bronze, and Silver do not list HIPAA features. Accessed 29 Nov 2026."),
+            ("Does Typeform Plus include HIPAA?", "No. Plus includes 1,000 responses a month at $56 a month billed annually. The pricing comparison marks HIPAA as Enterprise only. Accessed 29 Nov 2026."),
+            ("What does Typeform Business cost without HIPAA?", "Business is $91 a month billed annually ($1,092 a year) and includes 10,000 responses a month. Accessed 29 Nov 2026."),
         ]
     },
     {
@@ -430,6 +486,16 @@ function calcProcessorDisputes(gmv, tx, disputePct, fee) {
 ]
 
 
+def existing_modified(rel):
+    path = os.path.join(PUBLIC_DIR, rel)
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as handle:
+        html = handle.read()
+    match = re.search(r'property="article:modified_time" content="([^"]+)"', html)
+    return match.group(1) if match else None
+
+
 def build_all():
     for p in PAGES:
         listener_ids = ["p-slider", "p-select"] + p.get("extra_listener_ids", [])
@@ -459,14 +525,20 @@ def build_all():
             cta_label=p["winner_cta"],
             cta_vendor=p["winner_vendor"],
         )
+        for old, new in p.get("shell_replacements", []):
+            if old not in shell:
+                raise SystemExit("missing shell text on %s: %s" % (p["rel"], old))
+            shell = shell.replace(old, new, 1)
+        hero_extra = p.get("hero_extra", "")
+        summary_html = p.get("summary_html", "")
         body = f"""
 <section class="hero editorial-hero editorial-hero-wrap">
   <h1>{p["h1"]}</h1>
   <p class="lead">{p["lead"]}</p>
-</section>
+{hero_extra}</section>
 {shell}
 <section aria-label="Comparison">
-  <div class="summary-strip" id="{p["summary_id"]}"></div>
+  <div class="summary-strip" id="{p["summary_id"]}">{summary_html}</div>
   {p.get("after_summary_html", "")}
   {p.get("extra_html", "")}
   <div class="table-wrap editorial-gap-table mobile-cards">
@@ -559,7 +631,7 @@ function runPageCalc() {{
         baseLabel: String(focus.plan || ''),
         hiddenLabel: String(focus.hidden || '').replace(/<[^>]+>/g, ''),
         mathHtml: math,
-        bestHtml: '<strong>Lowest modeled cost:</strong> ' + rows[0].name + ' at ' + rows[0].total + '.',
+        bestHtml: '<strong>Lowest Year-1 cost:</strong> ' + rows[0].name + ' at ' + rows[0].total + '.',
         ctaHref: rows[0].url,
         ctaLabel: rows[0].cta,
         ctaVendor: rows[0].vendor
@@ -584,6 +656,8 @@ runPageCalc();
             p["slug"],
             body,
             faqs=p["faqs"],
+            published_date=p.get("published"),
+            modified_datetime=p.get("modified") or existing_modified(p["rel"]),
         )
 
 

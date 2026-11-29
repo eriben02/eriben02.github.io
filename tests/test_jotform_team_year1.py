@@ -7,10 +7,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 REL = "pricing/jotform-multi-user-vs-enterprise-year-1-cost/index.html"
 URL = "https://saasbill.io/pricing/jotform-multi-user-vs-enterprise-year-1-cost/"
 LEAD = (
-    "Standard plans run on shared servers with online support. "
-    "Enterprise runs on a dedicated server, and the customer signs an agreement."
+    "Jotform sub-accounts are an Enterprise feature, and the Enterprise price is unknown. "
+    "Four separate Gold accounts are $4,752 a year."
 )
-TITLE = "Jotform Year-1 cost, team of 3 to 4 – saasbill.io"
+TITLE = "Jotform sub-accounts and Enterprise price – saasbill.io"
 
 
 def read(path):
@@ -23,7 +23,7 @@ class TestJotformTeamYear1(unittest.TestCase):
         html = read(os.path.join(ROOT, REL))
         public = read(os.path.join(ROOT, "public", REL))
         self.assertEqual(html, public)
-        self.assertIn("<h1>What does Jotform cost in Year 1 for a team of 3 to 4?</h1>", html)
+        self.assertIn("<h1>Jotform sub-accounts and Enterprise price</h1>", html)
         self.assertIn('<p class="lead">%s</p>' % LEAD, html)
         self.assertEqual(html.count(LEAD), 1)
         self.assertIn(TITLE, html)
@@ -38,9 +38,13 @@ class TestJotformTeamYear1(unittest.TestCase):
         self.assertIn("--wb-bar-share: 0%", html)
         self.assertIn("Enterprise is cheaper only if the quote is below $4,752.", html)
         self.assertEqual(html.count("Paid partnership with Jotform (#JotformPartner)"), 1)
-        self.assertEqual(html.count("Some links are affiliate links. They never change the math."), 1)
+        self.assertEqual(html.count("Some links are affiliate links. They never change the math."), 2)
         self.assertIn('rel="sponsored nofollow noopener"', html)
         self.assertIn('href="/go/jotform"', html)
+        self.assertNotIn("/go/jotform-pricing", html)
+        self.assertIn("Does Jotform have sub-accounts?", html)
+        self.assertIn("How much is Jotform Enterprise?", html)
+        self.assertIn('"@type": "FAQPage"', html)
         self.assertNotIn("partner=saasbill", html)
         go = read(os.path.join(ROOT, "go", "jotform", "index.html"))
         self.assertIn("partner=saasbill", go)
@@ -57,7 +61,7 @@ class TestJotformTeamYear1(unittest.TestCase):
         self.assertNotIn("Best option", html)
         self.assertNotIn("SaaSTruth", html)
         self.assertIn("True Year-1 cost", html)
-        self.assertIn("2026-11-15", html)
+        self.assertIn("2026-11-29", html)
         self.assertIn("unknown", html)
         self.assertIn("Yes, I qualify", html)
         self.assertIn('id="jf-quote"', html)
@@ -71,7 +75,9 @@ class TestJotformTeamYear1(unittest.TestCase):
         directory = home[home.index('id="site-directory"'):]
         self.assertIn("./pricing/jotform-multi-user-vs-enterprise-year-1-cost/", directory)
         self.assertIn(URL, read(os.path.join(ROOT, "sitemap.xml")))
-        self.assertIn("<lastmod>2026-11-15T00:00:00+00:00</lastmod>", read(os.path.join(ROOT, "sitemap.xml")))
+        sitemap = read(os.path.join(ROOT, "sitemap.xml"))
+        line = next(row for row in sitemap.splitlines() if "jotform-multi-user-vs-enterprise-year-1-cost" in row)
+        self.assertIn("<lastmod>2026-11-29T00:00:00+00:00</lastmod>", line)
         self.assertEqual(read(os.path.join(ROOT, "sitemap.xml")), read(os.path.join(ROOT, "public", "sitemap.xml")))
         for name in ("llms.txt", "llms-full.txt"):
             self.assertIn(URL, read(os.path.join(ROOT, name)))

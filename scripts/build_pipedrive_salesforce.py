@@ -471,6 +471,7 @@ def build():
         "<h1>Pipedrive vs Salesforce Year-1 cost</h1>"
         "<p class=\"lead\">" + LEAD + "</p>"
         + hero_cta
+        + "<p class=\"summary-interpretation\"><a href=\"../close-vs-pipedrive-year-1-cost-calculator/\" data-track=\"internal-audit\">Close vs Pipedrive cost</a> &middot; <a href=\"../monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/\" data-track=\"internal-audit\">Pipedrive vs Monday CRM cost 2026</a></p>"
         + "</section>"
         + workbench
         + REST
