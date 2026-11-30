@@ -75,6 +75,12 @@ class TestSaaSBillCalculators(unittest.TestCase):
         self.assertEqual(rows_4["monday-crm"]["year1Total"], 5 * 12 * 12)
         self.assertEqual(rows_5["monday-crm"]["effSeats"], 5)
         self.assertEqual(rows_5["monday-crm"]["year1Total"], 5 * 12 * 12)
+        rows_32 = {r["tool"]["id"]: r for r in run_homepage_js_calc(seats=32, ai_vol=0, mode="annual")}
+        rows_45 = {r["tool"]["id"]: r for r in run_homepage_js_calc(seats=45, ai_vol=0, mode="annual")}
+        rows_51 = {r["tool"]["id"]: r for r in run_homepage_js_calc(seats=51, ai_vol=0, mode="annual")}
+        self.assertEqual(rows_32["monday-crm"]["effSeats"], 40)
+        self.assertEqual(rows_45["monday-crm"]["effSeats"], 50)
+        self.assertEqual(rows_51["monday-crm"]["effSeats"], 200)
 
         # close-crm (Essentials: $35/user annual): 1 user -> $35*12 = $420/yr; 5 users -> 5*$35*12 = $2,100/yr
         self.assertEqual(rows_1["close-crm"]["effSeats"], 1)
@@ -141,8 +147,8 @@ class TestSaaSBillCalculators(unittest.TestCase):
         rows_1k_ann = {r["tool"]["id"]: r for r in run_homepage_js_calc(seats=5, ai_vol=1000, mode="annual")}
         rows_1k_mo = {r["tool"]["id"]: r for r in run_homepage_js_calc(seats=5, ai_vol=1000, mode="monthly")}
 
-        self.assertEqual(rows_0["intercom-fin-ai"]["year1Total"], 1740)
-        self.assertEqual(rows_1k_ann["intercom-fin-ai"]["year1Total"], 1740 + 11880)
+        self.assertEqual(rows_0["intercom-fin-ai"]["year1Total"], 1140)
+        self.assertEqual(rows_1k_ann["intercom-fin-ai"]["year1Total"], 1140 + 11880)
 
         self.assertEqual(rows_0["help-scout-plus"]["year1Total"], 2700)
         self.assertEqual(rows_1k_ann["help-scout-plus"]["year1Total"], 2700 + 9000)
@@ -170,16 +176,16 @@ class TestSaaSBillCalculators(unittest.TestCase):
         self.assertEqual(len(payment_rows), 5)
 
     def test_hipaa_and_soc2_flat_vs_per_seat_rules(self):
-        """Jotform Gold ($99/mo), Vanta ($833/mo), and Drata ($625/mo) are flat fees; 1Password ($8.99/mo) scales per seat."""
+        """Jotform Gold ($99/mo) is a flat fee. Vanta and Drata use AWS Marketplace annual lists. 1Password ($8.99/mo) scales per seat."""
         rows_1 = {r["tool"]["id"]: r for r in run_homepage_js_calc(seats=1, ai_vol=0, mode="annual")}
         rows_10 = {r["tool"]["id"]: r for r in run_homepage_js_calc(seats=10, ai_vol=0, mode="annual")}
 
         self.assertEqual(rows_1["jotform-hipaa"]["year1Total"], 99 * 12)
         self.assertEqual(rows_10["jotform-hipaa"]["year1Total"], 99 * 12)
-        self.assertEqual(rows_1["vanta-soc2"]["year1Total"], 833 * 12)
-        self.assertEqual(rows_10["vanta-soc2"]["year1Total"], 833 * 12)
-        self.assertEqual(rows_1["drata-soc2"]["year1Total"], 625 * 12)
-        self.assertEqual(rows_10["drata-soc2"]["year1Total"], 625 * 12)
+        self.assertEqual(rows_1["vanta-soc2"]["year1Total"], 14000)
+        self.assertEqual(rows_10["vanta-soc2"]["year1Total"], 14000)
+        self.assertEqual(rows_1["drata-soc2"]["year1Total"], 15000)
+        self.assertEqual(rows_10["drata-soc2"]["year1Total"], 15000)
         self.assertEqual(rows_1["1password-business"]["year1Total"], round(1 * 8.99 * 12))
         self.assertEqual(rows_10["1password-business"]["year1Total"], round(10 * 8.99 * 12))
 
@@ -463,8 +469,8 @@ class TestSaaSBillCalculators(unittest.TestCase):
         profiles = json.loads(res.stdout)
         expected_totals_and_holds = {
             "stripe-payments": (2683, 12500),
-            "paddle-mor": (3840, 12500),
-            "whop-payments": (2275, 0),
+            "paddle-mor": (3390, 12500),
+            "whop-payments": (2483, 0),
             "lemon-squeezy": (3833, 12500),
             "chargeflow": (0, 0),
         }
@@ -484,9 +490,9 @@ class TestSaaSBillCalculators(unittest.TestCase):
         stripe = profiles["stripe-payments"]
         self.assertEqual(stripe["gapLine"], "+$933/mo (+$11,196/yr, +53% above the $1,750/mo list price)")
         self.assertEqual(stripe["h"], 933)
-        self.assertEqual(profiles["whop-payments"]["without"], 1875)
-        self.assertEqual(profiles["whop-payments"]["h"], 625)
-        self.assertEqual(profiles["paddle-mor"]["h"], 840)
+        self.assertEqual(profiles["whop-payments"]["without"], 2483)
+        self.assertEqual(profiles["whop-payments"]["h"], 833)
+        self.assertEqual(profiles["paddle-mor"]["h"], 390)
         self.assertEqual(profiles["lemon-squeezy"]["h"], 833)
         self.assertEqual(profiles["chargeflow"]["netYr"], 1901)
         self.assertEqual(profiles["chargeflow"]["netMo"], 158)
@@ -886,7 +892,7 @@ class TestSaaSBillCalculators(unittest.TestCase):
         self.assertEqual(out["zd_trap"], "View Zendesk pricing →")
         self.assertEqual(out["cl_save"], "Save $4,800/yr with Close →")
         self.assertEqual(out["hs_trap"], "View HubSpot pricing →")
-        self.assertEqual(out["cf_cta"], "Prevent reserve holds with Chargeflow →")
+        self.assertEqual(out["cf_cta"], "Review Chargeflow dispute recovery →")
 
     def test_priority5_clear_affiliate_disclosure_and_no_em_dashes(self):
         """Priority 5: One footer affiliate line on every listed page, no contradictory claims, no em-dashes."""
@@ -1170,17 +1176,17 @@ class TestSaaSBillCalculators(unittest.TestCase):
             (
                 "intercom-fin-cost-calculator/index.html",
                 "https://saasbill.io/intercom-fin-cost-calculator/",
-                "10 agents and 1,500 Fin resolutions a month cost $21,300 in Year 1 on Essential at $29 a seat plus $0.99 a resolution (Intercom pricing, 2026).",
+                "10 agents and 1,500 Fin resolutions a month cost $20,100 in Year 1 on Essential at $19 a seat plus $0.99 a resolution (Intercom pricing, 30 Nov 2026).",
             ),
             (
                 "pricing/intercom-fin-ai-resolution-cost-calculator/index.html",
                 "https://saasbill.io/pricing/intercom-fin-ai-resolution-cost-calculator/",
-                "10 agents and 1,500 Fin resolutions a month cost $21,300 in Year 1 on Essential at $29 a seat plus $0.99 a resolution (Intercom pricing, 2026).",
+                "10 agents and 1,500 Fin resolutions a month cost $20,100 in Year 1 on Essential at $19 a seat plus $0.99 a resolution (Intercom pricing, 30 Nov 2026).",
             ),
             (
                 "intercom-vs-freshdesk-cost-comparison/index.html",
                 "https://saasbill.io/intercom-vs-freshdesk-cost-comparison/",
-                "At 10 agents and 1,500 resolutions a month, Intercom is $21,300 and Freshdesk is $10,855 (2026 prices on this page).",
+                "At 10 agents and 1,500 resolutions a month, Intercom is $20,100 and Freshdesk is $10,855 (2026 prices on this page).",
             ),
             (
                 "intercom-vs-zendesk-cost-comparison/index.html",
@@ -1195,7 +1201,7 @@ class TestSaaSBillCalculators(unittest.TestCase):
             self.assertIn('id="ai-slider" min="0" max="5000" step="100" value="1500"', html)
             self.assertIn("let currentSpotlightId = 'intercom-fin-ai';", html)
             self.assertIn(expected_lead, html)
-            self.assertIn('id="wb-big-amount">$21,300</span>', html)
+            self.assertIn('id="wb-big-amount">$20,100</span>', html)
             self.assertIn('id="wb-best-option"', html)
             self.assertIn('id="wb-calc-details"', html)
             self.assertIn("Show calculation", html)

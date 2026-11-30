@@ -13,7 +13,7 @@ import build_intercom_freshdesk_migration as page  # noqa: E402
 REL = "exit/intercom-to-freshdesk-ticket-and-help-center-migration/index.html"
 URL = "https://saasbill.io/exit/intercom-to-freshdesk-ticket-and-help-center-migration/"
 DEFAULT_LINE = (
-    "Lower Year-1 cost: Freshdesk, $7,289. Intercom $13,620. Difference $6,331. "
+    "Lower Year-1 cost: Freshdesk, $7,289. Intercom $13,020. Difference $5,731. "
     "This counts one Fin outcome as one Freddy email session. "
     "An outcome is charged once per conversation. "
     "A Freddy email session is a 72-hour window and is charged either way."
@@ -68,19 +68,19 @@ class TestIntercomFreshdeskMigration(unittest.TestCase):
             "billing": "annual",
             "copilot": False,
         })
-        self.assertEqual(result["icSeat"], 174000)
+        self.assertEqual(result["icSeat"], 114000)
         self.assertEqual(result["fin"], 1188000)
-        self.assertEqual(result["icYear"], 1362000)
+        self.assertEqual(result["icYear"], 1302000)
         self.assertEqual(result["fdSeat"], 114000)
         self.assertEqual(result["packs"], 115)
         self.assertEqual(result["freddy"], 563500)
         self.assertEqual(result["migration"], 51400)
         self.assertEqual(result["fdYear"], 728900)
-        self.assertEqual(result["diff"], 633100)
+        self.assertEqual(result["diff"], 573100)
         self.assertEqual(result["lower"], "freshdesk")
         self.assertEqual(page.lower_sentence(result), DEFAULT_LINE)
         html = self.page()
-        self.assertIn("Lower Year-1 cost:</strong> Freshdesk, $7,289. Intercom $13,620. Difference $6,331.", html)
+        self.assertIn("Lower Year-1 cost:</strong> Freshdesk, $7,289. Intercom $13,020. Difference $5,731.", html)
         self.assertIn("Those units are not the same", html)
         self.assertIn("72-hour window", html)
         # One outcome is not forced up to a 50-outcome minimum.
@@ -105,7 +105,7 @@ class TestIntercomFreshdeskMigration(unittest.TestCase):
         self.assertEqual(annual["packs"], 1)
         self.assertEqual(monthly["packs"], 2)
         self.assertEqual(monthly["fdRate"], 23)
-        self.assertEqual(monthly["icRate"], 39)
+        self.assertIsNone(monthly["icRate"])
         growth = page.calc({"agents": 5, "outcomes": 1000, "records": 10000, "freshdesk": "growth", "copilot": True})
         self.assertEqual(growth["copilotState"], "not-on-growth")
         self.assertEqual(growth["copilot"], 0)
@@ -115,7 +115,7 @@ class TestIntercomFreshdeskMigration(unittest.TestCase):
         self.assertEqual(pro["fdSeat"], 330000)
         self.assertEqual(pro["fdYear"], 1118900)
         low = page.calc({"agents": 1, "outcomes": 10, "records": 10000, "copilot": False})
-        self.assertEqual(low["icYear"], 46680)
+        self.assertEqual(low["icYear"], 34680)
         self.assertEqual(low["fdYear"], 74200)
         self.assertEqual(low["lower"], "intercom")
 

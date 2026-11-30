@@ -971,4 +971,9 @@ def render_page(rel_path, title, description, canonical_path, body_html, faqs=No
     os.makedirs(os.path.dirname(full_path), exist_ok=True)
     with open(full_path, "w") as f:
         f.write(html)
+    root_path = os.path.join(BASE_DIR, rel_path)
+    if os.path.abspath(root_path) != os.path.abspath(full_path):
+        os.makedirs(os.path.dirname(root_path), exist_ok=True)
+        with open(root_path, "w") as f:
+            f.write(html)
     print(f"Wrote {full_path} [dateModified={iso_datetime}]")

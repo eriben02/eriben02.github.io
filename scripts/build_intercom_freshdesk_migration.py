@@ -17,12 +17,12 @@ Sources checked 2026-11-04:
   https://clankersupport.com/blog/intercom-fin-pricing
   https://aftersales.co/blog/intercom-pricing
 
-Default example: 5 full seats, Intercom Essential annual ($29), 1,000 Fin
+Default example: 5 full seats, Intercom Essential annual ($19 for new customers), 1,000 Fin
 outcomes a month, Freshdesk Growth annual ($19), Copilot off, 10,000 records.
-Intercom seats $1,740 + Fin $11,880 = $13,620.
+Intercom seats $1,140 + Fin $11,880 = $13,020.
 Freddy: 12,000 sessions, 500 one-time free, 115 packs x $49 = $5,635.
 Freshdesk seats $1,140 + Freddy $5,635 + migration $514 = $7,289.
-Difference $6,331. Freshdesk is lower only because one Fin outcome is counted
+Difference $5,731. Freshdesk is lower only because one Fin outcome is counted
 as one Freddy email session. Those units are not the same.
 
 No Freshworks affiliate link. The program is not approved.
@@ -35,7 +35,7 @@ from layout import BASE_DIR, PUBLIC_DIR, render_page, wrap_calculator_shell
 
 TITLE = "Intercom to Freshdesk Year-1 – saasbill.io"
 DESCRIPTION = (
-    "Five Essential seats and 1,000 Fin outcomes a month cost $13,620 in Year 1. "
+    "Five Essential seats and 1,000 Fin outcomes a month cost $13,020 in Year 1. "
     "Freshdesk Growth plus a 10,000-record move is $7,289. Checked 4 Nov 2026."
 )
 H1 = "Migrate off Intercom Fin without losing ticket history"
@@ -43,8 +43,8 @@ REL = "exit/intercom-to-freshdesk-ticket-and-help-center-migration/index.html"
 CANONICAL = "/exit/intercom-to-freshdesk-ticket-and-help-center-migration/"
 
 IC_RATES = {
-    "annual": {"essential": 29, "advanced": 85, "expert": 132},
-    "monthly": {"essential": 39, "advanced": 99, "expert": 139},
+    "annual": {"essential": 19, "advanced": 85, "expert": 132},
+    "monthly": {"essential": None, "advanced": 99, "expert": 139},
 }
 FD_RATES = {
     "annual": {"growth": 19, "pro": 55, "enterprise": 89},
@@ -222,7 +222,7 @@ BODY = r"""
         <div class="wb-control-item">
           <label class="wb-control-label" for="im-intercom">Intercom plan</label>
           <select id="im-intercom" class="wb-tool-select" data-track="calculator-control" data-control="intercom-plan">
-            <option value="essential" selected>Essential, $29 annual</option>
+            <option value="essential" selected>Essential, $19 for new customers</option>
             <option value="advanced">Advanced, $85 annual</option>
             <option value="expert">Expert, $132 annual</option>
           </select>
@@ -259,7 +259,7 @@ BODY = r"""
       <div class="wb-col-title">Year-1 cost of staying or moving</div>
       <div id="im-vbar" class="wb-vbar-container" aria-live="polite">
         <div class="wb-vbar-row" id="im-row-ic" style="flex: 65 1 0px;">
-          <div class="wb-vbar-block block-base"><span class="wb-block-amount" id="im-amt-ic">$13,620</span></div>
+          <div class="wb-vbar-block block-base"><span class="wb-block-amount" id="im-amt-ic">$13,020</span></div>
           <div class="wb-callout-item"><div class="wb-leader-line"></div><div class="wb-callout-text"><strong>Intercom Year-1</strong><span id="im-sub-ic">Essential, 5 full seats, Fin $11,880</span></div></div>
         </div>
         <div class="wb-vbar-row" id="im-row-fd" style="flex: 35 1 0px;">
@@ -274,11 +274,11 @@ BODY = r"""
       <div class="wb-big-total"><span id="im-big">$7,289</span> <span class="wb-per-year">/ year</span></div>
       <details class="math-drawer" id="im-calc-details">
         <summary>Show calculation</summary>
-        <div class="math-drawer-body" id="im-math">Intercom Essential, annual: 5 full seats x $29 x 12 = $1,740. Fin: 1,000 outcomes a month x 12 x $0.99 = $11,880. Intercom Year-1 $13,620. Freshdesk Growth, annual: 5 agents x $19 x 12 = $1,140. Freddy email sessions counted: 12,000. New-account allowance: 500 once. Packs billed: 115 x $49 = $5,635. Copilot off. Migration: 10,000 records, third-party basic-plan quote $514. Freshdesk Year-1 $7,289. Difference $6,331. Annual billing pools the year's sessions into one pack purchase, because the billing cycle is the year. The 500 free sessions are used once. One Fin outcome is counted as one Freddy email session.</div>
+        <div class="math-drawer-body" id="im-math">Intercom Essential, annual: 5 full seats x $19 x 12 = $1,140. Fin: 1,000 outcomes a month x 12 x $0.99 = $11,880. Intercom Year-1 $13,020. Freshdesk Growth, annual: 5 agents x $19 x 12 = $1,140. Freddy email sessions counted: 12,000. New-account allowance: 500 once. Packs billed: 115 x $49 = $5,635. Copilot off. Migration: 10,000 records, third-party basic-plan quote $514. Freshdesk Year-1 $7,289. Difference $5,731. Annual billing pools the year's sessions into one pack purchase, because the billing cycle is the year. The 500 free sessions are used once. One Fin outcome is counted as one Freddy email session.</div>
       </details>
       <p class="wb-budget-quote" id="im-quote">True Year-1 cost</p>
-      <p class="wb-budget-subnote" id="im-sub">Intercom $13,620. Freshdesk $7,289. One Fin outcome is counted as one Freddy email session.</p>
-      <div class="wb-best-option" id="im-best"><strong>Lower Year-1 cost:</strong> Freshdesk, $7,289. Intercom $13,620. Difference $6,331. This counts one Fin outcome as one Freddy email session. An outcome is charged once per conversation. A Freddy email session is a 72-hour window and is charged either way.</div>
+      <p class="wb-budget-subnote" id="im-sub">Intercom $13,020. Freshdesk $7,289. One Fin outcome is counted as one Freddy email session.</p>
+      <div class="wb-best-option" id="im-best"><strong>Lower Year-1 cost:</strong> Freshdesk, $7,289. Intercom $13,020. Difference $5,731. This counts one Fin outcome as one Freddy email session. An outcome is charged once per conversation. A Freddy email session is a 72-hour window and is charged either way.</div>
       <div class="cta-stack">
         <a id="im-fd-link" class="btn-cta wb-primary-cta" href="https://www.freshworks.com/freshdesk/pricing/" target="_blank" rel="noopener" data-track="vendor-cta" data-vendor="freshdesk" data-cta-location="workbench">Freshdesk pricing</a>
       </div>
@@ -291,7 +291,7 @@ BODY = r"""
 <div id="im-summary" class="summary-strip" aria-live="polite">
   <div class="summary-card result-card">
     <div class="summary-label">Intercom Year-1</div>
-    <div class="summary-metric" id="im-sum-ic">$13,620</div>
+    <div class="summary-metric" id="im-sum-ic">$13,020</div>
     <div class="summary-scenario" id="im-sum-ic-note">Essential, 5 full seats</div>
   </div>
   <div class="summary-card result-card">
@@ -306,7 +306,7 @@ BODY = r"""
   </div>
   <div class="summary-card result-card">
     <div class="summary-label">Difference</div>
-    <div class="summary-metric" id="im-sum-diff">$6,331</div>
+    <div class="summary-metric" id="im-sum-diff">$5,731</div>
     <div class="summary-scenario" id="im-sum-diff-note">Freshdesk lower</div>
   </div>
 </div>
@@ -324,12 +324,12 @@ BODY = r"""
       </tr>
     </thead>
     <tbody id="im-tbody">
-      <tr><td data-label="Line">Seats</td><td data-label="Intercom">$1,740</td><td data-label="Freshdesk">$1,140</td></tr>
+      <tr><td data-label="Line">Seats</td><td data-label="Intercom">$1,140</td><td data-label="Freshdesk">$1,140</td></tr>
       <tr><td data-label="Line">Fin outcomes / Freddy sessions</td><td data-label="Intercom">$11,880</td><td data-label="Freshdesk">$5,635</td></tr>
       <tr><td data-label="Line">Copilot</td><td data-label="Intercom">Not included ($99/mo)</td><td data-label="Freshdesk">$0</td></tr>
       <tr><td data-label="Line">Migration</td><td data-label="Intercom">Not in the Intercom total</td><td data-label="Freshdesk">$514</td></tr>
-      <tr><td data-label="Line">Total in this calculator</td><td data-label="Intercom">$13,620</td><td data-label="Freshdesk">$7,289</td></tr>
-      <tr><td data-label="Line">Difference</td><td data-label="Intercom">Freshdesk lower by $6,331</td><td data-label="Freshdesk">Freshdesk lower by $6,331</td></tr>
+      <tr><td data-label="Line">Total in this calculator</td><td data-label="Intercom">$13,020</td><td data-label="Freshdesk">$7,289</td></tr>
+      <tr><td data-label="Line">Difference</td><td data-label="Intercom">Freshdesk lower by $5,731</td><td data-label="Freshdesk">Freshdesk lower by $5,731</td></tr>
       <tr><td data-label="Line">Fin qualification</td><td data-label="Intercom">unknown</td><td data-label="Freshdesk">Not in the Freshdesk total</td></tr>
       <tr><td data-label="Line">Fin on another helpdesk, monthly minimum</td><td data-label="Intercom">unknown</td><td data-label="Freshdesk">Not in this total</td></tr>
       <tr><td data-label="Line">Freddy day passes</td><td data-label="Intercom">Not in the Intercom total</td><td data-label="Freshdesk">unknown</td></tr>
@@ -353,8 +353,8 @@ BODY = r"""
       <tbody>
         <tr>
           <td data-label="Item">Intercom Essential</td>
-          <td data-label="Published figure">$29 per full seat per month on annual billing, or $39 on monthly billing. The pricing page also shows $19 for new customers.</td>
-          <td data-label="In this total">$29 or $39, whichever billing you pick. The $19 promo is not the baseline.</td>
+          <td data-label="Published figure">The annual card shows $29 struck through and $19 per full seat for new customers. A monthly Essential price is not published.</td>
+          <td data-label="In this total">$19 on annual billing. Monthly Essential is not published, so that total stays unknown.</td>
         </tr>
         <tr>
           <td data-label="Item">Intercom Advanced</td>
@@ -378,8 +378,8 @@ BODY = r"""
         </tr>
         <tr>
           <td data-label="Item">Fin qualification</td>
-          <td data-label="Published figure">$9.99.</td>
-          <td data-label="In this total">unknown. This page does not ask for a qualification count.</td>
+          <td data-label="Published figure">not published on the pricing page checked 30 Nov 2026.</td>
+          <td data-label="In this total">not included. This page does not ask for a qualification count.</td>
         </tr>
         <tr>
           <td data-label="Item">Fin on another helpdesk</td>
@@ -485,8 +485,8 @@ function calcIntercomFreshdesk(input) {
   var fdPlan = input.freshdesk || "growth";
   var copilotOn = !!input.copilot;
   var icTable = {
-    annual: { essential: 29, advanced: 85, expert: 132 },
-    monthly: { essential: 39, advanced: 99, expert: 139 }
+    annual: { essential: 19, advanced: 85, expert: 132 },
+    monthly: { essential: null, advanced: 99, expert: 139 }
   };
   var fdTable = {
     annual: { growth: 19, pro: 55, enterprise: 89 },
@@ -725,7 +725,7 @@ renderIntercomFreshdesk();
 FAQS = [
     (
         "What does a Fin outcome cost in 2026?",
-        "Intercom charges $0.99 for one outcome on a conversation. That covers a resolution, a procedure handoff, or a disqualification, and at most one charge per conversation. A resolution includes an assumed resolution when the customer leaves without asking for more help. Intercom does not charge when the customer asks for a human. Qualification is $9.99, and this calculator does not ask for that count, so qualification stays unknown. Checked 4 Nov 2026 on Intercom's pricing page and the Fin outcomes article.",
+        "Intercom charges $0.99 for one outcome on a conversation. That covers a resolution, a procedure handoff, or a disqualification, and at most one charge per conversation. A resolution includes an assumed resolution when the customer leaves without asking for more help. Intercom does not charge when the customer asks for a human. A separate qualification price is not published on the pricing page checked 30 Nov 2026, so this calculator does not add one.",
     ),
     (
         "Why is a Freddy session not the same as a Fin outcome?",
@@ -756,7 +756,7 @@ def copy_to_root(rel):
 def build():
     if len(TITLE) > 60:
         raise SystemExit("Title is %s chars: %s" % (len(TITLE), TITLE))
-    if DEFAULT["icYear"] != 1362000 or DEFAULT["fdYear"] != 728900 or DEFAULT["diff"] != 633100:
+    if DEFAULT["icYear"] != 1302000 or DEFAULT["fdYear"] != 728900 or DEFAULT["diff"] != 573100:
         raise SystemExit(
             "Default example drifted: %s %s %s" % (DEFAULT["icYear"], DEFAULT["fdYear"], DEFAULT["diff"])
         )

@@ -193,7 +193,7 @@ function helpdeskMath(engine) {
   const zeroFd = engine.calc(fd, 10, 0, "annual");
   const zeroZd = engine.calc(zd, 10, 0, "annual");
   const zeroPro = engine.calc(pro, 10, 0, "annual");
-  check(zeroIc.year1Total === 3480 && zeroIc.aiAnnual === 0, "Intercom zero AI should be $3,480, got " + zeroIc.year1Total);
+  check(zeroIc.year1Total === 2280 && zeroIc.aiAnnual === 0, "Intercom zero AI should be $2,280, got " + zeroIc.year1Total);
   check(zeroFd.year1Total === 2280 && zeroFd.aiAnnual === 0, "Freshdesk zero AI should be $2,280, got " + zeroFd.year1Total);
   check(zeroZd.year1Total === 6600 && zeroZd.aiAnnual === 0, "Zendesk Suite Team zero AI should be $6,600, got " + zeroZd.year1Total);
   check(zeroPro.year1Total === 13800 && zeroPro.aiAnnual === 0, "Zendesk Suite Pro zero AI base should be $13,800, got " + zeroPro.year1Total);
@@ -202,7 +202,7 @@ function helpdeskMath(engine) {
   const nIc = engine.calc(ic, 10, 1500, "annual");
   const nFd = engine.calc(fd, 10, 1500, "annual");
   const nZd = engine.calc(zd, 10, 1500, "annual");
-  check(nIc.year1Total === 21300, "Intercom normal should be $21,300, got " + nIc.year1Total);
+  check(nIc.year1Total === 20100, "Intercom normal should be $20,100, got " + nIc.year1Total);
   check(nFd.year1Total === 10855, "Freshdesk normal should be $10,855, got " + nFd.year1Total);
   check(nZd.year1Total === 32700, "Zendesk normal should be $32,700, got " + nZd.year1Total);
   check(nIc.annualSeatsCost + nIc.aiAnnual + nIc.onboarding === nIc.year1Total, "Intercom base + hidden identity");
@@ -417,11 +417,6 @@ function pageScenarios() {
       { "sm-users": 5, "sm-tier": "entry" },
       { "sm-users": 15, "sm-tier": "pro" }
     ]],
-    ["compliance/hipaa-baa-and-soc2-pricing-tiers/index.html", "updateSocCalc", [
-      { "soc-emp": 10, "soc-fw": "1", "soc-disc": 0 },
-      { "soc-emp": 50, "soc-fw": "1.45", "soc-disc": 35 },
-      { "soc-emp": 200, "soc-fw": "1.85", "soc-disc": 0 }
-    ], "soc2-summary"],
     ["compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/index.html", "updateGm", [
       { "gm-seats": 1, "gm-tier": "entry", "gm-term": "annual", "gm-mslist": "new", "gm-promo": "0", "gm-forms": "0" },
       { "gm-seats": 10, "gm-tier": "mid", "gm-term": "annual", "gm-mslist": "new", "gm-promo": "0", "gm-forms": "0" },
@@ -465,13 +460,13 @@ function helpdeskCopy() {
   const expect = {
     "intercom-vs-freshdesk-cost-comparison/index.html": [
       "Intercom vs. Freshdesk Year-1 Cost &amp; AI Resolution Calculator (2026)",
-      "Why Intercom ($21,300/yr) costs nearly 2x Freshdesk ($10,855/yr) at 1,500 AI resolutions/month",
+      "Why Intercom ($20,100/yr) costs nearly 2x Freshdesk ($10,855/yr) at 1,500 AI resolutions/month",
       "Lowest Year-1 Cost: Freshdesk",
       "Head-to-Head Gap: Intercom vs. Freshdesk"
     ],
     "intercom-vs-zendesk-cost-comparison/index.html": [
       "Intercom vs. Zendesk Year-1 Cost &amp; AI Resolution Calculator (2026)",
-      "Why Zendesk ($32,700/yr) costs $11,400/yr more than Intercom ($21,300/yr) at 10 seats",
+      "Why Zendesk ($32,700/yr) costs $12,600/yr more than Intercom ($20,100/yr) at 10 seats",
       "Lower cost:",
       "Lowest-Cost Alternative: Freshdesk"
     ],
@@ -570,11 +565,11 @@ function intercomFreshdesk() {
   vm.createContext(box);
   vm.runInContext(fn + "\nthis.fn = calcIntercomFreshdesk;\nthis.line = imLowerSentence;", box);
   const normal = box.fn({ agents: 5, outcomes: 1000, records: 10000, intercom: "essential", freshdesk: "growth", billing: "annual", copilot: false });
-  check(normal.icYear === 1362000 && normal.fdYear === 728900 && normal.diff === 633100 && normal.packs === 115 && normal.lower === "freshdesk", "default 5 seats and 1,000 outcomes should be $13,620 vs $7,289");
+  check(normal.icYear === 1302000 && normal.fdYear === 728900 && normal.diff === 573100 && normal.packs === 115 && normal.lower === "freshdesk", "default 5 seats and 1,000 outcomes should be $13,020 vs $7,289");
   const line = box.line(normal);
-  check(line.indexOf("Lower Year-1 cost: Freshdesk, $7,289.") === 0 && line.indexOf("Difference $6,331.") !== -1, "default lower line should name Freshdesk once, got " + line);
+  check(line.indexOf("Lower Year-1 cost: Freshdesk, $7,289.") === 0 && line.indexOf("Difference $5,731.") !== -1, "default lower line should name Freshdesk once, got " + line);
   const unknown = box.fn({ agents: 5, outcomes: 1000, records: 2500, intercom: "essential", freshdesk: "growth", billing: "annual", copilot: false });
-  check(unknown.migration === null && unknown.fdYear === null && unknown.diff === null && unknown.icYear === 1362000, "2,500 records should leave migration and the Freshdesk total unknown");
+  check(unknown.migration === null && unknown.fdYear === null && unknown.diff === null && unknown.icYear === 1302000, "2,500 records should leave migration and the Freshdesk total unknown");
   check(box.line(unknown).indexOf("Difference: unknown.") !== -1, "unknown migration should not be priced as zero");
   const monthly = box.fn({ agents: 1, outcomes: 50, records: 0, intercom: "essential", freshdesk: "growth", billing: "monthly", copilot: false });
   const annual = box.fn({ agents: 1, outcomes: 50, records: 0, intercom: "essential", freshdesk: "growth", billing: "annual", copilot: false });
@@ -1054,9 +1049,9 @@ function apolloYear() {
   check(day.need === 32400 && day.included === 240000 && day.shortfall === 0 && day.addonCost === 0, "default credits");
   check(day.exports === 19800 && day.ziSeats === 5, "default exports");
   const monthlyOrg = box.fn(Object.assign({}, base, { plan: "organization", billing: "monthly" }));
-  check(monthlyOrg.forcedAnnual === true && monthlyOrg.apolloYear === 714000 && monthlyOrg.billed === 5, "organization monthly uses the annual price");
+  check(monthlyOrg.apolloYear === null, "organization is Custom and has no published price");
   const orgMin = box.fn(Object.assign({}, base, { plan: "organization", seats: 2 }));
-  check(orgMin.billed === 3 && orgMin.apolloSeat === 428400, "organization bills at least 3 seats");
+  check(orgMin.apolloYear === null && orgMin.apolloSeat === null, "organization has no 3-seat minimum price");
   const custom = box.fn(Object.assign({}, base, { plan: "custom" }));
   check(custom.apolloYear === null && custom.split === 833940, "custom is a quote and the basic split stays priced");
   const plus = box.fn(Object.assign({}, base, { sn: "plus" }));

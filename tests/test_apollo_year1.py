@@ -56,8 +56,8 @@ class TestApolloYear1(unittest.TestCase):
         self.assertIn("Show calculation", html)
         self.assertIn("2026-11-14", html)
         self.assertIn("unknown", html)
-        self.assertIn("$149", html)
-        self.assertEqual(html.count("$149"), 1)
+        self.assertNotIn("$149", html)
+        self.assertIn("Organization is Custom", html)
         self.assertIn("$33,500", html)
         self.assertEqual(html.count("$33,500"), 1)
 

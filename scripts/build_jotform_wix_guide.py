@@ -171,7 +171,7 @@ def build_jotform_wix_guide():
     <div class="control-group">
       <label for="jw-billing">Billing Cycle &amp; Compliance Need</label>
       <select id="jw-billing" data-track="calculator-control" data-control="jw-billing">
-        <option value="annual" selected>Annual Billing (Save up to 20%)</option>
+        <option value="annual" selected>Annual</option>
         <option value="monthly">Monthly Billing (No Annual Lock-In)</option>
         <option value="hipaa">HIPAA BAA Required (Gold Plan Annual)</option>
       </select>
@@ -421,12 +421,13 @@ def build_jotform_pricing_calculator():
     <div class="control-group">
       <label for="jf-mode">Billing Cycle &amp; Compliance</label>
       <select id="jf-mode" data-track="calculator-control" data-control="jf-mode">
-        <option value="annual" selected>Annual Billing (20% Discount)</option>
+        <option value="annual" selected>Annual</option>
         <option value="monthly">Monthly Billing (Cancel Anytime)</option>
         <option value="hipaa">HIPAA Compliance &amp; BAA Required</option>
       </select>
     </div>
   </div>
+  <p class="summary-caveat">Annual versus month to month saves 12.8% on Bronze ($34 vs $39), 20.4% on Silver ($39 vs $49), and 23.3% on Gold ($99 vs $129). Checked 30 Nov 2026.</p>
 
   <div id="jf-tier-summary" class="summary-strip" aria-live="polite">
     <div class="summary-card result-card card-lowest">

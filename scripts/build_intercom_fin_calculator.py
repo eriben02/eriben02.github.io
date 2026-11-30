@@ -17,7 +17,7 @@ aff_js = json.dumps(AFFILIATES)
 def render_intercom_calculator_body(
     prefix="../",
     h1="What does Intercom Fin cost at $0.99 a resolution?",
-    lead="10 agents and 1,500 Fin resolutions a month cost $21,300 in Year 1 on Essential at $29 a seat plus $0.99 a resolution (Intercom pricing, 2026).",
+    lead="10 agents and 1,500 Fin resolutions a month cost $20,100 in Year 1 on Essential at $19 a seat plus $0.99 a resolution (Intercom pricing, 30 Nov 2026).",
     compare_mode="intercom_fin",
     page_id="intercom-fin-cost-calculator",
     spotlight_id="intercom-fin-ai",
@@ -26,17 +26,17 @@ def render_intercom_calculator_body(
     calc_heading="Interactive Intercom Fin AI Year-1 True-Cost Calculator (2026)",
     gap_sub="Visual Year-1 cost comparison graph &amp; full contract table (Intercom Fin vs. Freshdesk, Zendesk, Help Scout &amp; HubSpot)",
     static_product="Intercom + Fin AI Agent",
-    static_total="$21,300",
-    static_subnote="+$17,820 (+512%) above advertised price.",
+    static_total="$20,100",
+    static_subnote="+$17,820 (+782%) above advertised price.",
     static_best_html=None,
-    static_base="$348",
-    static_seats="$3,132",
+    static_base="$228",
+    static_seats="$2,052",
     static_hidden="$17,820",
     static_hidden_sub="Fin AI $0.99/resolution meter",
     after_hero_html="",
 ):
     if static_best_html is None:
-        static_best_html = '<strong>Lowest cost:</strong> <a href="https://www.freshworks.com/freshdesk/pricing/" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="freshdesk-support" data-cta-location="workbench-best-option">Freshdesk (Freshworks) ($10,855/yr)</a> &middot; saves $10,445/yr'
+        static_best_html = '<strong>Lowest cost:</strong> <a href="https://www.freshworks.com/freshdesk/pricing/" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="freshdesk-support" data-cta-location="workbench-best-option">Freshdesk Growth + Freddy AI ($10,855/yr)</a> &middot; saves $9,245/yr'
     if editorial_html is None:
         editorial_html = """
 <section class="editorial-below-section">
@@ -273,7 +273,13 @@ function calcEffectiveSeats(tool, seats) {{
     if (seats <= 3) return 3;
     if (seats <= 5) return 5;
     if (seats <= 10) return 10;
-    return Math.ceil(seats / 5) * 5;
+    if (seats <= 15) return 15;
+    if (seats <= 20) return 20;
+    if (seats <= 25) return 25;
+    if (seats <= 30) return 30;
+    if (seats <= 40) return 40;
+    if (seats <= 50) return 50;
+    return 200;
   }}
   if (tool.id === 'help-scout-plus' && seats > 50) return Math.max(seats, 10);
   return Math.max(seats, tool.seat_minimum || 1);
@@ -281,7 +287,8 @@ function calcEffectiveSeats(tool, seats) {{
 
 function calcToolYear1(t, seats, aiVol, mode) {{
   const effSeats = calcEffectiveSeats(t, seats);
-  const unitRate = mode === 'annual' ? t.advertised_monthly_price_usd : t.monthly_billing_price_usd;
+  const monthlyMissing = mode !== 'annual' && (t.monthly_billing_price_usd === null || t.monthly_billing_price_usd === undefined);
+  const unitRate = mode === 'annual' || monthlyMissing ? t.advertised_monthly_price_usd : t.monthly_billing_price_usd;
   const fmtUnit = n => Number.isInteger(n) ? n.toLocaleString() : n.toFixed(2);
   let monthlySoftware = 0;
   let seatPaddingAnnual = 0;
@@ -305,7 +312,16 @@ function calcToolYear1(t, seats, aiVol, mode) {{
         amount: extraAnnual
       }});
     }}
-  }} else if (t.id === 'vanta-soc2' || t.id === 'drata-soc2' || t.id === 'jotform-hipaa') {{
+  }} else if (t.aws_list_annual_usd) {{
+    const flatAnnual = t.aws_list_annual_usd;
+    monthlySoftware = flatAnnual / 12;
+    calcSteps.push({{
+      key: 'base_plan',
+      label: 'AWS Marketplace 12-month list (1 to 20 employees)',
+      formula: t.aws_list_note || 'Vendor site price is not published',
+      amount: flatAnnual
+    }});
+  }} else if (t.id === 'jotform-hipaa') {{
     monthlySoftware = unitRate;
     const flatAnnual = Math.round(monthlySoftware * 12);
     calcSteps.push({{
@@ -585,7 +601,7 @@ function renderDirectory() {{
   if (toolSelect) {{
     const SHORT_TOOL_LABELS = {{
       'intercom-fin-ai': 'Intercom + Fin AI ($0.99/res)',
-      'freshdesk-support': 'Freshdesk Pro + Freddy AI',
+      'freshdesk-support': 'Freshdesk Growth + Freddy AI',
       'zendesk-suite-team': 'Zendesk Suite Team + AI',
       'zendesk-suite-professional': 'Zendesk Suite Pro + AI',
       'help-scout-plus': 'Help Scout Plus + AI',
@@ -756,7 +772,7 @@ function renderDirectory() {{
         <div class="summary-metric" style="color:var(--emerald);">${{money(icR.year1Total)}}/yr vs. Zendesk ${{money(zdTeamR.year1Total)}}/yr</div>
         <div class="summary-scenario">${{scenarioLine}} &middot; ${{lowerName}} saves ${{money(gap)}}/yr</div>
         <div class="summary-breakdown">${{money(icR.annualSeatsCost)}} Intercom licenses + ${{money(icR.aiAnnual)}} Fin AI</div>
-        <div class="summary-caveat"><strong>Contract note:</strong> Intercom Fin is $0.99 per resolution on a $29/seat Essential base in this model.</div>
+        <div class="summary-caveat"><strong>Contract note:</strong> Intercom Fin is $0.99 per resolution on a $19/seat new-customer Essential base in this model.</div>
         <details class="math-drawer"><summary>Show calculation</summary><div class="math-drawer-body">${{renderCalcBreakdownHtml(icR, seats, aiVol, mode)}}</div></details>
         <div class="summary-actions"><div class="cta-stack"><a class="btn-cta" href="${{AFFILIATES[icR.tool.affiliate_slug].destination_url}}" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="intercom-fin-ai" data-cta-location="summary-card">${{getVendorCtaLabel(icR.tool)}}</a></div></div>
       </div>
@@ -1053,7 +1069,7 @@ renderDirectory();
 ic_faqs = [
     (
         "How much does Intercom Fin AI charge per resolution in 2026?",
-        "Intercom charges $0.99 per Fin AI outcome/resolution (and $9.99 per sales qualification outcome), billed at most once per conversation, on top of your monthly per-seat plan ($29 Essential, $85 Advanced, or $132 Expert billed annually).",
+        "Intercom charges $0.99 per Fin outcome, at most once per conversation, on top of the seat plan. New-customer Essential is $19 a seat. Advanced is $85 and Expert is $132, billed annually. The Essential card shows $29 struck through. A monthly Essential price is not published. Checked 30 Nov 2026.",
     ),
     (
         "What counts as a billable Fin AI resolution in Intercom?",
@@ -1070,7 +1086,7 @@ def build_all():
     render_page(
         "intercom-fin-cost-calculator/index.html",
         "Intercom Fin cost at $0.99 – saasbill.io",
-        "10 agents and 1,500 resolutions a month cost $21,300 in Year 1 on Essential plus Fin at $0.99 each.",
+        "10 agents and 1,500 resolutions a month cost $20,100 in Year 1 on Essential plus Fin at $0.99 each.",
         "/intercom-fin-cost-calculator/",
         render_intercom_calculator_body(prefix="../"),
         faqs=ic_faqs,
@@ -1078,7 +1094,7 @@ def build_all():
     render_page(
         "pricing/intercom-fin-ai-resolution-cost-calculator/index.html",
         "Intercom Fin $0.99 resolution fee – saasbill.io",
-        "Fin adds $0.99 per resolution on seats from $29 to $132 a month. 10 agents and 1,500 resolutions are $21,300.",
+        "Fin adds $0.99 per resolution on seats from $19 to $132 a month for new Essential customers. 10 agents and 1,500 resolutions are $20,100.",
         "/pricing/intercom-fin-ai-resolution-cost-calculator/",
         render_intercom_calculator_body(prefix="../../"),
         faqs=ic_faqs,
@@ -1086,12 +1102,12 @@ def build_all():
     render_page(
         "intercom-vs-freshdesk-cost-comparison/index.html",
         "Intercom vs Freshdesk AI cost – saasbill.io",
-        "At 10 agents and 1,500 resolutions a month, Intercom is $21,300 and Freshdesk is $10,855.",
+        "At 10 agents and 1,500 resolutions a month, Intercom is $20,100 and Freshdesk is $10,855.",
         "/intercom-vs-freshdesk-cost-comparison/",
         render_intercom_calculator_body(
             prefix="../",
             h1="Intercom vs Freshdesk at 1,500 resolutions",
-            lead="At 10 agents and 1,500 resolutions a month, Intercom is $21,300 and Freshdesk is $10,855 (2026 prices on this page).",
+            lead="At 10 agents and 1,500 resolutions a month, Intercom is $20,100 and Freshdesk is $10,855 (2026 prices on this page).",
             compare_mode="intercom_vs_freshdesk",
             page_id="intercom-vs-freshdesk-cost-comparison",
             calc_heading="Intercom vs. Freshdesk Year-1 Cost &amp; AI Resolution Calculator (2026)",
@@ -1267,15 +1283,15 @@ def build_zendesk_cluster():
 
 IF_EDITORIAL = """
 <section class="editorial-below-section">
-  <h2>Why Intercom ($21,300/yr) costs nearly 2x Freshdesk ($10,855/yr) at 1,500 AI resolutions/month</h2>
+  <h2>Why Intercom ($20,100/yr) costs nearly 2x Freshdesk ($10,855/yr) at 1,500 AI resolutions/month</h2>
   <div class="methodology-grid fine-print-grid">
     <div class="methodology-item">
       <strong>1. Per resolution vs. per 100 sessions</strong>
       Intercom Fin bills $0.99 every time a conversation counts as resolved. Freshdesk Freddy AI includes 500 one-time sessions, then $49 per 100-session pack, which is about $0.49 a session.
     </div>
     <div class="methodology-item">
-      <strong>2. The default 10-agent gap is $10,445</strong>
-      At 10 agents and 1,500 AI resolutions a month on annual billing, Intercom Essential plus Fin is $21,300. Freshdesk Growth plus Freddy session packs is $10,855. Move the sliders and the three cards recompute that gap.
+      <strong>2. The default 10-agent gap is $9,245</strong>
+      At 10 agents and 1,500 AI resolutions a month on annual billing, Intercom Essential plus Fin is $20,100. Freshdesk Growth plus Freddy session packs is $10,855. Move the sliders and the three cards recompute that gap.
     </div>
     <div class="methodology-item">
       <strong>3. When the Intercom premium is the point</strong>
@@ -1287,15 +1303,15 @@ IF_EDITORIAL = """
 
 IZ_EDITORIAL = """
 <section class="editorial-below-section">
-  <h2>Why Zendesk ($32,700/yr) costs $11,400/yr more than Intercom ($21,300/yr) at 10 seats</h2>
+  <h2>Why Zendesk ($32,700/yr) costs $12,600/yr more than Intercom ($20,100/yr) at 10 seats</h2>
   <div class="methodology-grid fine-print-grid">
     <div class="methodology-item">
       <strong>1. Seat price plus a thin included allowance</strong>
-      This comparison uses Zendesk Suite Team at $55/agent/month annual, with 5 automated resolutions per agent each month, then $1.50 committed. Intercom Essential is $29/seat plus $0.99 per Fin resolution.
+      This comparison uses Zendesk Suite Team at $55/agent/month annual, with 5 automated resolutions per agent each month, then $1.50 committed. Intercom Essential for new customers is $19/seat plus $0.99 per Fin resolution.
     </div>
     <div class="methodology-item">
-      <strong>2. The $11,400 gap at the default sliders</strong>
-      10 agents and 1,500 resolutions a month is $21,300 on Intercom and $32,700 on Suite Team. Suite Pro is a different plan at $115/seat, and the $50/seat Copilot add-on is not inside either total.
+      <strong>2. The $12,600 gap at the default sliders</strong>
+      10 agents and 1,500 resolutions a month is $20,100 on Intercom and $32,700 on Suite Team. Suite Pro is a different plan at $115/seat, and the $50/seat Copilot add-on is not inside either total.
     </div>
     <div class="methodology-item">
       <strong>3. Freshdesk is the lower third option</strong>
@@ -1412,22 +1428,22 @@ if_faqs = [
     ),
     (
         "Is Freddy AI Copilot the same line item as Intercom Fin?",
-        "No. Freddy AI Copilot is an optional $29 per agent per month add-on for human agents. The $10,855 Year-1 figure at 10 agents and 1,500 resolutions is Growth seats plus Freddy session packs, not Copilot. Intercom's $21,300 figure is Essential seats plus the $0.99 Fin meter.",
+        "No. Freddy AI Copilot is an optional $29 per agent per month add-on for human agents. The $10,855 Year-1 figure at 10 agents and 1,500 resolutions is Growth seats plus Freddy session packs, not Copilot. Intercom's $20,100 figure is Essential seats plus the $0.99 Fin meter.",
     ),
     (
         "When is Intercom worth the premium over Freshdesk?",
-        "At the default 10 agents and 1,500 AI resolutions a month, Intercom is $21,300 and Freshdesk is $10,855, a $10,445 gap. Intercom is the premium when you want Fin, the messenger, and the help center in one suite. Freshdesk is the lower bill when you want a known session-pack price.",
+        "At the default 10 agents and 1,500 AI resolutions a month, Intercom is $20,100 and Freshdesk is $10,855, a $9,245 gap. Intercom is the premium when you want Fin, the messenger, and the help center in one suite. Freshdesk is the lower bill when you want a known session-pack price.",
     ),
 ]
 
 iz_faqs = [
     (
-        "What is Intercom Fin's price on a $29 seat versus Zendesk's seat plus AI add-on?",
-        "Intercom Essential is $29 per seat per month on annual billing, plus $0.99 per Fin resolution. Zendesk Suite Team in this calculator is $55 per agent with 5 included automated resolutions per agent each month, then $1.50 committed. Suite Pro is $115 per seat, and Copilot is a separate $50 per agent per month. Neither Copilot nor the Suite Pro seat price is inside the $32,700 Suite Team total.",
+        "What is Intercom Fin's price on a $19 seat versus Zendesk's seat plus AI add-on?",
+        "Intercom Essential for new customers is $19 per seat per month on the annual view, plus $0.99 per Fin resolution. The card shows $29 struck through. Zendesk Suite Team in this calculator is $55 per agent with 5 included automated resolutions per agent each month, then $1.50 committed. Suite Pro is $115 per seat, and Copilot is a separate $50 per agent per month. Neither Copilot nor the Suite Pro seat price is inside the $32,700 Suite Team total.",
     ),
     (
-        "Why is Zendesk $11,400 a year more than Intercom at 10 seats and 1,500 resolutions?",
-        "Suite Team seats for 10 agents are $6,600. Included resolutions are 50 a month, so 1,450 resolutions at $1.50 add $26,100, for $32,700. Intercom Essential seats are $3,480 and 1,500 Fin resolutions at $0.99 add $17,820, for $21,300. The difference is $11,400.",
+        "Why is Zendesk $12,600 a year more than Intercom at 10 seats and 1,500 resolutions?",
+        "Suite Team seats for 10 agents are $6,600. Included resolutions are 50 a month, so 1,450 resolutions at $1.50 add $26,100, for $32,700. Intercom Essential seats are $2,280 and 1,500 Fin resolutions at $0.99 add $17,820, for $20,100. The difference is $12,600.",
     ),
     (
         "Does the $1.50 Zendesk overage replace the $50 Copilot add-on?",
