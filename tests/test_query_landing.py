@@ -84,8 +84,12 @@ class TestQueryLanding(unittest.TestCase):
             self.assertIn(spec["title"], html)  # og/twitter use the same string
             lead = re.search(r'<p class="lead">(.*?)</p>', html, re.S).group(1)
             self.assertTrue(re.search(r"\$[\d,]+|unknown", lead), rel)
-            self.assertIn("29 Nov 2026", html, rel)
-            self.assertIn("2026-11-29", html, rel)
+            if "monday-crm" in rel:
+                self.assertIn("30 Nov 2026", html, rel)
+                self.assertIn("2026-11-30", html, rel)
+            else:
+                self.assertIn("29 Nov 2026", html, rel)
+                self.assertIn("2026-11-29", html, rel)
             hero = html.split("<h1>", 1)[1].split("editorial-workbench", 1)[0]
             if "editorial-workbench" not in html:
                 hero = html.split("<h1>", 1)[1].split('class="calc-box', 1)[0]
@@ -117,7 +121,8 @@ class TestQueryLanding(unittest.TestCase):
             slug = "/" + rel[: -len("index.html")]
             self.assertIn("https://saasbill.io%s" % slug, sitemap)
             line = next(row for row in sitemap.splitlines() if slug in row)
-            self.assertIn("<lastmod>2026-11-29T00:00:00+00:00</lastmod>", line, slug)
+            expected_lastmod = "2026-11-30T00:00:00+00:00" if "monday-crm" in rel else "2026-11-29T00:00:00+00:00"
+            self.assertIn("<lastmod>%s</lastmod>" % expected_lastmod, line, slug)
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ function quotePayProfile(id, gmvMo, txMo) {
   }
   function gapLine(hidden, sticker) {
     var pct = sticker > 0 ? Math.round((hidden / sticker) * 100) : 0;
-    return "+" + payMoney(hidden) + "/mo (+" + payMoney(hidden * 12) + "/yr, +" + pct + "% Hidden Cost Gap above the " + payMoney(sticker) + "/mo advertised sticker rate)";
+    return "+" + payMoney(hidden) + "/mo (+" + payMoney(hidden * 12) + "/yr, +" + pct + "% above the " + payMoney(sticker) + "/mo list price)";
   }
   var gmv = Math.max(0, Number(gmvMo) || 0);
   var tx = Math.max(0, Number(txMo) || 0);
@@ -23,55 +23,55 @@ function quotePayProfile(id, gmvMo, txMo) {
   if (id === "whop-payments") {
     var b = Math.round(gmv * 0.027);
     var s = Math.round(tx * 0.30);
+    var billing = Math.round(gmv * 0.005);
     var failover = Math.round(gmv * 0.008);
-    var h = intl + failover;
+    var wdrain = disputeDrainMo(gmv, tx, 15);
+    var h = billing + intl + wdrain;
     var sticker = b + s;
     var total = sticker + h;
-    var without = total - failover;
     var line = gapLine(h, sticker);
     return {
-      b: b, s: s, h: h, total: total, held: 0, sticker: sticker, without: without, failover: failover, intl: intl, unit: "/ mo", recovery: false,
+      b: b, s: s, h: h, total: total, held: 0, sticker: sticker, without: total, failover: failover, billing: billing, intl: intl, drain: wdrain, unit: "/ mo", recovery: false,
       callTitleBase: "Sticker Price: Base rate",
       callSubBase: "2.7% base rate (" + payMoney(b) + "/mo)",
       callTitleSeats: "Sticker Price: Per-tx fees",
       callSubSeats: "$0.30 × " + txLabel + " tx (" + payMoney(s) + "/mo)",
-      callTitleHidden: "Hidden Cost Gap",
-      callSubHidden: "+1.5% Intl FX (" + payMoney(intl) + ") + optional 0.8% multi-PSP failover (" + payMoney(failover) + ") = " + payMoney(h) + "/mo",
-      quote: "<strong>Estimated monthly processing fees:</strong> " + payMoney(total) + "/mo (" + payMoney(total * 12) + "/yr)<br/><strong>Potential funds temporarily held:</strong> $0/mo (multi-acquirer routing)",
-      sub: assumptions + ". " + line + " " + payMoney(total) + "/mo total with multi-PSP failover, or " + payMoney(without) + "/mo without orchestration. $0 single-PSP reserve hold.",
+      callTitleHidden: "Cost above list price",
+      callSubHidden: "Whop Billing 0.5% (" + payMoney(billing) + ") + 1.5% international on 30% of GMV (" + payMoney(intl) + ") + dispute cost (" + payMoney(wdrain) + "/mo) = " + payMoney(h) + "/mo",
+      quote: "<strong>Estimated monthly processing fees:</strong> " + payMoney(total) + "/mo (" + payMoney(total * 12) + "/yr)<br/><strong>Potential funds temporarily held:</strong> not published (Whop can hold reserves for up to 180 days)",
+      sub: assumptions + ". " + line + " Dispute cost is a $15 fee on every dispute plus 80% of disputed sales (a 20% win-rate assumption) at a 0.65% dispute rate. Optional 0.8% orchestration (" + payMoney(failover) + "/mo) is not in this total. The reserve amount is not published.",
       gapLine: line,
       tableBaseAmt: sticker,
-      tableFeeSub: payMoney(b) + " base (2.7%) + " + payMoney(s) + " per-tx + " + payMoney(intl) + " intl + " + payMoney(failover) + " optional multi-PSP (" + payMoney(without) + "/mo without orchestration)",
-      tableHeldPill: "$0 single-PSP hold exposure",
-      tableHeldSub: "Multi-acquirer failover routing avoids single-processor freezes",
-      disputeLine: "Optional 0.8% multi-PSP failover is " + payMoney(failover) + "/mo. International FX on 30% of GMV is " + payMoney(intl) + "/mo. Single-PSP reserve hold is $0.",
-      disputeAmt: payMoney(h) + "/mo"
+      tableFeeSub: payMoney(b) + " base (2.7%) + " + payMoney(s) + " per-tx + " + payMoney(billing) + " Whop Billing (0.5%) + " + payMoney(intl) + " international + " + payMoney(wdrain) + " disputes",
+      tableHeldPill: "Reserve amount not published",
+      tableHeldSub: "Whop can hold reserves for up to 180 days. Optional 0.8% orchestration is " + payMoney(failover) + "/mo and is not in the fee total.",
+      disputeLine: "0.65% dispute rate. $15 fee on every dispute. 80% of disputed sales counted as unrecovered (20% win-rate assumption) = " + payMoney(wdrain) + "/mo.",
+      disputeAmt: payMoney(wdrain) + "/mo"
     };
   }
 
   if (id === "paddle-mor") {
     var pb = Math.round(gmv * 0.05);
     var ps = Math.round(tx * 0.50);
-    var fx = Math.round(gmv * 0.009);
     var pdrain = disputeDrainMo(gmv, tx, 20);
-    var ph = fx + pdrain;
+    var ph = pdrain;
     var psticker = pb + ps;
     var ptotal = psticker + ph;
     var pline = gapLine(ph, psticker);
     return {
-      b: pb, s: ps, h: ph, total: ptotal, held: heldReserve, sticker: psticker, fx: fx, drain: pdrain, unit: "/ mo", recovery: false,
+      b: pb, s: ps, h: ph, total: ptotal, held: heldReserve, sticker: psticker, drain: pdrain, unit: "/ mo", recovery: false,
       callTitleBase: "Sticker Price: Base rate",
       callSubBase: "5.0% MoR base (" + payMoney(pb) + "/mo)",
       callTitleSeats: "Sticker Price: Per-tx fees",
       callSubSeats: "$0.50 × " + txLabel + " tx (" + payMoney(ps) + "/mo)",
-      callTitleHidden: "Hidden Cost Gap",
-      callSubHidden: "+FX conversion spread (" + payMoney(fx) + ") + 0.65% dispute drain (" + payMoney(pdrain) + "/mo unrecovered + $20 fees) = " + payMoney(ph) + "/mo",
+      callTitleHidden: "Cost above list price",
+      callSubHidden: "5% + $0.50 is all-in. No separate FX spread. Dispute cost (" + payMoney(pdrain) + "/mo: $20 fee on every dispute, 80% of disputed sales unrecovered) = " + payMoney(ph) + "/mo",
       quote: "<strong>Estimated monthly processing fees:</strong> " + payMoney(ptotal) + "/mo (" + payMoney(ptotal * 12) + "/yr)<br/><strong>Potential funds temporarily held:</strong> " + payMoney(heldReserve) + "/mo (25% hold risk)",
       sub: assumptions + ". " + pline,
       gapLine: pline,
       disputeLine: "0.65% dispute rate. Unrecovered sales at a 20% manual win rate plus $20 fees = " + payMoney(pdrain) + "/mo.",
       disputeAmt: payMoney(pdrain) + "/mo",
-      tableFeeSub: payMoney(psticker) + " sticker (5.0% + $0.50) + " + payMoney(ph) + " Hidden Cost Gap",
+      tableFeeSub: payMoney(psticker) + " sticker (5.0% + $0.50) + " + payMoney(ph) + " Cost above list price",
       tableHeldPill: payMoney(heldReserve) + " / mo temporarily held",
       tableHeldSub: "If 25% payout hold triggers on review (not a fee) · Non-exportable MoR card vault"
     };
@@ -92,14 +92,14 @@ function quotePayProfile(id, gmvMo, txMo) {
       callSubBase: "5.0% MoR base (" + payMoney(lb) + "/mo)",
       callTitleSeats: "Sticker Price: Per-tx fees",
       callSubSeats: "$0.50 × " + txLabel + " tx (" + payMoney(ls) + "/mo)",
-      callTitleHidden: "Hidden Cost Gap",
+      callTitleHidden: "Cost above list price",
       callSubHidden: "+0.5% subscription fee (" + payMoney(subFee) + ") + 1.5% Intl (" + payMoney(intl) + ") + 0.65% dispute drain (" + payMoney(ldrain) + "/mo) = " + payMoney(lh) + "/mo",
       quote: "<strong>Estimated monthly processing fees:</strong> " + payMoney(ltotal) + "/mo (" + payMoney(ltotal * 12) + "/yr)<br/><strong>Potential funds temporarily held:</strong> " + payMoney(heldReserve) + "/mo (25% reserve)",
       sub: assumptions + ". " + lline,
       gapLine: lline,
       disputeLine: "0.65% dispute rate. Unrecovered sales at a 20% manual win rate plus $15 fees = " + payMoney(ldrain) + "/mo.",
       disputeAmt: payMoney(ldrain) + "/mo",
-      tableFeeSub: payMoney(lsticker) + " sticker (5.0% + $0.50) + " + payMoney(lh) + " Hidden Cost Gap",
+      tableFeeSub: payMoney(lsticker) + " sticker (5.0% + $0.50) + " + payMoney(lh) + " Cost above list price",
       tableHeldPill: payMoney(heldReserve) + " / mo temporarily held",
       tableHeldSub: "If 25% rolling reserve triggers during onboarding review (not a fee)"
     };
@@ -120,10 +120,10 @@ function quotePayProfile(id, gmvMo, txMo) {
       callSubBase: "$0/mo base platform fee",
       callTitleSeats: "Sticker Price: Per-tx fees",
       callSubSeats: "$0 evidence prep",
-      callTitleHidden: "Hidden Cost Gap",
+      callTitleHidden: "Cost above list price",
       callSubHidden: "25% success fee (" + payMoney(fee) + "/yr) on " + payMoney(recovered) + " recovered. Net kept " + payMoney(net) + "/yr (" + payMoney(netMo) + "/mo).",
       quote: "<strong>Estimated monthly processing fees:</strong> $0/mo<br/><strong>Potential funds temporarily held:</strong> $0/mo (add-on dispute layer)",
-      sub: assumptions + ". " + cline + ". Disputed sales " + payMoney(disputed) + "/yr. Gross recovered at a 65% win rate, our planning assumption. Adjust it to yours. " + payMoney(recovered) + ". Success fee 25% " + payMoney(fee) + ". $0/mo base platform fee and $0 evidence prep.",
+      sub: assumptions + ". " + cline + ". Disputed sales " + payMoney(disputed) + "/yr. Gross recovered at 65% " + payMoney(recovered) + ". Success fee 25% " + payMoney(fee) + ". $0/mo base platform fee and $0 evidence prep.",
       gapLine: cline,
       disputeLine: "Disputed sales at 0.65% = " + payMoney(disputed) + "/yr. Gross recovered at 65% = " + payMoney(recovered) + ". Success fee 25% = " + payMoney(fee) + ". Net kept " + payMoney(net) + "/yr.",
       disputeAmt: "+" + payMoney(net) + "/yr",
@@ -147,14 +147,14 @@ function quotePayProfile(id, gmvMo, txMo) {
     callSubBase: "2.9% card rate (" + payMoney(sb) + "/mo)",
     callTitleSeats: "Sticker Price: Per-tx fees",
     callSubSeats: "$0.30 × " + txLabel + " tx (" + payMoney(ss) + "/mo)",
-    callTitleHidden: "Hidden Cost Gap",
+    callTitleHidden: "Cost above list price",
     callSubHidden: "+0.7% Billing (" + payMoney(billing) + ") + 1.5% Intl FX (" + payMoney(intl) + ") + 0.65% chargeback drain (" + payMoney(sdrain) + "/mo unrecovered disputes & $15 fees) = " + payMoney(sh) + "/mo",
     quote: "<strong>Estimated monthly processing fees:</strong> " + payMoney(stotal) + "/mo (" + payMoney(stotal * 12) + "/yr)<br/><strong>Potential funds temporarily held:</strong> " + payMoney(heldReserve) + "/mo (25% reserve)",
     sub: assumptions + ". " + sline,
     gapLine: sline,
     disputeLine: "0.65% dispute rate. Unrecovered sales at a 20% manual win rate plus $15 fees = " + payMoney(sdrain) + "/mo.",
     disputeAmt: payMoney(sdrain) + "/mo",
-    tableFeeSub: payMoney(ssticker) + " sticker (2.9% + $0.30) + " + payMoney(sh) + " Hidden Cost Gap",
+    tableFeeSub: payMoney(ssticker) + " sticker (2.9% + $0.30) + " + payMoney(sh) + " Cost above list price",
     tableHeldPill: payMoney(heldReserve) + " / mo temporarily held",
     tableHeldSub: "If 25% rolling reserve triggers (held 90–180 days, not a fee) · Portable card tokens"
   };
@@ -223,12 +223,22 @@ if (typeof window !== "undefined") window.quotePayProfile = quotePayProfile;
     crm: [
       ["./pricing/hubspot-true-cost-and-onboarding-fees/", "HubSpot True Cost &amp; Onboarding", "What HubSpot costs in Year 1 once mandatory onboarding is included."],
       ["./compare/close-crm-vs-hubspot-sales-hub-5-to-20-reps/", "Close CRM vs. HubSpot Sales Hub", "True Year-1 cost for 5 to 20 reps, including HubSpot onboarding."],
-      ["./pricing/gong-io-platform-fee-and-seat-minimum-calculator/", "Gong.io $5,000 Platform Fee &amp; Seat Calculator", "Platform fee plus per-seat licenses versus Close CRM."]
+      ["./compare/close-vs-pipedrive-year-1-cost-calculator/", "Close vs. Pipedrive Year-1 Cost (Calling Included)", "Seats, call minutes, and the dialer Pipedrive needs."]
     ],
     compliance: [
+      ["./compliance/ai-voice-and-transcription-hipaa-baa-matrix-2026/", "AI voice HIPAA BAA matrix", "Which plan lists a BAA, and which Year-1 prices stay unknown."],
+      ["./compare/deel-vs-rippling-eor-hidden-fx-and-offboarding-fees/", "Deel vs Rippling EOR cost", "Deel's starting fee and refundable deposit. Rippling's EOR price is unknown."],
+      ["./compliance/vanta-vs-drata-vs-comp-ai-soc2-negotiation-benchmarks/", "SOC 2 cost: Vanta, Drata, Comp AI", "AWS list prices for the platform, plus the separate CPA auditor fee."],
       ["./compliance/hipaa-baa-and-soc2-pricing-tiers/", "HIPAA BAA &amp; SOC 2 Pricing Tiers", "Which plan can sign a BAA, and what the CPA audit adds."],
       ["./compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/", "Google Workspace vs. Microsoft 365 HIPAA BAA", "Minimum editions that sign a BAA, plus form intake rules."],
       ["./compare/typeform-vs-jotform-response-limit-and-hipaa-cost/", "Typeform vs. Jotform Response &amp; HIPAA Calculator", "Response caps and which plan can sign a HIPAA BAA."]
+    ],
+    "ai-act": [
+      ["./ai-act/", "AI Act Article 50, for people who design and publish", "Who must label AI content, the two dates, and where to start."],
+      ["./ai-act/article-50-deployer-checklist/", "Article 50 checklist for deployers", "What you must disclose, the exceptions, and the dates."],
+      ["./ai-act/deepfake-labelling-patterns/", "Deepfake labelling patterns", "Where to put the EU AI icon on images, video, audio, and text."],
+      ["./ai-act/c2pa-watermarking-tools-compared/", "C2PA and watermarking tools compared", "What each marking tool does. Published prices only."],
+      ["./ai-act/etsi-ts-104-275-explained/", "ETSI TS 104 275 explained", "The deepfake-prevention spec, in plain English."]
     ],
     all: [
       ["./chargeback-fee-and-recovery-calculator/", "Stripe, Shopify &amp; Paddle Chargeback Cost Calculator", "Dispute fees, manual prep, and automated recovery."],
@@ -244,6 +254,7 @@ if (typeof window !== "undefined") window.quotePayProfile = quotePayProfile;
     if (v.indexOf("helpdesk") !== -1) return "helpdesk";
     if (v.indexOf("crm") !== -1) return "crm";
     if (v.indexOf("compliance") !== -1 || v.indexOf("hipaa") !== -1) return "compliance";
+    if (v.indexOf("ai act") !== -1 || v.indexOf("ai-act") !== -1) return "ai-act";
     return "all";
   }
   function renderActiveCatCalcs(key) {
@@ -267,11 +278,17 @@ if (typeof window !== "undefined") window.quotePayProfile = quotePayProfile;
     cards.forEach(function (card) { grid.appendChild(card); });
   }
   function syncCategorySurfaces() {
-    var select = document.getElementById("cat-filter");
     var active = document.querySelector(".cat-tab.active");
-    var value = (select && select.value) || (active && active.getAttribute("data-cat")) || "";
+    var activeCat = active && active.getAttribute("data-cat");
+    if (activeCat === "AI Act") {
+      renderActiveCatCalcs("ai-act");
+      return;
+    }
+    var select = document.getElementById("cat-filter");
+    var value = (select && select.value) || activeCat || "";
     renderActiveCatCalcs(categoryKey(value));
   }
+  window.renderActiveCatCalcs = renderActiveCatCalcs;
   document.addEventListener("click", function (event) {
     if (event.target.closest && event.target.closest(".cat-tab")) setTimeout(syncCategorySurfaces, 0);
   });

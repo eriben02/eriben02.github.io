@@ -1,7 +1,7 @@
 """Stripe dispute fee and Radar cost calculator.
 
 Sources checked 2026-11-02:
-- https://stripe.com/pricing (US standard): cards 2.9% + 30c domestic, +1% cross-border.
+- https://stripe.com/pricing (US standard): cards 2.9% + 30c domestic, +1.5% for international cards, plus 1% for currency conversion.
   Dispute received $15. Dispute countered $15, refunded if you win, kept if you lose.
   Appeal $15, not refunded, plus network fees. Smart Disputes 30% of the disputed
   amount on a win only; the received fee still applies. Radar Lite included.
@@ -276,13 +276,13 @@ BODY = r"""
         </tr>
         <tr>
           <td data-label="Item">Cards and 3D Secure</td>
-          <td data-label="Published price">2.9% + 30&cent; domestic, plus 1% cross-border. Standalone 3D Secure is $0.12 per attempt. A refund does not return the original processing fee.</td>
-          <td data-label="In this total">Not included. Attempt counts and cross-border share are unknown.</td>
+          <td data-label="Published price">2.9% + 30&cent; domestic, plus 1.5% for international cards, plus 1% for currency conversion. Standalone 3D Secure is $0.12 per attempt. A refund does not return the original processing fee.</td>
+          <td data-label="In this total">Not included. Attempt counts and the international share are unknown.</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="summary-caveat">Checked 2 Nov 2026. <a href="https://stripe.com/pricing" target="_blank" rel="noopener">Stripe pricing</a>. <a href="https://stripe.com/radar/pricing" target="_blank" rel="noopener">Radar pricing</a>. <a href="https://docs.stripe.com/disputes/measuring" target="_blank" rel="noopener">How Stripe measures disputes</a>.</p>
+  <p class="summary-caveat">Card rates checked 30 Nov 2026. Dispute measurement checked 2 Nov 2026. <a href="https://stripe.com/pricing" target="_blank" rel="noopener">Stripe pricing</a>. <a href="https://stripe.com/radar/pricing" target="_blank" rel="noopener">Radar pricing</a>. <a href="https://docs.stripe.com/disputes/measuring" target="_blank" rel="noopener">How Stripe measures disputes</a>.</p>
   <ul class="key-list">
     <li>Dispute activity, counted on the dispute date, is what card network monitoring programs use. Stripe cites 0.75% as the industry line for excessive dispute activity.</li>
     <li>Cardholders can dispute a payment for up to 120 days.</li>

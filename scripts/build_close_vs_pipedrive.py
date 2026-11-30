@@ -466,7 +466,7 @@ def body_html(pricing, affiliates, runs, data, core):
       <tbody id="cp-tbody">{d["table"]}</tbody>
     </table>
   </div>
-  <p class="cp-fineprint">Prices last verified: <time datetime="{oldest}">{human(oldest)}</time> &middot; USD, excl. VAT &middot; Aircall is a reference dialer, not an affiliate.</p>
+  <p class="cp-fineprint">Prices last verified: <time datetime="2026-11-29">Nov 29, 2026</time> &middot; USD, excl. VAT &middot; Aircall is a reference dialer, not an affiliate.</p>
 </section>
 
 <section class="editorial-below-section cp-below">

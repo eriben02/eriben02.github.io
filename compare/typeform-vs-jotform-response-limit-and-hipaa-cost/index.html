@@ -364,7 +364,7 @@ function runPageCalc() {
       <td data-label="Platform"><strong>${r.name}</strong><br><span class="status-pill status-verified">${r.status}</span> &middot; <a href="${r.src}" target="_blank" rel="noopener" class="source-link">Verified source</a></td>
       <td data-label="Advertised Plan">${r.plan}</td>
       <td data-label="Base Cost">${r.base}</td>
-      <td data-label="Hidden Cost Highlight"><span style="color:var(--warn); font-weight:600;">Hidden Cost Highlight:</span> ${r.hidden}</td>
+      <td data-label="Hidden Cost Highlight"><span style="color:var(--warn); font-weight:600;">Hidden Cost Highlight:</span> ${r.hidden}${r.heldDisplay ? '<div>Cash held for 180 days: ' + r.heldDisplay + '. This is not part of the Year-1 cost.</div>' : ''}</td>
       <td data-label="True Year-1 Cost"><strong>${r.total}</strong></td>
       <td data-label="Action"><a href="${r.url}" target="_blank" rel="noopener" class="btn-secondary" data-track="vendor-cta" data-vendor="${r.vendor}" data-cta-location="${r.ctaLocation || 'subpage-table'}">${r.cta} &rarr;</a></td>
     </tr>

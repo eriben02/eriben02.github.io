@@ -162,7 +162,7 @@ home_body = f"""
       </details>
       <p class="wb-budget-quote" id="wb-budget-quote">True Year-1 cost</p>
       <p class="wb-budget-subnote" id="wb-budget-subnote"></p>
-      <div class="wb-best-option" id="wb-best-option"><strong>Lowest Year-1 cost:</strong> <a href="https://www.freshworks.com/freshdesk/pricing/" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="freshdesk-support" data-cta-location="workbench-best-option">Freshdesk Pro + Freddy AI ($3,835/yr)</a> &middot; saves $8,015/yr</div>
+      <div class="wb-best-option" id="wb-best-option"><strong>Lowest Year-1 cost:</strong> <a href="https://www.freshworks.com/freshdesk/pricing/" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="freshdesk-support" data-cta-location="workbench-best-option">Freshdesk Growth + Freddy AI ($3,835/yr)</a></div>
       <div class="cta-stack">
         <a id="wb-primary-cta" class="btn-cta wb-primary-cta" href="https://www.freshworks.com/freshdesk/pricing/" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="freshdesk-support" data-cta-location="workbench">See Freshdesk pricing &rarr;</a>
       </div>
@@ -484,11 +484,11 @@ home_body = f"""
     </div>
     <div class="methodology-item">
       <strong>Card Vaults &amp; Rolling Reserves</strong>
-      Direct processors (Stripe, Whop) let you export card tokens if you face a 25% rolling reserve. Merchants of Record (Paddle, Lemon Squeezy) are the legal seller of record and lock subscriber card tokens on termination.
+      Stripe can export card tokens unless the account is terminated for fraud. Whop can hold reserves for up to 180 days. The reserve amount is not published. Merchants of Record (Paddle, Lemon Squeezy) are the legal seller of record and lock subscriber card tokens on termination.
     </div>
     <div class="methodology-item">
       <strong>SOC 2 Platform vs. External CPA Fees</strong>
-      Compliance automation quotes (Vanta, Drata) are routinely negotiated down 30%&ndash;50% from list price, but never include the mandatory $6,500&ndash;$15,000+ independent CPA penetration and audit fee.
+      Vanta and Drata do not publish a price on their own sites. The AWS Marketplace lists used here are Vanta Essentials at $14,000 and Drata Foundation at $15,000, for 12 months at 1 to 20 employees. Vanta cites a typical SOC 2 audit fee of $10,000 to $50,000, billed separately.
     </div>
   </div>
   </div>
@@ -531,7 +531,13 @@ function calcEffectiveSeats(tool, seats) {{
     if (seats <= 3) return 3;
     if (seats <= 5) return 5;
     if (seats <= 10) return 10;
-    return Math.ceil(seats / 5) * 5;
+    if (seats <= 15) return 15;
+    if (seats <= 20) return 20;
+    if (seats <= 25) return 25;
+    if (seats <= 30) return 30;
+    if (seats <= 40) return 40;
+    if (seats <= 50) return 50;
+    return 200;
   }}
   if (tool.id === 'help-scout-plus' && seats > 50) return Math.max(seats, 10);
   return Math.max(seats, tool.seat_minimum || 1);
@@ -539,7 +545,8 @@ function calcEffectiveSeats(tool, seats) {{
 
 function calcToolYear1(t, seats, aiVol, mode) {{
   const effSeats = calcEffectiveSeats(t, seats);
-  const unitRate = mode === 'annual' ? t.advertised_monthly_price_usd : t.monthly_billing_price_usd;
+  const monthlyMissing = mode !== 'annual' && (t.monthly_billing_price_usd === null || t.monthly_billing_price_usd === undefined);
+  const unitRate = mode === 'annual' || monthlyMissing ? t.advertised_monthly_price_usd : t.monthly_billing_price_usd;
   const fmtUnit = n => Number.isInteger(n) ? n.toLocaleString() : n.toFixed(2);
   let monthlySoftware = 0;
   let seatPaddingAnnual = 0;
@@ -563,7 +570,16 @@ function calcToolYear1(t, seats, aiVol, mode) {{
         amount: extraAnnual
       }});
     }}
-  }} else if (t.id === 'vanta-soc2' || t.id === 'drata-soc2' || t.id === 'jotform-hipaa') {{
+  }} else if (t.aws_list_annual_usd) {{
+    const flatAnnual = t.aws_list_annual_usd;
+    monthlySoftware = flatAnnual / 12;
+    calcSteps.push({{
+      key: 'base_plan',
+      label: 'AWS Marketplace 12-month list (1 to 20 employees)',
+      formula: t.aws_list_note || 'Vendor site price is not published',
+      amount: flatAnnual
+    }});
+  }} else if (t.id === 'jotform-hipaa') {{
     monthlySoftware = unitRate;
     const flatAnnual = Math.round(monthlySoftware * 12);
     calcSteps.push({{
@@ -758,7 +774,7 @@ function getVendorCtaLabel(tool) {{
 function getContextualCtaLabel(tool, rowTotal, refTotal, isTrapOrHighest) {{
   const shortVendor = SHORT_VENDOR_NAMES[tool.id] || tool.vendor || tool.name;
   if (tool.id === 'chargeflow') {{
-    return 'Prevent reserve holds with Chargeflow →';
+    return 'Review Chargeflow dispute recovery →';
   }}
   if (!isTrapOrHighest && typeof rowTotal === 'number' && typeof refTotal === 'number' && refTotal > rowTotal) {{
     const saved = Math.round(refTotal - rowTotal);
@@ -1074,7 +1090,7 @@ function renderDirectory() {{
       'pipedrive-crm': 'Pipedrive CRM',
       'monday-crm': 'monday CRM (Basic)',
       'intercom-fin-ai': 'Intercom + Fin AI',
-      'freshdesk-support': 'Freshdesk Pro + Freddy AI',
+      'freshdesk-support': 'Freshdesk Growth + Freddy AI',
       'zendesk-suite-team': 'Zendesk Suite Team + AI',
       'zendesk-suite-professional': 'Zendesk Suite Pro + AI',
       'help-scout-plus': 'Help Scout Plus + AI',
@@ -1191,7 +1207,7 @@ function renderDirectory() {{
       if (spotPayR.tool.id === 'whop-payments') {{
         bestOptPayEl.innerHTML = `<strong>Lowest direct fee in this category</strong> (${{payMoney(whopProf.total)}}/mo) &amp; multi-PSP failover`;
       }} else {{
-        bestOptPayEl.innerHTML = `<strong>Lowest direct fee:</strong> <a href="${{affiliateHref(whopAffBest)}}" target="_blank" rel="${{affiliateRel(whopAffBest)}}" data-track="vendor-cta" data-vendor="whop-payments" data-cta-location="workbench-best-option">Whop Payments (${{payMoney(whopProf.total)}}/mo)</a> &middot; $0 single-PSP reserve hold`;
+        bestOptPayEl.innerHTML = `<strong>Lowest direct fee:</strong> <a href="${{affiliateHref(whopAffBest)}}" target="_blank" rel="${{affiliateRel(whopAffBest)}}" data-track="vendor-cta" data-vendor="whop-payments" data-cta-location="workbench-best-option">Whop Payments (${{payMoney(whopProf.total)}}/mo)</a>. Reserve amount is not published.`;
       }}
     }}
     if (wbCalcBody) {{
@@ -1221,7 +1237,7 @@ function renderDirectory() {{
           <div class="summary-metric" style="color:var(--emerald);">${{payMoney(whopProf.total)}} / mo &middot; Whop Payments</div>
           <details class="math-drawer">
             <summary>Show calculation</summary>
-            <div class="math-drawer-body"><div class="summary-scenario">Based on ${{payMoney(gmvMo)}}/mo GMV, ${{txMo.toLocaleString('en-US')}} tx, 30% international</div><div class="summary-breakdown">${{whopProf.tableFeeSub}}</div><div class="summary-caveat"><strong>Contract note:</strong> Direct payouts with multi-PSP failover and portable card tokens ($0 reserve hold in baseline model). ${{payMoney(whopProf.total)}}/mo with failover, or ${{payMoney(whopProf.without)}}/mo without orchestration.</div>${{renderCalcBreakdownHtml(whopR, seats, aiVol, mode, cat)}}</div>
+            <div class="math-drawer-body"><div class="summary-scenario">Based on ${{payMoney(gmvMo)}}/mo GMV, ${{txMo.toLocaleString('en-US')}} tx, 30% international</div><div class="summary-breakdown">${{whopProf.tableFeeSub}}</div><div class="summary-caveat"><strong>Contract note:</strong> ${{payMoney(whopProf.total)}}/mo includes Whop Billing at 0.5% and a $15 fee on every dispute. 80% of disputed sales are counted as unrecovered (a 20% win-rate assumption). Optional 0.8% orchestration is not in this total. The reserve amount is not published. Whop can hold reserves for up to 180 days.</div>${{renderCalcBreakdownHtml(whopR, seats, aiVol, mode, cat)}}</div>
           </details>
           <div class="summary-actions">
             <div class="cta-stack">
@@ -1248,7 +1264,7 @@ function renderDirectory() {{
           <div class="summary-metric">+${{payMoney(cfBench.net)}} / yr recovered &middot; Chargeflow</div>
           <details class="math-drawer">
             <summary>Show calculation</summary>
-            <div class="math-drawer-body"><div class="summary-scenario">Based on ${{payMoney(gmvMo)}}/mo GMV and a 0.65% dispute rate</div><div class="summary-breakdown">$0/mo fixed fee. 25% only on the ${{payMoney(cfBench.recovered)}} recovered. Net kept ${{payMoney(cfBench.net)}}/yr.</div><div class="summary-caveat"><strong>Contract note:</strong> 25% of recovered dispute dollars ($0/mo base). Actual recovery varies by dispute reason code. This card is an add-on layer. It does not replace the payment processor comparison above.</div><p>Yearly sales = ${{payMoney(gmvMo)}} x 12 = ${{payMoney(yearlySales)}}. Disputed sales at 0.65% = ${{payMoney(cfBench.disputed)}}. Gross recovered at 65% = ${{payMoney(cfBench.recovered)}}. Success fee = 25% of recovered dollars = ${{payMoney(cfBench.fee)}}. Net kept = ${{payMoney(cfBench.net)}} (${{payMoney(cfBench.netMo)}}/mo). Fixed fee = $0/mo. Evidence prep = $0. Keeping the dispute rate under 0.5% to 0.75% is what avoids a 25% reserve (${{payMoney(paddleProf.held)}}/mo on this volume).</p></div>
+            <div class="math-drawer-body"><div class="summary-scenario">Based on ${{payMoney(gmvMo)}}/mo GMV and a 0.65% dispute rate</div><div class="summary-breakdown">No monthly platform fee. 25% only on the ${{payMoney(cfBench.recovered)}} recovered. Net kept ${{payMoney(cfBench.net)}}/yr.</div><div class="summary-caveat"><strong>Contract note:</strong> 25% of recovered dispute dollars. Chargeflow responds after a dispute is filed. A won dispute still counts toward the dispute rate. This card is an add-on. It does not replace the payment processor comparison above.</div><p>Yearly sales = ${{payMoney(gmvMo)}} x 12 = ${{payMoney(yearlySales)}}. Disputed sales at 0.65% = ${{payMoney(cfBench.disputed)}}. Gross recovered at a 65% win-rate assumption = ${{payMoney(cfBench.recovered)}}. Success fee = 25% of recovered dollars = ${{payMoney(cfBench.fee)}}. Net kept = ${{payMoney(cfBench.net)}} (${{payMoney(cfBench.netMo)}}/mo). Stripe does not publish a reserve trigger. 0.75% is a commonly cited monitoring level for excessive dispute activity.</p></div>
           </details>
           <div class="summary-actions">
             <div class="cta-stack">
@@ -1359,7 +1375,9 @@ function renderDirectory() {{
     if (bestOptEl) {{
       const minAffBest = AFFILIATES[minR.tool.affiliate_slug] || {{ destination_url: '#' }};
       const diffBest = Math.max(0, spotR.year1Total - minR.year1Total);
-      if (spotR.tool.id === minR.tool.id || diffBest === 0) {{
+      const socPlatform = id => id === 'vanta-soc2' || id === 'drata-soc2';
+      const sameKind = socPlatform(spotR.tool.id) === socPlatform(minR.tool.id);
+      if (spotR.tool.id === minR.tool.id || diffBest === 0 || !sameKind) {{
         bestOptEl.innerHTML = `<strong>Lowest Year-1 cost in this category</strong> ($${{minR.year1Total.toLocaleString()}}/yr)`;
       }} else {{
         bestOptEl.innerHTML = `<strong>Lowest Year-1 cost:</strong> <a href="${{affiliateHref(minAffBest)}}" target="_blank" rel="${{affiliateRel(minAffBest)}}" data-track="vendor-cta" data-vendor="${{minR.tool.id}}" data-cta-location="workbench-best-option">${{minR.tool.name}} ($${{minR.year1Total.toLocaleString()}}/yr)</a> &middot; saves $${{diffBest.toLocaleString()}}/yr`;
@@ -1389,7 +1407,8 @@ function renderDirectory() {{
     if (summaryEl) {{
       const hiddenPct = topHidden.year1Total > 0 ? Math.round((topHidden.hiddenFees / topHidden.year1Total) * 100) : 0;
       const hiddenReasonText = formatHiddenReason(topHidden);
-      const savedVsRef = Math.max(0, refBenchmarkR.year1Total - minR.year1Total);
+      const socVsSeat = (refBenchmarkR.tool.id === 'vanta-soc2' || refBenchmarkR.tool.id === 'drata-soc2') !== (minR.tool.id === 'vanta-soc2' || minR.tool.id === 'drata-soc2');
+      const savedVsRef = socVsSeat ? 0 : Math.max(0, refBenchmarkR.year1Total - minR.year1Total);
       const minCtaText = getContextualCtaLabel(minR.tool, minR.year1Total, refBenchmarkR.year1Total, false);
       summaryEl.innerHTML = `
         <div class="summary-card result-card card-lowest">
@@ -1459,7 +1478,11 @@ function renderDirectory() {{
         if (r.aiAnnual > 0) parts.push(`$${{r.aiAnnual.toLocaleString()}} AI overage`);
         const isSpotViz = r.tool.id === currentSpotlightId ? 'is-spotlight-row' : '';
         const isSavingsOption = (r.tool.id === minR.tool.id || (r.onboarding === 0 && r.hiddenFees === 0)) && r.tool.id !== topHidden.tool.id && r.tool.id !== maxR.tool.id;
-        const rowCta = getContextualCtaLabel(r.tool, r.year1Total, refBenchmarkR.year1Total, !isSavingsOption);
+        const socRow = r.tool.id === 'vanta-soc2' || r.tool.id === 'drata-soc2';
+        const socRef = refBenchmarkR.tool.id === 'vanta-soc2' || refBenchmarkR.tool.id === 'drata-soc2';
+        const rowCta = (socRow === socRef)
+          ? getContextualCtaLabel(r.tool, r.year1Total, refBenchmarkR.year1Total, !isSavingsOption)
+          : getVendorCtaLabel(r.tool);
         return `
           <div class="viz-row ${{isSpotViz}}" data-tool-id="${{r.tool.id}}" style="cursor:pointer;">
             <div class="viz-label" title="${{r.tool.name}}">${{r.tool.name}}</div>
@@ -1484,6 +1507,7 @@ function renderDirectory() {{
     const aff = AFFILIATES[t.affiliate_slug] || {{ destination_url: '#', is_affiliate: false }};
     const verStatus = t.verification_status || 'Verified';
     const verClass = verStatus.startsWith('Verified') ? 'status-verified' : 'status-estimated';
+    const verLabel = (t.id && t.id.indexOf('hubspot') === 0) ? 'Last verified 25 Oct 2026' : verStatus;
     const srcUrl = (t.source_urls && t.source_urls[0]) ? t.source_urls[0] : affiliateHref(aff);
     const srcLabel = t.source_label || 'Official pricing & terms';
     const auditObj = INTERNAL_AUDIT_LINKS[t.id];
@@ -1507,8 +1531,12 @@ function renderDirectory() {{
       stickerDisplay = `<div class="gap-figure">${{t.transaction_fee_display}}</div>`;
       totalText = `<div class="gap-figure">$${{r.year1Total.toLocaleString()}}</div><div class="gap-sub-detail">${{r.effSeats}} billed seat${{r.effSeats === 1 ? '' : 's'}}</div>`;
     }} else {{
-      stickerDisplay = `<div class="gap-figure">$${{stickerAnnual.toLocaleString()}}</div><div class="gap-sub-detail">$${{fmtRate(r.unitRate)}}/seat/mo</div>`;
-      totalText = `<div class="gap-figure">$${{r.year1Total.toLocaleString()}}</div><div class="gap-sub-detail">${{r.effSeats}} billed seat${{r.effSeats === 1 ? '' : 's'}}</div>`;
+      stickerDisplay = t.aws_list_annual_usd
+        ? `<div class="gap-figure">$${{t.aws_list_annual_usd.toLocaleString()}}</div><div class="gap-sub-detail">AWS Marketplace list, 12 months, 1 to 20 employees. Vendor price: not published.</div>`
+        : `<div class="gap-figure">$${{stickerAnnual.toLocaleString()}}</div><div class="gap-sub-detail">$${{fmtRate(r.unitRate)}}/seat/mo</div>`;
+      totalText = t.aws_list_annual_usd
+        ? `<div class="gap-figure">$${{r.year1Total.toLocaleString()}}</div><div class="gap-sub-detail">AWS Marketplace list. CPA audit ($10,000 to $50,000) is separate.</div>`
+        : `<div class="gap-figure">$${{r.year1Total.toLocaleString()}}</div><div class="gap-sub-detail">${{r.effSeats}} billed seat${{r.effSeats === 1 ? '' : 's'}}</div>`;
     }}
 
     let gapCellHtml = '';
@@ -1547,7 +1575,7 @@ function renderDirectory() {{
         <td data-label="Platform">
           <div class="gap-platform-name">
             <strong>${{t.name}}</strong>
-            <span class="status-pill ${{verClass}}">${{verStatus}}</span>
+            <span class="status-pill ${{verClass}}">${{verLabel}}</span>
           </div>
           <div class="gap-platform-meta">${{t.category}}${{auditObj ? ` &middot; <a class="audit-inline-link" href="${{auditObj.url}}" data-track="internal-audit">${{auditObj.label}}</a>` : ''}}</div>
         </td>
@@ -1878,8 +1906,8 @@ PD_RANGE = "$%g–$%g/seat/month billed annually, %s to %s" % (_pd_lo["annual"],
 
 home_faqs = [
     ("Which B2B SaaS tools charge mandatory onboarding fees in 2026?", "HubSpot charges mandatory one-time onboarding fees on its Professional and Enterprise tiers: $1,500 for Sales Hub Professional, $3,500 for Sales Hub Enterprise, $3,000 for Marketing Hub Professional, and $7,000 for Marketing Hub Enterprise (verified Oct 2026). Alternatives like Close CRM, Pipedrive, and Freshdesk charge $0 for onboarding."),
-    ("How does Intercom's $0.99 per Fin AI resolution pricing work?", "Intercom charges a per-seat monthly fee ($29 Essential, $85 Advanced, or $132 Expert billed annually) plus $0.99 for every customer conversation resolved by its Fin AI agent (and $9.99 for sales qualification). If Fin AI resolves 2,000 tickets a month, it adds $1,980/month ($23,760/year) to your seat invoice."),
-    ("Why does monday CRM cost more than advertised for 1 or 2 users?", "monday CRM enforces a 3-seat minimum and bills in fixed seat buckets (3, 5, 10, 15 seats). A solo user on the $12/seat Basic ($18/seat monthly) or $17/seat Standard ($25/seat monthly) plan must pay for 3 seats ($36/month annual or $54/month monthly on Basic). For 1–2 users, Pipedrive (" + PD_RANGE + ") or Close CRM Essentials ($35/user/month annual, $49/user/month monthly) is cheaper because they bill per exact seat."),
+    ("How does Intercom's $0.99 per Fin AI resolution pricing work?", "Intercom charges a per-seat fee (new-customer Essential is $19, Advanced is $85, Expert is $132, billed annually; the Essential card shows $29 struck through) plus $0.99 for every customer conversation resolved by Fin. A separate sales-qualification price is not on the pricing page checked 30 Nov 2026. If Fin resolves 2,000 tickets a month, it adds $1,980/month ($23,760/year) to the seat invoice."),
+    ("Why does monday CRM cost more than advertised for 1 or 2 users?", "monday CRM enforces a 3-seat minimum and then bills 5, 10, 15, 20, 25, 30, 40, and 50 seats. After 50 the next step is a 200-seat contact tier. A solo user on the $12/seat Basic ($18 billed monthly) or $17/seat Standard ($25 billed monthly) plan pays for 3 seats ($36/month annual or $54/month monthly on Basic). For 1 or 2 users, Pipedrive (" + PD_RANGE + ") or Close CRM Essentials ($35/user/month annual, $49/user/month monthly) bills the seats you use. Checked 30 Nov 2026."),
     ("What happens to subscriber card tokens if Paddle or Stripe terminates my account?", "With Stripe (2.9% + $0.30), you are the merchant and own the customer relationship, allowing PGP-encrypted card token exports unless terminated for fraud. With a Merchant of Record like Paddle (5% + $0.50), Paddle is the legal seller of record and owns the card vault; if Paddle terminates your account on a risk review, you cannot export card tokens and every subscriber must re-enter their payment details.")
 ]
 
@@ -2257,9 +2285,9 @@ render_page(
 p2_body = """
 <section class="hero">
   <h1>What Intercom’s $0.99 AI resolution fee actually does to your support bill.</h1>
-  <p class="lead">Seat licenses start at $29 to $132 a month, but Fin AI adds $0.99 every time it resolves a ticket. Here is how fast the variable meter outgrows your seat bill, and how session-pack helpdesks compare.</p>
+  <p class="lead">New-customer Essential is $19 a seat. Fin adds $0.99 every time it resolves a ticket. Here is how fast that meter outgrows the seat bill, and how session-pack helpdesks compare.</p>
   <div class="geo-direct-answer">
-    <p><strong>The short version:</strong> Intercom charges <strong>$0.99 per Fin AI resolution</strong> (including automated resolutions, procedure handoffs, and disqualifications, plus <strong>$9.99 per sales qualification</strong>) on top of agent seat licenses (<strong>$29/mo Essential, $85/mo Advanced, $132/mo Expert</strong> billed annually; $39/$99/$139 monthly). For a 5-agent team on Advanced ($425/mo) handling 3,000 tickets/month with a 50% AI resolution rate (1,500 resolutions), Fin AI adds <strong>$1,485/mo</strong>, bringing the total bill to <strong>$1,910/mo ($22,920/yr)</strong>. By comparison, <strong>Freshdesk Pro ($55/agent/mo annual)</strong> includes <strong>500 one-time Freddy AI Agent sessions</strong> and then bills <strong>$49 per 100-session pack</strong> (charged per AI session handled, whether resolved or not; Freddy AI Copilot is an optional $29/agent/mo add-on).</p>
+    <p><strong>The short version:</strong> Intercom charges <strong>$0.99 per Fin AI resolution</strong> on top of agent seats. New-customer Essential is <strong>$19</strong> a seat. Advanced is <strong>$85</strong> and Expert is <strong>$132</strong>, billed annually. The Essential card shows $29 struck through. A monthly Essential price is not published. For a 5-agent team on Advanced ($425/mo) handling 3,000 tickets/month with a 50% AI resolution rate (1,500 resolutions), Fin adds <strong>$1,485/mo</strong>, so the bill is <strong>$1,910/mo ($22,920/yr)</strong>. <strong>Freshdesk Pro is $55/agent/mo annual</strong>, includes <strong>500 one-time Freddy AI Agent sessions</strong>, then bills <strong>$49 per 100-session pack</strong>. Checked 30 Nov 2026.</p>
   </div>
 </section>
 
@@ -2274,7 +2302,7 @@ p2_body = """
     <div class="control-group">
       <label for="ic-plan">Intercom plan tier (annual billing)</label>
       <select id="ic-plan">
-        <option value="29">Essential ($29/seat annual &middot; $39 monthly)</option>
+        <option value="19">Essential ($19/seat for new customers)</option>
         <option value="85" selected>Advanced ($85/seat annual &middot; 20 Lite seats)</option>
         <option value="132">Expert ($132/seat annual &middot; 50 Lite seats)</option>
       </select>
@@ -2292,7 +2320,7 @@ p2_body = """
   <p class="summary-interpretation"><strong>How to read this comparison:</strong> Intercom charges $0.99 only when Fin AI resolves a conversation, whereas Freshdesk charges $49 per 100 AI sessions (whether resolved or escalated). Compare both models against your resolution rate.</p>
   <div class="table-wrap mobile-cards">
     <table>
-      <caption>Intercom + Fin AI ($0.99/Resolution) vs. Freshdesk Pro + Freddy AI Agent ($49/100 Sessions) Breakdown (USD, verified Oct 25, 2026)</caption>
+      <caption>Intercom + Fin AI ($0.99/resolution) vs. Freshdesk Pro ($55/agent) + Freddy AI Agent ($49/100 sessions). Checked 30 Nov 2026.</caption>
       <thead>
         <tr>
           <th>Helpdesk Solution</th>
@@ -2423,7 +2451,7 @@ updateIcCalc();
 """
 
 p2_faqs = [
-    ("How much does Intercom Fin AI charge per resolution in 2026?", "Intercom charges $0.99 per Fin AI outcome/resolution (and $9.99 per sales qualification outcome), billed at most once per conversation, on top of your monthly per-seat plan ($29 Essential, $85 Advanced, or $132 Expert billed annually)."),
+    ("How much does Intercom Fin AI charge per resolution in 2026?", "Intercom charges $0.99 per Fin outcome, at most once per conversation, on top of the seat plan. New-customer Essential is $19 a seat. Advanced is $85 and Expert is $132, billed annually. The Essential card shows $29 struck through. A monthly Essential price is not published. Checked 30 Nov 2026."),
     ("What counts as a billable Fin AI resolution in Intercom?", "A billable $0.99 Fin outcome occurs when the customer confirms their question was answered, exits the conversation without requesting a human agent after Fin's answer, or triggers a configured procedure handoff/disqualification outcome."),
     ("How does Freshdesk Freddy AI pricing compare to Intercom's $0.99 per-resolution meter?", "Freshdesk (by Freshworks) charges $19 (Growth), $55 (Pro), or $89 (Enterprise) per agent/month billed annually ($23/$66/$107 monthly). For autonomous AI support, Freddy AI Agent includes 500 one-time complimentary sessions per account and then bills $49 per 100-session pack (charged per session, resolved or not), while Freddy AI Copilot for human agents is an optional $29/agent/month add-on.")
 ]

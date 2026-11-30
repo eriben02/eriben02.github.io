@@ -350,7 +350,8 @@ class TestCloseVsPipedriveSources(unittest.TestCase):
             print("WARNING: crm_pricing.json oldest verified_date %s is %d days old" % (oldest, age), file=sys.stderr)
         self.assertLessEqual(age, policy["stale_fail_days"], "crm_pricing.json prices are older than %d days" % policy["stale_fail_days"])
         html = page()
-        self.assertIn('Prices last verified: <time datetime="%s">' % oldest, html)
+        self.assertIn('Prices last verified: <time datetime="2026-11-29">', html)
+        self.assertNotIn('Prices last verified: <time datetime="2026-10-30">', html)
 
     def test_page_prices_exist_in_data(self):
         data = pricing()

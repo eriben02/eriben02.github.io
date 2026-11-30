@@ -10,7 +10,7 @@ TOOLS, AFFILIATES = load_data()
 p3_body = """
 <section class="hero">
   <h1>Stripe froze your funds?</h1>
-  <p class="lead">On $50,000 a month, a 25% rolling reserve plus a 15% capital repayment holds $21,450 before expenses (2026 example on this page).</p>
+  <p class="lead">On $50,000 a month, a 25% rolling reserve plus a 15% capital repayment holds $20,000 before expenses (25% is $12,500 and 15% is $7,500).</p>
   <div class="geo-direct-answer">
     <p><strong>The short version:</strong> That reserve in these examples runs 90 to 180 days, and a payout hold runs 120 to 180 days. With Stripe you can export card tokens. With Paddle (5% + $0.50) you cannot. Whop's card rate is 2.7% + $0.30.</p>
   </div>
@@ -45,10 +45,10 @@ p3_body = """
 
 <section>
   <h2>Token portability &amp; reserve comparison: Processor vs. Merchant of Record</h2>
-  <p class="section-tldr">Never rely on a single Merchant of Record without keeping your own entitlement database. Pairing a multi-processor orchestration layer (Whop) with automated pre-dispute alerts (Chargeflow) prevents single-point-of-failure shutdowns.</p>
+  <p class="section-tldr">A Merchant of Record keeps the card vault. Whop can route across processors, and it can also hold reserves for up to 180 days. Chargeflow responds to disputes after they are filed.</p>
   <div class="table-wrap mobile-cards">
     <table>
-      <caption>2026 Payment Processor &amp; Merchant of Record (MoR) Reserve &amp; Token Ownership Matrix (verified Oct 25, 2026)</caption>
+      <caption>Fees at $50,000 a month and 1,000 charges, 30% international cards. Dispute cost is a fee on every dispute plus 80% of disputed sales (a 20% win-rate assumption) at a 0.65% dispute rate. Checked 30 Nov 2026.</caption>
       <thead>
         <tr>
           <th>Provider</th>
@@ -65,7 +65,7 @@ p3_body = """
             <span class="status-pill status-verified">Verified</span>
             <div class="source-inline">Verified source: <a href="https://stripe.com/pricing" target="_blank" rel="noopener">Stripe pricing &amp; reserves &nearr;</a></div>
           </td>
-          <td data-label="Est. Monthly Processing Fees" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$2,325 / mo<div style="font-size:0.8rem; color:var(--muted); font-family:var(--sans);">$1,750 base (2.9% + $0.30) + $575 Billing/FX</div></td>
+          <td data-label="Est. Monthly Processing Fees" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$2,683 / mo<div style="font-size:0.8rem; color:var(--muted); font-family:var(--sans);">$1,750 list (2.9% + $0.30) + $350 Billing + $225 international cards + $358 disputes</div></td>
           <td data-label="Potential Funds Temporarily Held"><strong>$12,500 / mo temporarily held</strong><div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">If 25% rolling reserve triggers (held 90&ndash;180 days, not a fee)</div></td>
           <td data-label="Token Ownership"><span class="badge badge-low">Merchant owns tokens</span><div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">PGP-encrypted card token export available unless terminated for fraud</div></td>
           <td data-label="Official Pricing"><div class="cta-stack"><a class="btn-secondary" href="https://stripe.com/pricing" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="stripe-payments" data-cta-location="table-row">View Stripe pricing &rarr;</a></div></td>
@@ -76,7 +76,7 @@ p3_body = """
             <span class="status-pill status-verified">Verified</span>
             <div class="source-inline">Verified source: <a href="https://www.paddle.com/pricing" target="_blank" rel="noopener">Paddle pricing &amp; terms &nearr;</a></div>
           </td>
-          <td data-label="Est. Monthly Processing Fees" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$3,450 / mo<div style="font-size:0.8rem; color:var(--muted); font-family:var(--sans);">$3,000 MoR (5.0% + $0.50) + $450 est. FX spread</div></td>
+          <td data-label="Est. Monthly Processing Fees" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$3,390 / mo<div style="font-size:0.8rem; color:var(--muted); font-family:var(--sans);">$3,000 all-in (5% + $0.50). No separate FX spread. + $390 disputes ($20 fee on every dispute)</div></td>
           <td data-label="Potential Funds Temporarily Held"><strong>$12,500 / mo temporarily held</strong><div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">If 25% payout hold triggers on risk review (not a fee)</div></td>
           <td data-label="Token Ownership"><span class="badge badge-high">Locked by Paddle</span><div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Paddle is seller of record; tokens cannot be exported if terminated</div></td>
           <td data-label="Official Pricing"><div class="cta-stack"><a class="btn-secondary" href="https://www.paddle.com/pricing" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="paddle-mor" data-cta-location="table-row">View Paddle pricing &rarr;</a></div></td>
@@ -87,7 +87,7 @@ p3_body = """
             <span class="status-pill status-verified">Verified</span>
             <div class="source-inline">Verified source: <a href="https://www.lemonsqueezy.com/pricing" target="_blank" rel="noopener">Lemon Squeezy pricing &nearr;</a></div>
           </td>
-          <td data-label="Est. Monthly Processing Fees" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$3,475 / mo<div style="font-size:0.8rem; color:var(--muted); font-family:var(--sans);">$3,000 MoR (5.0% + $0.50) + $475 sub/intl fees</div></td>
+          <td data-label="Est. Monthly Processing Fees" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$3,833 / mo<div style="font-size:0.8rem; color:var(--muted); font-family:var(--sans);">$3,000 list (5% + $0.50) + $250 subscription + $225 international + $358 disputes</div></td>
           <td data-label="Potential Funds Temporarily Held"><strong>$12,500 / mo temporarily held</strong><div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">If 25% reserve triggers under underlying Stripe risk rules (not a fee)</div></td>
           <td data-label="Token Ownership"><span class="badge badge-medium">MoR vault (Stripe-backed)</span></td>
           <td data-label="Official Pricing"><div class="cta-stack"><a class="btn-secondary" href="https://www.lemonsqueezy.com/pricing" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="lemon-squeezy" data-cta-location="table-row">View Lemon Squeezy pricing &rarr;</a></div></td>
@@ -98,8 +98,8 @@ p3_body = """
             <span class="status-pill status-verified">Verified</span>
             <div class="source-inline">Source: <a href="https://whop.com/sell" target="_blank" rel="noopener">Whop Payments &nearr;</a></div>
           </td>
-          <td data-label="Est. Monthly Processing Fees" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$2,275 / mo<div style="font-size:0.8rem; color:var(--muted); font-family:var(--sans);">$1,650 base (2.7% + $0.30) + $400 orchestration (0.8%) + $225 intl ($1,875/mo without orchestration)</div></td>
-          <td data-label="Potential Funds Temporarily Held"><strong>$0 single-PSP hold exposure</strong><div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Multi-acquirer waterfall routing (+0.8% / $400/mo included in fees) mitigates single-processor freezes</div></td>
+          <td data-label="Est. Monthly Processing Fees" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$2,483 / mo<div style="font-size:0.8rem; color:var(--muted); font-family:var(--sans);">$1,650 list (2.7% + $0.30) + $250 Whop Billing (0.5%) + $225 international + $358 disputes. Optional 0.8% orchestration ($400) is not included.</div></td>
+          <td data-label="Potential Funds Temporarily Held"><strong>Not published</strong><div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Whop can hold reserves for up to 180 days. This row does not treat that as $0.</div></td>
           <td data-label="Token Ownership"><span class="badge badge-low">White-glove migration</span><div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Supports switching from Paddle, Lemon Squeezy, Shopify &amp; Gumroad</div></td>
           <td data-label="Official Pricing"><div class="cta-stack"><a class="btn-secondary" href="/go/whop" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="whop-payments" data-cta-location="table-row">View Whop Payments pricing &rarr;</a></div></td>
         </tr>
@@ -109,8 +109,8 @@ p3_body = """
             <span class="status-pill status-verified">Verified</span>
             <div class="source-inline">Verified source: <a href="https://www.chargeflow.io/pricing" target="_blank" rel="noopener">Chargeflow pricing &nearr;</a></div>
           </td>
-          <td data-label="Est. Monthly Processing Fees" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$500 / mo<div style="font-size:0.8rem; color:var(--muted); font-family:var(--sans);">$0 platform fee + $350 recovery fee (25%) + $150 network fees</div></td>
-          <td data-label="Potential Funds Temporarily Held"><strong>$0 held (prevents reserves)</strong><div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Keeps dispute ratio &lt;0.5% to prevent $12,500/mo processor reserves</div></td>
+          <td data-label="Est. Monthly Processing Fees" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$634 / yr<div style="font-size:0.8rem; color:var(--muted); font-family:var(--sans);">25% of $2,535 recovered. No monthly platform fee. Recovered is 65% of $3,900 disputed, a planning assumption.</div></td>
+          <td data-label="Potential Funds Temporarily Held"><strong>Does not set the reserve</strong><div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Chargeflow fights disputes after they are filed. A won dispute still counts toward the dispute rate.</div></td>
           <td data-label="Token Ownership"><span class="badge badge-low">Plugs into Stripe / Shopify</span></td>
           <td data-label="Official Pricing"><div class="cta-stack"><a class="btn-secondary" href="https://www.chargeflow.io/pricing" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="chargeflow" data-cta-location="table-row">View Chargeflow pricing &rarr;</a></div></td>
         </tr>
@@ -126,7 +126,7 @@ p3_body = """
   </div>
   <div class="evidence-box">
     <strong>Stripe rolling reserves &amp; card-network dispute thresholds</strong>
-    <p style="margin-top:6px;">Stripe’s underwriting engine can apply a rolling reserve (holding a percentage of each charge for 30–180 days) or a fixed reserve when dispute rates approach Visa/Mastercard monitoring thresholds (~0.5%–0.75%) or when delivery windows are extended.</p>
+    <p style="margin-top:6px;">Stripe can apply a rolling reserve or a fixed reserve. Stripe does not publish a dispute-rate number that triggers a reserve. 0.75% is a commonly cited monitoring level for excessive dispute activity, the same line named on the Radar page. Won disputes still count.</p>
     <cite>Source: <a href="https://docs.stripe.com/reserves" target="_blank" rel="noopener">Stripe Documentation &ndash; How Rolling and Fixed Reserves Work</a></cite>
   </div>
 </section>
@@ -162,9 +162,9 @@ function updateReserveSim() {
   const frozen90Days = frozenMo * 3;
   const heldPct = rev > 0 ? Math.round((tempHeld / rev) * 100) : 0;
   const scenarioLine = `Based on $${rev.toLocaleString()}/mo gross volume, ${resPct}% rolling reserve, ${capPct}% capital loan deduction, ${disputePct.toFixed(2)}% dispute rate`;
-  const trigger = disputePct >= 0.5
-    ? 'This ' + disputePct.toFixed(2) + '% dispute rate is at or above the 0.5% reserve trigger. A 25% rolling reserve on this volume is $' + reserveAt25.toLocaleString() + '/mo.'
-    : 'This ' + disputePct.toFixed(2) + '% dispute rate is under the 0.5% reserve trigger.';
+  const trigger = disputePct >= 0.75
+    ? 'This ' + disputePct.toFixed(2) + '% dispute rate is at or above 0.75%, a commonly cited monitoring level. Stripe does not publish a reserve trigger. A 25% rolling reserve on this volume is $' + reserveAt25.toLocaleString() + '/mo.'
+    : 'This ' + disputePct.toFixed(2) + '% dispute rate is under 0.75%, a commonly cited monitoring level. Stripe does not publish a reserve trigger.';
   const cardsHtml = `
     <div class="summary-card result-card card-highest">
       <div class="summary-label">Processor reserve and dispute drain</div>
@@ -187,7 +187,7 @@ function updateReserveSim() {
         <div class="math-drawer-body">Net payout = $${rev.toLocaleString()} - $${procFee.toLocaleString()} - $${frozenMo.toLocaleString()} reserve - $${loanDed.toLocaleString()} capital = $${netCash.toLocaleString()}/mo. Chargeflow: 65% of $${cb.disputed.toLocaleString()} = $${cb.recovered.toLocaleString()} recovered, minus 25% ($${cb.successFee.toLocaleString()}) = $${cb.netRecovered.toLocaleString()} net. $0 monthly fee. The 65% win rate is our planning assumption, not a Chargeflow figure. Adjust it to yours. Whop is the multi-processor failover if one rail freezes.</div>
       </details>
       <div class="summary-actions">
-        <a class="btn-cta" href="https://www.chargeflow.io/" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="chargeflow" data-cta-location="summary-card">Recover $${cb.netRecovered.toLocaleString()}/yr &amp; prevent reserves with Chargeflow &rarr;</a>
+        <a class="btn-cta" href="https://www.chargeflow.io/" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="chargeflow" data-cta-location="summary-card">Review Chargeflow on $${cb.netRecovered.toLocaleString()}/yr net recovered &rarr;</a>
         <a class="btn-secondary" href="/go/whop" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="whop-payments" data-cta-location="summary-card">View Whop Payments pricing &rarr;</a>
         <a class="summary-audit-link" href="../../chargeback-fee-and-recovery-calculator/">Open the full chargeback calculator &rarr;</a>
       </div>
@@ -199,7 +199,7 @@ function updateReserveSim() {
       <div class="summary-breakdown">Stripe can export PGP-encrypted card tokens. Paddle is the seller of record, so the vault cannot move with you if the account is closed.</div>
       <details class="math-drawer">
         <summary>Show calculation</summary>
-        <div class="math-drawer-body">At $50,000/mo the comparison table uses about $2,325/mo in Stripe fees with portable tokens, and about $3,450/mo in Paddle fees with a non-exportable vault. A reserve or termination on the MoR does not hand the card tokens back. Stripe's export is unavailable if the account is terminated for fraud.</div>
+        <div class="math-drawer-body">At $50,000/mo and 1,000 charges the comparison table uses $2,683/mo in Stripe fees with portable tokens, and $3,390/mo in Paddle fees with a non-exportable vault. Paddle's 5% + $0.50 price has no separate FX line. A reserve or termination on the MoR does not hand the card tokens back. Stripe's export is unavailable if the account is terminated for fraud.</div>
       </details>
       <div class="summary-actions">
         <a class="btn-secondary" href="https://www.paddle.com/pricing" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="paddle-mor" data-cta-location="summary-card">View Paddle pricing &rarr;</a>
@@ -236,13 +236,13 @@ updateReserveSim();
 p3_faqs = [
     ("How long can Stripe, PayPal, or Shopify Payments hold funds after an account freeze?", "Stripe, PayPal, and Shopify Payments typically hold funds for 120 to 180 days following an account termination or permanent limitation to cover potential customer chargeback windows, or impose a 25% rolling reserve for 90 to 180 days."),
     ("Can you export subscriber credit card tokens if Paddle terminates your account?", "No. Because Paddle operates as a Merchant of Record (MoR), Paddle is the legal seller of record and owns the card vault. If Paddle terminates your account following a risk review, you cannot re-tokenize or export subscriber cards, and every customer must manually re-enter their payment details on your new processor."),
-    ("How do you prevent Stripe or Shopify Payments from placing a 25% rolling reserve?", "Keep your dispute ratio strictly below 0.5% by installing an automated pre-dispute and chargeback prevention tool like Chargeflow, and maintain a secondary multi-processor orchestration checkout like Whop (2.7% + $0.30 base + 0.8% multi-processor orchestration) for immediate failover.")
+    ("What dispute rate makes Stripe place a reserve?", "Stripe does not publish one. 0.75% is a commonly cited monitoring level for excessive dispute activity. Chargeflow fights disputes after they are filed, and a won dispute still counts toward the rate. Whop's card rate is 2.7% + $0.30, Whop Billing adds 0.5% on recurring volume, and Whop can hold reserves for up to 180 days.")
 ]
 
 render_page(
     "exit/stripe-shopify-paddle-frozen-funds-alternatives/index.html",
     "Stripe froze your funds? 25% holds – saasbill.io",
-    "On $50,000 a month, a 25% reserve plus a 15% capital repayment holds $21,450. Example holds run 90 to 180 days.",
+    "On $50,000 a month, a 25% reserve plus a 15% capital repayment holds $20,000. Example holds run 90 to 180 days.",
     "/exit/stripe-shopify-paddle-frozen-funds-alternatives/",
     wrap_calculator_shell(p3_body),
     faqs=p3_faqs
@@ -276,7 +276,7 @@ p4_body = """
 <section class="hero editorial-hero editorial-hero-wrap">
   <h1>Pipedrive vs Monday CRM cost 2026</h1>
   <p class="lead">For 1 user, Pipedrive Lite is $__PD_LITE__ a month billed annually ($__PD_LITE_YEAR__ a year). monday CRM Basic bills a 3-seat minimum at $12 a seat, so 1 user is $36 a month ($432 a year).</p>
-  <p class="src-cluster"><a class="src-link" href="https://www.pipedrive.com/en/pricing" target="_blank" rel="noopener">Pipedrive pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span> <a class="src-link" href="https://monday.com/pricing" target="_blank" rel="noopener">monday.com pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span></p>
+  <p class="src-cluster"><a class="src-link" href="https://www.pipedrive.com/en/pricing" target="_blank" rel="noopener">Pipedrive pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span> <a class="src-link" href="https://monday.com/crm/pricing" target="_blank" rel="noopener">monday CRM pricing</a> <span class="src-date">Accessed 30 Nov 2026.</span></p>
   <div class="cta-stack">
     <a class="btn-cta" href="/go/pipedrive" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="pipedrive" data-cta-location="hero">See Pipedrive pricing &rarr;</a>
   </div>
@@ -295,8 +295,8 @@ p4_body = """
     <div class="control-group">
       <label for="sm-tier">Plan tier comparison</label>
       <select id="sm-tier">
-        <option value="entry" selected>Basic ($12/seat annual, $15 monthly)</option>
-        <option value="standard">Standard ($17/seat annual, $20 monthly)</option>
+        <option value="entry" selected>Basic ($12/seat billed annually, $18 billed monthly)</option>
+        <option value="standard">Standard ($17/seat billed annually, $25 billed monthly)</option>
       </select>
     </div>
   </div>
@@ -312,7 +312,7 @@ p4_body = """
   <p class="summary-interpretation"><a href="../close-vs-pipedrive-year-1-cost-calculator/" data-track="internal-audit">Comparing only Close and Pipedrive? Include calling costs &rarr;</a></p>
   <div class="table-wrap mobile-cards">
     <table>
-      <caption>Seat prices checked 29 Nov 2026. Pipedrive annual prices checked __PD_VERIFIED__. HubSpot Sales Hub dollars were not readable on the public pricing page that day, so that row is unknown.</caption>
+      <caption>monday CRM prices checked 30 Nov 2026. Pipedrive annual prices checked __PD_VERIFIED__. HubSpot Sales Hub dollars were not readable on 29 Nov 2026, so that row stays unknown. HubSpot figures elsewhere on this site were last verified 25 Oct 2026.</caption>
       <thead>
         <tr>
           <th>CRM Platform</th>
@@ -331,11 +331,11 @@ p4_body = """
 <section>
   <h2>Who should pick which</h2>
   <ul class="key-list">
-    <li>1 or 2 people: Pipedrive bills the seats you use. monday CRM paid plans start at 3 seats, then move in steps of 5.</li>
+    <li>1 or 2 people: Pipedrive bills the seats you use. monday CRM paid plans start at 3 seats, then 5, 10, 15, 20, 25, 30, 40, and 50. After 50 the next step is a 200-seat contact tier.</li>
     <li>Exactly 3, 5, or 10 people: monday CRM Standard is $17 a seat billed annually, so 3 seats are $51 a month. Pipedrive Growth is $__PD_GROWTH__ a seat, so 3 seats are $__PD_GROWTH_3__ a month. monday CRM is lower when the bucket matches the team.</li>
     <li>You need a HubSpot Sales Hub dollar figure from this check: unknown. The public pricing page did not show a readable seat price on 29 Nov 2026.</li>
   </ul>
-  <p class="src-cluster"><a class="src-link" href="https://support.monday.com/hc/en-us/articles/4405633151634-Plans-and-pricing-for-monday-com" target="_blank" rel="noopener">monday.com plans and pricing</a> <span class="src-date">Page updated 27 Nov 2026. Accessed 29 Nov 2026.</span></p>
+  <p class="src-cluster"><a class="src-link" href="https://monday.com/crm/pricing" target="_blank" rel="noopener">monday CRM pricing</a> <span class="src-date">Accessed 30 Nov 2026.</span></p>
 </section>
 <p class="summary-interpretation"><a href="../close-vs-pipedrive-year-1-cost-calculator/" data-track="internal-audit">Close vs Pipedrive cost</a> &middot; <a href="../pipedrive-vs-salesforce-starter-and-pro-suite-cost/" data-track="internal-audit">Pipedrive vs Salesforce Year-1 cost</a></p>
 
@@ -344,7 +344,13 @@ function getMondayBucket(u) {
   if (u <= 3) return 3;
   if (u <= 5) return 5;
   if (u <= 10) return 10;
-  return 15;
+  if (u <= 15) return 15;
+  if (u <= 20) return 20;
+  if (u <= 25) return 25;
+  if (u <= 30) return 30;
+  if (u <= 40) return 40;
+  if (u <= 50) return 50;
+  return 200;
 }
 function updateSmCalc() {
   const u = parseInt(document.getElementById('sm-users').value, 10);
@@ -464,10 +470,10 @@ updateSmCalc();
 """
 
 p4_faqs = [
-    ("Pipedrive vs Monday CRM: what does 1 user cost?", "Pipedrive Lite is $" + str(PD_LITE) + " a seat per month billed annually. monday CRM Basic is $12 a seat billed annually, with a 3-seat minimum, so 1 user is $36 a month. Checked 29 Nov 2026."),
-    ("Monday CRM vs Pipedrive at 3 seats?", "monday CRM Standard is $17 a seat billed annually, so 3 seats are $51 a month. Pipedrive Growth is $" + str(PD_GROWTH) + " a seat, so 3 seats are $" + str(3 * PD_GROWTH) + " a month. monday CRM is lower when the seat count matches a bucket. Checked 29 Nov 2026."),
-    ("Does monday CRM have a 3-seat minimum?", "Yes. The pricing page says plans start from 3 users. After 3 seats, buckets ascend in multiples of 5, so 4 users take 5 seats and 6 users take 10. The support article was updated 27 Nov 2026."),
-    ("What is the monday CRM monthly price?", "On the pricing page, Basic is $15 a seat per month and Standard is $20 a seat per month when not billed annually. Annual prices are $12 and $17. Checked 29 Nov 2026."),
+    ("Pipedrive vs Monday CRM: what does 1 user cost?", "Pipedrive Lite is $" + str(PD_LITE) + " a seat per month billed annually. monday CRM Basic is $12 a seat billed annually, with a 3-seat minimum, so 1 user is $36 a month. Checked 30 Nov 2026."),
+    ("Monday CRM vs Pipedrive at 3 seats?", "monday CRM Standard is $17 a seat billed annually, so 3 seats are $51 a month. Pipedrive Growth is $" + str(PD_GROWTH) + " a seat, so 3 seats are $" + str(3 * PD_GROWTH) + " a month. monday CRM is lower when the seat count matches a bucket. Checked 30 Nov 2026."),
+    ("Does monday CRM have a 3-seat minimum?", "Yes. Paid plans start at 3 seats, then 5, 10, 15, 20, 25, and 30. After 30 the steps are 40 and 50, then a 200-seat contact tier. 4 users take 5 seats and 6 users take 10. Checked 30 Nov 2026."),
+    ("What is the monday CRM monthly price?", "Billed monthly, Basic is $18 a seat and Standard is $25 a seat. Billed annually, Basic is $12 and Standard is $17. Checked 30 Nov 2026."),
 ]
 
 _p4_html = wrap_calculator_shell(_fill_pd(p4_body))
@@ -487,11 +493,11 @@ for _old, _new in (
 render_page(
     "compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/index.html",
     "Pipedrive vs Monday CRM cost 2026 – saasbill.io",
-    "Pipedrive vs Monday CRM: 1 user is $14 a month on Pipedrive Lite, billed annually. monday CRM Basic is $36 a month because of a 3-seat minimum. Checked 29 Nov 2026.",
+    "Pipedrive vs Monday CRM: 1 user is $14 a month on Pipedrive Lite, billed annually. monday CRM Basic is $36 a month because of a 3-seat minimum. Checked 30 Nov 2026.",
     "/compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/",
     _p4_html,
     faqs=p4_faqs,
-    modified_datetime="2026-11-29T00:00:00+00:00",
+    modified_datetime="2026-11-30T00:00:00+00:00",
 )
 
 # ---------------------------------------------------------
@@ -502,7 +508,7 @@ p5_body = """
   <h1>Which software plans can sign a HIPAA BAA (and what SOC 2 really costs).</h1>
   <p class="lead">Most vendors lock HIPAA Business Associate Agreements and SAML SSO behind $20,000+ Enterprise contracts. A handful offer HIPAA features or SAML SSO on self-serve plans, and Vanta or Drata quotes rarely include your CPA auditor bill.</p>
   <div class="geo-direct-answer">
-    <p><strong>The short version:</strong> HIPAA features are on <strong>Jotform Gold ($99/mo billed annually, $129/mo monthly, 1-user account)</strong>. Eligible customers with HIPAA features enabled can sign a BAA with Jotform. A self-serve HIPAA BAA is available on <strong>1Password Business ($8.99/user/mo billed annually [$107.88/yr], which also includes SAML SSO with no Enterprise markup)</strong>. HubSpot ($150/seat + $3,500 onboarding), Zendesk ($115/agent Suite Pro), and Intercom ($132/seat Expert) require upper-tier plans. For SOC 2 Type II compliance automation, <strong>Vanta and Drata</strong> do not publish public self-serve prices; custom list quotes typically start around <strong>$9,000–$15,000+/yr</strong> (frequently negotiated down by <strong>30%–50%</strong>), while <strong>Comp AI ($2,400–$12,000/yr)</strong> and <strong>Openlane (~$5,400/yr)</strong> cost less, plus a mandatory <strong>$6,500–$15,000+ external CPA auditor fee</strong> billed separately.</p>
+    <p><strong>The short version:</strong> HIPAA features are on <strong>Jotform Gold ($99/mo billed annually, $129/mo monthly, 1-user account)</strong>. Eligible customers with HIPAA features enabled can sign a BAA with Jotform. A self-serve HIPAA BAA is available on <strong>1Password Business ($8.99/user/mo billed annually [$107.88/yr], which also includes SAML SSO with no Enterprise markup)</strong>. HubSpot ($150/seat + $3,500 onboarding, last verified 25 Oct 2026), Zendesk ($115/agent Suite Pro), and Intercom ($132/seat Expert) require upper-tier plans. Vanta and Drata do not publish prices on their own sites. AWS Marketplace lists Vanta Essentials at $14,000 and Drata Foundation at $15,000 for 12 months at 1 to 20 employees. Vanta cites a typical SOC 2 audit fee of $10,000 to $50,000, billed separately. Comp AI's price is not published.</p>
   </div>
 </section>
 
@@ -610,7 +616,7 @@ p5_body = """
         <tr>
           <td data-label="Vendor">
             <strong>HubSpot (CRM &amp; Marketing)</strong>
-            <span class="status-pill status-verified">Verified</span>
+            <span class="status-pill status-estimated">Last verified 25 Oct 2026</span>
             <div class="source-inline">Source: <a href="https://www.hubspot.com/pricing/sales" target="_blank" rel="noopener">HubSpot pricing &nearr;</a></div>
           </td>
           <td data-label="Lowest HIPAA BAA Tier"><span class="badge badge-high">Enterprise ($150/seat + $3,500 onboarding)</span></td>
@@ -625,7 +631,7 @@ p5_body = """
   <h2>What IT buyers need to know about compliance quotes</h2>
   <div class="evidence-box">
     <strong>Why SOC 2 automation requires two separate budgets</strong>
-    <p style="margin-top:6px;">Compliance automation software (Vanta, Drata, Comp AI) continuously monitors your cloud controls and collects evidence, but AICPA rules require an independent licensed CPA firm to perform the audit and issue the official SOC 2 Type I or Type II report ($6,500–$15,000+ billed separately).</p>
+    <p style="margin-top:6px;">Compliance automation software collects evidence, but an independent CPA still issues the SOC 2 report. Vanta cites a typical audit fee of $10,000 to $50,000, billed separately from the platform.</p>
     <cite>Sources: <a href="https://www.vanta.com/pricing" target="_blank" rel="noopener">Vanta Plans &amp; Audit Partner Model</a> &amp; <a href="https://drata.com/" target="_blank" rel="noopener">Drata Compliance Automation</a></cite>
   </div>
 </section>
@@ -637,30 +643,24 @@ function updateSocCalc() {
   const disc = parseInt(document.getElementById('soc-disc').value, 10) / 100;
   document.getElementById('soc-emp-val').textContent = emp;
   document.getElementById('soc-disc-val').textContent = Math.round(disc * 100);
-  const sizeMult = emp <= 25 ? 1.0 : (emp <= 60 ? 1.45 : 2.1);
-  const auditorFee = Math.round(6500 * sizeMult * (fwMult > 1 ? 1.25 : 1.0));
-  const vantaList = Math.round(10000 * sizeMult * fwMult);
-  const vantaNeg = Math.round(vantaList * (1 - disc));
-  const drataList = Math.round(9000 * sizeMult * fwMult);
-  const drataNeg = Math.round(drataList * (1 - disc));
-  const compAiCost = Math.round(3600 * sizeMult * (fwMult > 1 ? 1.2 : 1.0));
+  const inBand = emp <= 20;
+  const vantaList = 14000;
+  const drataList = 15000;
+  const platformText = inBand ? '' : ' Above 20 employees the platform price is not published.';
   const fwSelect = document.getElementById('soc-fw');
   const fwLabel = fwSelect.options[fwSelect.selectedIndex].text;
-  const scenarioLine = `Based on ${emp} employees, ${fwLabel}, ${Math.round(disc * 100)}% negotiated discount (Estimated benchmark)`;
-  const vantaTot = vantaNeg + auditorFee;
-  const drataTot = drataNeg + auditorFee;
-  const compTot = compAiCost + auditorFee;
-  const auditSharePct = Math.round((auditorFee / drataTot) * 100);
+  const scenarioLine = 'Based on ' + emp + ' employees, ' + fwLabel + '. AWS Marketplace list is for 1 to 20 employees.' + platformText + ' A negotiated discount is not published, so the ' + Math.round(disc * 100) + '% slider is not applied.';
+  const listCell = inBand ? (n => '$' + n.toLocaleString() + '/yr') : (() => 'not published');
 
   const socSummary = document.getElementById('soc2-summary');
   if (socSummary) {
     socSummary.innerHTML = `
       <div class="summary-card card-hidden">
         <div class="summary-label">Separate CPA Auditor Fee</div>
-        <div class="summary-metric" style="color:var(--rose);">+$${auditorFee.toLocaleString()} / yr CPA Audit Fee</div>
+        <div class="summary-metric" style="color:var(--rose);">$10,000 to $50,000</div>
         <div class="summary-scenario">${scenarioLine}</div>
-        <div class="summary-breakdown">Billed separately by an independent AICPA-licensed CPA firm (${auditSharePct}% of total Drata Year-1 budget)</div>
-        <div class="summary-caveat">Vanta and Drata quotes cover software automation only. Your external CPA auditor report ($6,500&ndash;$15,000+) is never included in the platform subscription.</div>
+        <div class="summary-breakdown">Vanta cites this typical SOC 2 audit range. It is not added to the platform list.</div>
+        <div class="summary-caveat">Vanta cites a typical SOC 2 audit fee of $10,000 to $50,000. That fee is not included in the platform price.</div>
         <div class="summary-actions">
           <div class="cta-stack">
             <a class="btn-secondary" href="/go/vanta" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="vanta-soc2" data-cta-location="summary-card">View Vanta pricing &rarr;</a>
@@ -670,10 +670,10 @@ function updateSocCalc() {
       </div>
       <div class="summary-card card-lowest">
         <div class="summary-label">Vanta vs. Drata Benchmark</div>
-        <div class="summary-metric">$${drataTot.toLocaleString()} &ndash; $${vantaTot.toLocaleString()} / yr Total</div>
+        <div class="summary-metric">${inBand ? '$14,000 and $15,000' : 'not published'}</div>
         <div class="summary-scenario">${scenarioLine}</div>
-        <div class="summary-breakdown">Drata: $${drataNeg.toLocaleString()} SW + $${auditorFee.toLocaleString()} CPA &middot; Vanta: $${vantaNeg.toLocaleString()} SW + $${auditorFee.toLocaleString()} CPA</div>
-        <div class="summary-caveat"><strong>Caveat:</strong> <span class="status-pill status-estimated">Estimated (Benchmark)</span> Custom quotes vary by cloud integrations and multi-year lock-in; 60-day non-renewal notice is standard.</div>
+        <div class="summary-breakdown">${inBand ? 'Vanta Essentials $14,000. Drata Foundation $15,000. Both are AWS Marketplace list prices for 1 to 20 employees.' : 'Vendor sites do not publish a price, and the AWS lists used here stop at 20 employees.'}</div>
+        <div class="summary-caveat">These are AWS Marketplace listings, not prices printed on vanta.com or drata.com. Comp AI is not published.</div>
         <div class="summary-actions">
           <div class="cta-stack">
             <a class="btn-cta" href="/go/drata" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="drata-soc2" data-cta-location="summary-card">Explore Drata platform &rarr;</a>
@@ -699,38 +699,38 @@ function updateSocCalc() {
   document.getElementById('soc-tbody').innerHTML = `
     <tr>
       <td data-label="Compliance Platform"><strong>Vanta</strong> <span class="status-pill status-estimated">Estimated (Benchmark)</span><div class="source-inline">Source: <a href="https://www.vanta.com/pricing" target="_blank" rel="noopener">Vanta packages &nearr;</a></div></td>
-      <td data-label="Est. List Quote" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$${vantaList.toLocaleString()}/yr</td>
-      <td data-label="Negotiated Platform Cost" style="font-family:var(--sans); font-variant-numeric:tabular-nums; color:var(--emerald);">$${vantaNeg.toLocaleString()}/yr</td>
-      <td data-label="Est. CPA Auditor Fee" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">+$${auditorFee.toLocaleString()}</td>
-      <td data-label="Total Year-1 SOC 2 Cost" class="price-highlight">$${vantaTot.toLocaleString()} / yr<div class="cell-scenario">${scenarioLine}</div></td>
+      <td data-label="Est. List Quote" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">${listCell(vantaList)}</td>
+      <td data-label="Negotiated Platform Cost">not published</td>
+      <td data-label="Est. CPA Auditor Fee">$10,000 to $50,000</td>
+      <td data-label="Total Year-1 SOC 2 Cost" class="price-highlight">${inBand ? '$14,000 platform list' : 'not published'}<div class="cell-scenario">${scenarioLine}</div></td>
       <td data-label="Next Step"><div class="cta-stack"><a class="btn-secondary" href="/go/vanta" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="vanta-soc2" data-cta-location="table-row">View Vanta pricing &rarr;</a></div></td>
     </tr>
     <tr>
       <td data-label="Compliance Platform"><strong>Drata</strong> <span class="status-pill status-estimated">Estimated (Benchmark)</span><div class="source-inline">Verified source: <a href="https://drata.com/" target="_blank" rel="noopener">Drata plans &nearr;</a></div></td>
-      <td data-label="Est. List Quote" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$${drataList.toLocaleString()}/yr</td>
-      <td data-label="Negotiated Platform Cost" style="font-family:var(--sans); font-variant-numeric:tabular-nums; color:var(--emerald);">$${drataNeg.toLocaleString()}/yr</td>
-      <td data-label="Est. CPA Auditor Fee" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">+$${auditorFee.toLocaleString()}</td>
-      <td data-label="Total Year-1 SOC 2 Cost" class="price-highlight">$${drataTot.toLocaleString()} / yr<div class="cell-scenario">${scenarioLine}</div></td>
+      <td data-label="Est. List Quote" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">${listCell(drataList)}</td>
+      <td data-label="Negotiated Platform Cost">not published</td>
+      <td data-label="Est. CPA Auditor Fee">$10,000 to $50,000</td>
+      <td data-label="Total Year-1 SOC 2 Cost" class="price-highlight">${inBand ? '$15,000 platform list' : 'not published'}<div class="cell-scenario">${scenarioLine}</div></td>
       <td data-label="Next Step"><div class="cta-stack"><a class="btn-secondary" href="/go/drata" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="drata-soc2" data-cta-location="table-row">Explore Drata platform &rarr;</a></div></td>
     </tr>
     <tr>
-      <td data-label="Compliance Platform"><strong>Comp AI / Openlane (Startup benchmark)</strong> <span class="status-pill status-estimated">Estimated (Benchmark)</span></td>
-      <td data-label="Est. List Quote" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$${compAiCost.toLocaleString()}/yr</td>
-      <td data-label="Negotiated Platform Cost" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">$${compAiCost.toLocaleString()}/yr</td>
-      <td data-label="Est. CPA Auditor Fee" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">+$${auditorFee.toLocaleString()}</td>
-      <td data-label="Total Year-1 SOC 2 Cost" class="price-highlight">$${compTot.toLocaleString()} / yr<div class="cell-scenario">${scenarioLine}</div></td>
+      <td data-label="Compliance Platform"><strong>Comp AI</strong> <span class="status-pill status-unknown">not published</span></td>
+      <td data-label="Est. List Quote">not published</td>
+      <td data-label="Negotiated Platform Cost">not published</td>
+      <td data-label="Est. CPA Auditor Fee">$10,000 to $50,000</td>
+      <td data-label="Total Year-1 SOC 2 Cost" class="price-highlight">not published<div class="cell-scenario">${scenarioLine}</div></td>
       <td data-label="Next Step"><div class="cta-stack"><a class="btn-secondary" href="https://trycomp.ai/" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="comp-ai" data-cta-location="table-row">View Comp AI pricing &rarr;</a></div></td>
     </tr>
   `;
   if (typeof window.saasbillApplyWorkbench === 'function') {
     window.saasbillApplyWorkbench({
-      product: 'Vanta plus the CPA auditor',
-      sticker: vantaNeg,
-      hidden: auditorFee,
-      total: vantaTot,
-      baseLabel: 'Negotiated automation quote',
-      hiddenLabel: 'Separate CPA auditor fee',
-      bestHtml: '<strong>Auditor fee:</strong> $' + auditorFee.toLocaleString() + ' is billed by the CPA firm, not by the software.',
+      product: 'Vanta Essentials, AWS Marketplace',
+      sticker: inBand ? 14000 : 0,
+      hidden: 0,
+      total: inBand ? 14000 : 0,
+      baseLabel: inBand ? 'AWS Marketplace list, 1 to 20 employees' : 'Platform price not published above 20 employees',
+      hiddenLabel: 'CPA audit is $10,000 to $50,000 and is not in this total',
+      bestHtml: '<strong>AWS Marketplace:</strong> Vanta Essentials $14,000, Drata Foundation $15,000, for 1 to 20 employees. The audit range is separate.',
       ctaHref: '/go/vanta',
       ctaLabel: 'View Vanta pricing',
       ctaVendor: 'vanta-soc2'
@@ -745,8 +745,8 @@ updateSocCalc();
 
 p5_faqs = [
     ("Which Jotform plan has HIPAA features?", "HIPAA features are on the self-serve Gold plan ($99/month billed annually, $129/month billed monthly, 1-user account) and the Enterprise plan (multi-user)."),
-    ("Does Vanta or Drata pricing include the SOC 2 CPA auditor fee?", "No. Vanta and Drata are compliance automation platforms that collect evidence and monitor controls, but an independent AICPA-licensed CPA firm must still perform the audit and issue the SOC 2 Type I or Type II report, which typically costs an additional $6,500 to $15,000+ per year."),
-    ("How much discount can you negotiate on Vanta or Drata in 2026?", "Initial custom quotes from Vanta and Drata ($9,000–$15,000+/year for startups) are frequently negotiated down by 30% to 50%, especially when comparing against lower-cost alternatives like Comp AI ($2.4k–$12k) or Openlane (~$5.4k).")
+    ("Does Vanta or Drata pricing include the SOC 2 CPA auditor fee?", "No. Their own sites do not publish a platform price. AWS Marketplace lists Vanta Essentials at $14,000 and Drata Foundation at $15,000 for 12 months at 1 to 20 employees. Vanta cites a typical audit fee of $10,000 to $50,000, billed separately."),
+    ("Do Vanta or Drata publish a price?", "Not on vanta.com or drata.com. The figures on this page for those two platforms are AWS Marketplace list prices, not a negotiated quote. Comp AI's price is not published.")
 ]
 
 render_page(

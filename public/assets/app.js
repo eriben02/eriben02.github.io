@@ -23,49 +23,49 @@ function quotePayProfile(id, gmvMo, txMo) {
   if (id === "whop-payments") {
     var b = Math.round(gmv * 0.027);
     var s = Math.round(tx * 0.30);
+    var billing = Math.round(gmv * 0.005);
     var failover = Math.round(gmv * 0.008);
-    var h = intl + failover;
+    var wdrain = disputeDrainMo(gmv, tx, 15);
+    var h = billing + intl + wdrain;
     var sticker = b + s;
     var total = sticker + h;
-    var without = total - failover;
     var line = gapLine(h, sticker);
     return {
-      b: b, s: s, h: h, total: total, held: 0, sticker: sticker, without: without, failover: failover, intl: intl, unit: "/ mo", recovery: false,
+      b: b, s: s, h: h, total: total, held: 0, sticker: sticker, without: total, failover: failover, billing: billing, intl: intl, drain: wdrain, unit: "/ mo", recovery: false,
       callTitleBase: "Sticker Price: Base rate",
       callSubBase: "2.7% base rate (" + payMoney(b) + "/mo)",
       callTitleSeats: "Sticker Price: Per-tx fees",
       callSubSeats: "$0.30 × " + txLabel + " tx (" + payMoney(s) + "/mo)",
       callTitleHidden: "Cost above list price",
-      callSubHidden: "+1.5% Intl FX (" + payMoney(intl) + ") + optional 0.8% multi-PSP failover (" + payMoney(failover) + ") = " + payMoney(h) + "/mo",
-      quote: "<strong>Estimated monthly processing fees:</strong> " + payMoney(total) + "/mo (" + payMoney(total * 12) + "/yr)<br/><strong>Potential funds temporarily held:</strong> $0/mo (multi-acquirer routing)",
-      sub: assumptions + ". " + line + " " + payMoney(total) + "/mo total with multi-PSP failover, or " + payMoney(without) + "/mo without orchestration. $0 single-PSP reserve hold.",
+      callSubHidden: "Whop Billing 0.5% (" + payMoney(billing) + ") + 1.5% international on 30% of GMV (" + payMoney(intl) + ") + dispute cost (" + payMoney(wdrain) + "/mo) = " + payMoney(h) + "/mo",
+      quote: "<strong>Estimated monthly processing fees:</strong> " + payMoney(total) + "/mo (" + payMoney(total * 12) + "/yr)<br/><strong>Potential funds temporarily held:</strong> not published (Whop can hold reserves for up to 180 days)",
+      sub: assumptions + ". " + line + " Dispute cost is a $15 fee on every dispute plus 80% of disputed sales (a 20% win-rate assumption) at a 0.65% dispute rate. Optional 0.8% orchestration (" + payMoney(failover) + "/mo) is not in this total. The reserve amount is not published.",
       gapLine: line,
       tableBaseAmt: sticker,
-      tableFeeSub: payMoney(b) + " base (2.7%) + " + payMoney(s) + " per-tx + " + payMoney(intl) + " intl + " + payMoney(failover) + " optional multi-PSP (" + payMoney(without) + "/mo without orchestration)",
-      tableHeldPill: "$0 single-PSP hold exposure",
-      tableHeldSub: "Multi-acquirer failover routing avoids single-processor freezes",
-      disputeLine: "Optional 0.8% multi-PSP failover is " + payMoney(failover) + "/mo. International FX on 30% of GMV is " + payMoney(intl) + "/mo. Single-PSP reserve hold is $0.",
-      disputeAmt: payMoney(h) + "/mo"
+      tableFeeSub: payMoney(b) + " base (2.7%) + " + payMoney(s) + " per-tx + " + payMoney(billing) + " Whop Billing (0.5%) + " + payMoney(intl) + " international + " + payMoney(wdrain) + " disputes",
+      tableHeldPill: "Reserve amount not published",
+      tableHeldSub: "Whop can hold reserves for up to 180 days. Optional 0.8% orchestration is " + payMoney(failover) + "/mo and is not in the fee total.",
+      disputeLine: "0.65% dispute rate. $15 fee on every dispute. 80% of disputed sales counted as unrecovered (20% win-rate assumption) = " + payMoney(wdrain) + "/mo.",
+      disputeAmt: payMoney(wdrain) + "/mo"
     };
   }
 
   if (id === "paddle-mor") {
     var pb = Math.round(gmv * 0.05);
     var ps = Math.round(tx * 0.50);
-    var fx = Math.round(gmv * 0.009);
     var pdrain = disputeDrainMo(gmv, tx, 20);
-    var ph = fx + pdrain;
+    var ph = pdrain;
     var psticker = pb + ps;
     var ptotal = psticker + ph;
     var pline = gapLine(ph, psticker);
     return {
-      b: pb, s: ps, h: ph, total: ptotal, held: heldReserve, sticker: psticker, fx: fx, drain: pdrain, unit: "/ mo", recovery: false,
+      b: pb, s: ps, h: ph, total: ptotal, held: heldReserve, sticker: psticker, drain: pdrain, unit: "/ mo", recovery: false,
       callTitleBase: "Sticker Price: Base rate",
       callSubBase: "5.0% MoR base (" + payMoney(pb) + "/mo)",
       callTitleSeats: "Sticker Price: Per-tx fees",
       callSubSeats: "$0.50 × " + txLabel + " tx (" + payMoney(ps) + "/mo)",
       callTitleHidden: "Cost above list price",
-      callSubHidden: "+FX conversion spread (" + payMoney(fx) + ") + 0.65% dispute drain (" + payMoney(pdrain) + "/mo unrecovered + $20 fees) = " + payMoney(ph) + "/mo",
+      callSubHidden: "5% + $0.50 is all-in. No separate FX spread. Dispute cost (" + payMoney(pdrain) + "/mo: $20 fee on every dispute, 80% of disputed sales unrecovered) = " + payMoney(ph) + "/mo",
       quote: "<strong>Estimated monthly processing fees:</strong> " + payMoney(ptotal) + "/mo (" + payMoney(ptotal * 12) + "/yr)<br/><strong>Potential funds temporarily held:</strong> " + payMoney(heldReserve) + "/mo (25% hold risk)",
       sub: assumptions + ". " + pline,
       gapLine: pline,

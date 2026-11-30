@@ -7,13 +7,13 @@ Annual, per seat per month, credits granted per seat per year:
   Free $0, 900 credits granted monthly
   Basic $49, 30,000 credits upfront
   Professional $79, 48,000 credits upfront
-  Organization $119, minimum 3 seats, 72,000 credits upfront
+  Organization is Custom. No published seat price and no 3-seat minimum.
 
 Monthly view:
   Free $0, 75 credits per month
   Basic $65, 2,500 credits per month
   Professional $99, 4,000 credits per month
-  Organization shows $149 and Annual Only, so the year uses $119
+  Organization is Custom. A monthly price is not published.
 
 Email is 1 credit. A phone number is 8 credits. Credits do not roll over.
 Advanced Dialer is $119 per team per month billed annually and is not in the total.
@@ -55,7 +55,7 @@ CONTROLS = r"""
             <option value="organization">Organization</option>
             <option value="custom">Custom</option>
           </select>
-          <p class="wb-budget-subnote">Annual: Free $0, Basic $49, Professional $79, Organization $119. Monthly: Free $0, Basic $65, Professional $99.</p>
+          <p class="wb-budget-subnote">Annual: Free $0, Basic $49, Professional $79. Organization is Custom. Monthly: Free $0, Basic $65, Professional $99. Checked 30 Nov 2026.</p>
         </div>
         <div class="wb-control-item">
           <label class="wb-control-label" for="ap-emails">Emails revealed per seat per month <span class="val-pill" id="ap-emails-val">300</span></label>
@@ -96,7 +96,7 @@ CONTROLS = r"""
 REST = r"""
 <section>
   <h2>How the year is priced</h2>
-  <p>Apollo&rsquo;s year is the seat price times billed seats times 12, plus shortfall credits times an add-on price you type. An email is 1 credit, and never more than 1 credit per contact. A phone number is 8 credits. Credits are pooled, granted at the start of the billing cycle, and they do not roll over. A monthly plan checks each month on its own. An annual plan uses the year&rsquo;s upfront pool. Annual credits per seat are 900 on Free, 30,000 on Basic, 48,000 on Professional, and 72,000 on Organization. Monthly credits per seat are 75, 2,500, 4,000, and 6,000. Every seat is on the same plan. Add-on credits renew until the slider is set back to zero. Apollo does not publish an add-on credit price, so a blank field stays unknown. An annual invoice cannot move to monthly mid-cycle. A downgrade is immediate and does not refund unused time. Cancellation takes effect at the end of the term. SSO is the Custom plan, which is a quote. The monthly pricing view shows Organization at $149 and marks it Annual Only, so this year uses the annual seat price and a 3-seat minimum. Advanced Dialer is $119 per team per month billed annually and is not in the total. This page does not price dialer minutes. Seat prices exclude tax. Basic and Professional list a 14-day trial.</p>
+  <p>Apollo&rsquo;s year is the seat price times billed seats times 12, plus shortfall credits times an add-on price you type. An email is 1 credit, and never more than 1 credit per contact. A phone number is 8 credits. Credits are pooled, granted at the start of the billing cycle, and they do not roll over. A monthly plan checks each month on its own. An annual plan uses the year&rsquo;s upfront pool. Annual credits per seat are 900 on Free, 30,000 on Basic, and 48,000 on Professional. Monthly credits per seat are 75, 2,500, and 4,000. Organization is Custom, so its price and credit pool are not published. Every priced seat is on the same plan. Add-on credits renew until the slider is set back to zero. Apollo does not publish an add-on credit price, so a blank field stays unknown. An annual invoice cannot move to monthly mid-cycle. A downgrade is immediate and does not refund unused time. Cancellation takes effect at the end of the term. SSO is the Custom plan, which is a quote. Advanced Dialer is not in the total. This page does not price dialer minutes. Seat prices exclude tax. Basic and Professional list a 14-day trial. Checked 30 Nov 2026.</p>
   <p>Sales Navigator uses the published yearly price, or 12 times the monthly price. LinkedIn sells up to five Advanced licenses online. The plan includes 50 InMail messages a month.</p>
   <p>The ZoomInfo year is the platform fee plus the per-seat fee, billed for at least 3 seats. Each export is one credit. Credits above the 5,000 third-party allowance are not priced, so they are not added. A Vendr median of $33,500 a year is a separate figure and is not this estimate. Renewal notice rules are on the <a href="../../exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/">ZoomInfo renewal notice page</a>. The May 1, 2025 terms say the agreement is not cancellable.</p>
 </section>
@@ -180,7 +180,7 @@ function calcApolloYear(input) {
     free: { annual: 0, monthly: 0, yearCredits: 900, monthCredits: 75, min: 1, monthlyOk: true },
     basic: { annual: 4900, monthly: 6500, yearCredits: 30000, monthCredits: 2500, min: 1, monthlyOk: true },
     professional: { annual: 7900, monthly: 9900, yearCredits: 48000, monthCredits: 4000, min: 1, monthlyOk: true },
-    organization: { annual: 11900, monthly: 0, yearCredits: 72000, monthCredits: 6000, min: 3, monthlyOk: false }
+    organization: null
   };
   function pricePlan(which) {
     var spec = plans[which];

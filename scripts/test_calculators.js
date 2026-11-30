@@ -180,7 +180,7 @@ assert.strictEqual(td.feeYr, 180);
 assert.strictEqual(td.net, 169);
 
 const home = fs.readFileSync(path.join(root, "public/index.html"), "utf8");
-for (const token of ["Sticker Price: Base rate", "Sticker Price: Per-tx fees", "0.65% chargeback drain", "Monthly GMV ($k)", "Monthly transactions", "$0 evidence prep", "0.5% to 0.75%"]) {
+for (const token of ["Sticker Price: Base rate", "Sticker Price: Per-tx fees", "0.65% chargeback drain", "Monthly GMV ($k)", "Monthly transactions", "$0 evidence prep", "0.75% is a commonly cited monitoring level"]) {
   if (!home.includes(token)) fail("homepage missing " + token);
 }
 const payStart = home.indexOf("/* QUOTE_PAY_PROFILE_START */");
@@ -197,11 +197,11 @@ const payCf = paySandbox.quotePayProfile("chargeflow", 50000, 1000);
 assert.strictEqual(payStripe.total, 2683);
 assert.strictEqual(payStripe.h, 933);
 assert.strictEqual(payStripe.gapLine, "+$933/mo (+$11,196/yr, +53% above the $1,750/mo list price)");
-assert.strictEqual(payWhop.total, 2275);
-assert.strictEqual(payWhop.without, 1875);
+assert.strictEqual(payWhop.total, 2483);
+assert.strictEqual(payWhop.without, 2483);
 assert.strictEqual(payWhop.held, 0);
-assert.strictEqual(payPaddle.total, 3840);
-assert.strictEqual(payPaddle.h, 840);
+assert.strictEqual(payPaddle.total, 3390);
+assert.strictEqual(payPaddle.h, 390);
 assert.strictEqual(payLemon.total, 3833);
 assert.strictEqual(payLemon.h, 833);
 assert.strictEqual(payCf.netYr, 1901);

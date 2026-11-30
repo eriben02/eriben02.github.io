@@ -136,11 +136,11 @@ PAGES = [
         const rows = [
           {name: mode === 'essentials' ? 'Close CRM (Essentials)' : 'Close CRM (Growth)', plan: '$' + closeRate + '/seat/mo annual', base: '$' + closeYr.toLocaleString('en-US') + '/yr', hidden: '$0 mandatory onboarding', total: '$' + closeYr.toLocaleString('en-US') + '/yr', url: '/go/close', cta: 'View Close pricing', vendor: 'close-crm', status: 'Verified', src: 'https://www.close.com/pricing'},
           {name: 'Pipedrive CRM (__PD_PREMIUM_LABEL__)', plan: '$__PD_PREMIUM_ANNUAL__/seat/mo annual', base: '$' + pipeYr.toLocaleString('en-US') + '/yr', hidden: '$0 onboarding (add-ons extra)', total: '$' + pipeYr.toLocaleString('en-US') + '/yr', url: 'https://www.pipedrive.com/en/pricing', cta: 'View Pipedrive pricing', vendor: 'pipedrive-crm', status: 'Verified', src: 'https://www.pipedrive.com/en/pricing'},
-          {name: 'HubSpot Sales Hub Professional', plan: '$90/seat/mo annual', base: '$' + hsSeatsYr.toLocaleString('en-US') + '/yr', hidden: '+$1,500 mandatory onboarding fee', total: '$' + hsYr.toLocaleString('en-US') + '/yr', url: 'https://www.hubspot.com/pricing/sales', cta: 'View HubSpot pricing', vendor: 'hubspot-sales-pro', status: 'Verified', src: 'https://www.hubspot.com/pricing/sales'}
+          {name: 'HubSpot Sales Hub Professional', plan: '$90/seat/mo annual', base: '$' + hsSeatsYr.toLocaleString('en-US') + '/yr', hidden: '+$1,500 mandatory onboarding fee', total: '$' + hsYr.toLocaleString('en-US') + '/yr', url: 'https://www.hubspot.com/pricing/sales', cta: 'View HubSpot pricing', vendor: 'hubspot-sales-pro', status: 'Last verified 25 Oct 2026', src: 'https://www.hubspot.com/pricing/sales'}
         ];
         """,
         "faqs": [
-            ("Does Close CRM charge an onboarding or implementation fee?", "No. Close CRM charges $0 mandatory onboarding across Essentials ($35/seat/mo annual), Growth ($99/seat/mo annual), and Scale ($139/seat/mo annual), and includes built-in VoIP calling and SMS capabilities."),
+            ("Does Close CRM charge an onboarding or implementation fee?", "No. Close CRM charges no mandatory onboarding on Essentials ($35/seat/mo annual), Growth ($99/seat/mo annual), or Scale ($139/seat/mo annual). Calling is extra: about $0.02 a minute and about $1 a number. Call Assistant is $50 a month plus $0.02 a minute."),
             ("What is HubSpot Sales Hub Professional's mandatory onboarding fee in 2026?", "HubSpot Sales Hub Professional requires a mandatory one-time $1,500 onboarding fee ($3,500 on Sales Hub Enterprise) in addition to $90/seat/month billed annually.")
         ]
     },
@@ -151,7 +151,7 @@ PAGES = [
         "desc": "Stripe Billing adds 0.7% and Stripe Tax adds 0.5%, on top of 2.9% + $0.30. Whop's card rate is 2.7% + $0.30.",
         "summary_id": "sb-summary",
         "h1": "Stripe Billing 0.7% Recurring Revenue Tax &amp; Chargeback Cost Calculator (2026)",
-        "lead": "In 2026, Stripe charges an extra 0.7% on recurring subscription volume (Stripe Billing) plus 0.5% for automated tax calculation (Stripe Tax) on top of 2.9% + $0.30 card processing, pushing effective recurring take rates to ~4.1% + $0.30 per charge versus 2.7% + $0.30 base card processing on Whop (sources: Stripe, Whop &amp; Paddle pricing pages, verified Oct 2026).",
+        "lead": "Stripe Billing adds 0.7% and Stripe Tax adds 0.5% on top of 2.9% + $0.30. Whop's card rate is 2.7% + $0.30, and Whop Billing adds 0.5% on recurring volume. Both sides include a $15 dispute fee on every dispute. Checked 30 Nov 2026.",
         "ctrl_label": "Monthly Recurring Revenue (MRR)",
         "ctrl_min": 5000, "ctrl_max": 150000, "ctrl_step": 5000, "ctrl_val": 40000, "ctrl_unit": "MRR ($/mo)",
         "opt_label": "Automated Tax & Invoicing Stack",
@@ -195,12 +195,13 @@ function calcStripeDisputes(mrr, txCount, disputePct) {
         const stripeHiddenYr = Math.round(mrr * stripeHiddenRate * 12);
         const stripeYr = stripeBaseYr + stripeHiddenYr + cb.drain;
         const whopBaseYr = Math.round((mrr * 0.027 + txCount * 0.30) * 12);
-        const whopHiddenYr = mode === 'full' ? Math.round(mrr * 0.008 * 12) : 0;
+        const whopBillingYr = Math.round(mrr * 0.005 * 12);
+        const whopHiddenYr = whopBillingYr + cb.drain;
         const whopYr = whopBaseYr + whopHiddenYr;
         const paddleYr = Math.round((mrr * 0.05 + txCount * 0.50) * 12);
         const saved = Math.max(0, stripeYr - whopYr);
         const rows = [
-          {name: 'Whop Payments', plan: '2.7% + $0.30 per card charge', base: '$' + whopBaseYr.toLocaleString('en-US') + '/yr', hidden: whopHiddenYr > 0 ? '+$' + whopHiddenYr.toLocaleString('en-US') + '/yr orchestration' : '$0 subscription billing tax', total: '$' + whopYr.toLocaleString('en-US') + '/yr', url: '/go/whop', cta: 'View Whop Payments pricing', vendor: 'whop-payments', status: 'Verified', src: 'https://whop.com/sell'},
+          {name: 'Whop Payments', plan: '2.7% + $0.30 per card charge', base: '$' + whopBaseYr.toLocaleString('en-US') + '/yr', hidden: '+$' + whopBillingYr.toLocaleString('en-US') + '/yr Whop Billing (0.5%) + $' + cb.drain.toLocaleString('en-US') + '/yr disputes ($15 fee on every dispute; disputed sales counted in full)', total: '$' + whopYr.toLocaleString('en-US') + '/yr', url: '/go/whop', cta: 'View Whop Payments pricing', vendor: 'whop-payments', status: 'Verified', src: 'https://whop.com/sell'},
           {name: 'Stripe (Cards + Billing + Tax)', plan: '2.9% + $0.30 base card rate', base: '$' + stripeBaseYr.toLocaleString('en-US') + '/yr', hidden: '+$' + stripeHiddenYr.toLocaleString('en-US') + '/yr (0.7% Billing' + (mode === 'full' ? ' + 0.5% Tax' : '') + ') + $' + cb.drain.toLocaleString('en-US') + '/yr chargeback drain', total: '$' + stripeYr.toLocaleString('en-US') + '/yr', url: 'https://stripe.com/pricing', cta: 'View Stripe pricing', vendor: 'stripe-payments', status: 'Verified', src: 'https://stripe.com/pricing'},
           {name: 'Paddle (Merchant of Record)', plan: '5.0% + $0.50 all-in MoR', base: '$' + paddleYr.toLocaleString('en-US') + '/yr', hidden: 'Global tax incl. (non-portable card vault)', total: '$' + paddleYr.toLocaleString('en-US') + '/yr', url: 'https://www.paddle.com/pricing', cta: 'View Paddle pricing', vendor: 'paddle-mor', status: 'Verified', src: 'https://www.paddle.com/pricing'},
           {name: 'Chargeflow (Automated Dispute Recovery)', plan: '25% of recovered disputes ($0/mo fixed)', base: '$0/yr base fee', hidden: 'Pay-on-performance add-on for Stripe/Shopify on disputed volume ($0 fee on unrecovered disputes). The 65% win rate is our planning assumption, not a Chargeflow figure. Adjust it to yours.', total: 'Saves $' + cb.net.toLocaleString('en-US') + '/yr net', url: 'https://www.chargeflow.io/', cta: 'View Chargeflow pricing', vendor: 'chargeflow', status: 'Verified', src: 'https://www.chargeflow.io/pricing', ctaLocation: 'table-row'}
@@ -212,17 +213,17 @@ function calcStripeDisputes(mrr, txCount, disputePct) {
         """,
         "faqs": [
             ("How much does Stripe Billing charge for recurring subscriptions in 2026?", "Stripe Billing pay-as-you-go charges 0.7% of recurring subscription volume on top of standard 2.9% + $0.30 card processing fees. Adding Stripe Tax adds another 0.5% per transaction."),
-            ("Does Whop charge an extra 0.7% fee on recurring subscriptions?", "No. Whop's domestic card processing starts at 2.7% + $0.30 without a separate 0.7% recurring billing surcharge.")
+            ("Does Whop charge a recurring billing fee?", "Yes. Whop Billing is 0.5% of recurring volume, separate from the 2.7% + $0.30 card rate. Disputes are $15 each. A reserve amount is not published. Whop can hold reserves for up to 180 days.")
         ]
     },
     {
         "rel": "pricing/docusign-envelope-allowance-and-api-overage-calculator/index.html",
         "slug": "/pricing/docusign-envelope-allowance-and-api-overage-calculator/",
         "title": "DocuSign 100-envelope cap cost – saasbill.io",
-        "desc": "DocuSign Standard is $25/user/month and caps each user at 100 envelopes a year, then about $2.50 each.",
+        "desc": "DocuSign Standard is $25/user/month and caps each user at 100 envelopes a year, then $3.60 to $7.80.",
         "summary_id": "ds-summary",
         "h1": "DocuSign 100-Envelope Cap Calculator (2026): True Year-1 Cost vs. Jotform Sign &amp; PandaDoc",
-        "lead": "DocuSign Standard is $25/user/month and Business Pro is $40, both billed annually, with 100 sent envelopes a user each year and about $2.50 after that (DocuSign pricing, Oct 2026).",
+        "lead": "DocuSign Standard is $25/user/month and Business Pro is $40, both billed annually, with 100 sent envelopes a user each year. Extra envelopes are $3.60 to $7.80, DocuSign's own range. Jotform Gold is a single-user plan. Checked 30 Nov 2026.",
         "ctrl_label": "Monthly Envelopes Sent (Total Team)",
         "ctrl_min": 20, "ctrl_max": 400, "ctrl_step": 20, "ctrl_val": 120, "ctrl_unit": "envelopes/mo",
         "opt_label": "Team Size & Compliance",
@@ -241,20 +242,23 @@ function calcStripeDisputes(mrr, txCount, disputePct) {
         const dsIncluded = users * 100;
         const dsOverageCount = Math.max(0, envYr - dsIncluded);
         const dsBaseYr = users * 40 * 12;
-        const dsHiddenYr = Math.round(dsOverageCount * 2.50);
-        const dsYr = dsBaseYr + dsHiddenYr;
+        const dsLowYr = Math.round(dsOverageCount * 3.60);
+        const dsHighYr = Math.round(dsOverageCount * 7.80);
+        const dsHiddenYr = dsLowYr;
+        const dsYr = dsBaseYr + dsLowYr;
+        const dsRange = dsOverageCount > 0 ? ('$' + (dsBaseYr + dsLowYr).toLocaleString('en-US') + ' to $' + (dsBaseYr + dsHighYr).toLocaleString('en-US') + '/yr') : ('$' + dsBaseYr.toLocaleString('en-US') + '/yr');
         const jfYr = 99 * 12;
         const pdYr = users * 49 * 12;
         const saved = Math.max(0, dsYr - jfYr);
         const rows = [
-          {name: 'Jotform Sign (Gold HIPAA Plan)', plan: '$99/mo flat annual', base: '$' + jfYr.toLocaleString('en-US') + '/yr', hidden: '$0 per-envelope overage fees', total: '$' + jfYr.toLocaleString('en-US') + '/yr', url: '/go/jotform', cta: 'View Jotform HIPAA pricing', vendor: 'jotform-hipaa', status: 'Verified', src: 'https://www.jotform.com/hipaa/pricing/'},
+          {name: 'Jotform Sign (Gold, 1 user)', plan: '$99/mo flat annual, single user', base: '$' + jfYr.toLocaleString('en-US') + '/yr', hidden: 'Gold is one user. It is not ' + users + ' senders.', total: '$' + jfYr.toLocaleString('en-US') + '/yr', url: '/go/jotform', cta: 'View Jotform HIPAA pricing', vendor: 'jotform-hipaa', status: 'Verified', src: 'https://www.jotform.com/hipaa/pricing/'},
           {name: 'PandaDoc (Business)', plan: '$49/seat/mo annual (' + users + ' seats)', base: '$' + pdYr.toLocaleString('en-US') + '/yr', hidden: '$0 envelope cap on manual sends', total: '$' + pdYr.toLocaleString('en-US') + '/yr', url: 'https://www.pandadoc.com/pricing/', cta: 'View PandaDoc pricing', vendor: 'pandadoc', status: 'Verified', src: 'https://www.pandadoc.com/pricing/'},
-          {name: 'DocuSign (Business Pro)', plan: '$40/user/mo annual (' + users + ' users)', base: '$' + dsBaseYr.toLocaleString('en-US') + '/yr', hidden: dsHiddenYr > 0 ? '+$' + dsHiddenYr.toLocaleString('en-US') + '/yr (' + dsOverageCount + ' extra envelopes @ $2.50)' : '$0 (within ' + dsIncluded + '/yr cap)', total: '$' + dsYr.toLocaleString('en-US') + '/yr', url: 'https://www.docusign.com/products-and-pricing', cta: 'View DocuSign pricing', vendor: 'docusign', status: 'Verified', src: 'https://www.docusign.com/products-and-pricing'}
+          {name: 'DocuSign (Business Pro)', plan: '$40/user/mo annual (' + users + ' users)', base: '$' + dsBaseYr.toLocaleString('en-US') + '/yr', hidden: dsOverageCount > 0 ? (dsOverageCount + ' extra envelopes at $3.60 to $7.80 ($' + dsLowYr.toLocaleString('en-US') + ' to $' + dsHighYr.toLocaleString('en-US') + ')') : 'Within the ' + dsIncluded + ' envelope allowance', total: dsRange, url: 'https://www.docusign.com/products-and-pricing', cta: 'View DocuSign pricing', vendor: 'docusign', status: 'Verified', src: 'https://www.docusign.com/products-and-pricing'}
         ];
         """,
         "faqs": [
             ("How many envelopes are included in DocuSign Standard and Business Pro in 2026?", "Both DocuSign Standard ($25/user/mo annual) and Business Pro ($40/user/mo annual) include an annual allowance of 100 sent envelopes per user per year (about 8 envelopes per month)."),
-            ("Which alternatives avoid per-envelope overage fees?", "Jotform Sign (included in Jotform Gold at $99/mo flat with HIPAA compliance) and PandaDoc Business ($49/seat/mo annual) allow high-volume e-signature workflows without a 100-envelope annual cap.")
+            ("Which alternatives avoid per-envelope overage fees?", "PandaDoc Business is $49/seat/month billed annually and does not use DocuSign's 100-envelope cap. Jotform Gold is $99/month billed annually and is a single-user plan, so it is not a 5-sender equivalent.")
         ]
     },
     {
@@ -264,7 +268,7 @@ function calcStripeDisputes(mrr, txCount, disputePct) {
         "desc": "This model uses a $5,000 platform fee plus $1,600 a seat, plus a CRM. Close Growth is $99/user/month and includes calling.",
         "summary_id": "gong-summary",
         "h1": "Gong.io Platform Fee &amp; Seat Calculator (2026): True Year-1 Cost vs. Close CRM",
-        "lead": "This model uses a $5,000 Gong platform fee plus $1,600 a seat. Close Growth is $99/user/month and includes calling (close.com/pricing, 25 Nov 2026).",
+        "lead": "This model uses a $5,000 Gong platform fee plus $1,600 a seat. Close Growth is $99/user/month. Calling is extra, about $0.02 a minute and about $1 a number. Call Assistant is $50 a month plus $0.02 a minute. Checked 30 Nov 2026.",
         "ctrl_label": "Sales Reps (Recorded Seats)",
         "ctrl_min": 3, "ctrl_max": 25, "ctrl_step": 1, "ctrl_val": 8, "ctrl_unit": "sales reps",
         "opt_label": "Include Separate CRM License for Gong?",
@@ -285,13 +289,13 @@ function calcStripeDisputes(mrr, txCount, disputePct) {
         const closeYr = reps * 99 * 12;
         const saved = Math.max(0, gongYr - closeYr);
         const rows = [
-          {name: 'Close CRM (Growth + Built-In Calling)', plan: '$99/seat/mo annual', base: '$' + closeYr.toLocaleString('en-US') + '/yr', hidden: '$0 platform fee · CRM + VoIP included', total: '$' + closeYr.toLocaleString('en-US') + '/yr', url: '/go/close', cta: 'View Close pricing', vendor: 'close-crm', status: 'Verified', src: 'https://www.close.com/pricing'},
+          {name: 'Close CRM (Growth)', plan: '$99/seat/mo annual', base: '$' + closeYr.toLocaleString('en-US') + '/yr', hidden: 'Seats only. Calls are about $0.02/min and numbers about $1. Call Assistant is $50/mo plus $0.02/min and is not included.', total: '$' + closeYr.toLocaleString('en-US') + '/yr', url: '/go/close', cta: 'View Close pricing', vendor: 'close-crm', status: 'Verified', src: 'https://www.close.com/pricing'},
           {name: 'Gong.io (Enterprise Revenue Intelligence)', plan: '~$1,600/user/yr benchmark', base: '$' + gongSeatsYr.toLocaleString('en-US') + '/yr', hidden: '+$5,000 platform fee' + (crmExtraYr > 0 ? ' + $' + crmExtraYr.toLocaleString('en-US') + ' CRM' : ''), total: '$' + gongYr.toLocaleString('en-US') + '/yr', url: 'https://www.gong.io/pricing/', cta: 'View Gong pricing', vendor: 'gong-io', status: 'Estimated (Benchmark)', src: 'https://www.gong.io/pricing/'}
         ];
         """,
         "faqs": [
             ("How much is Gong.io's base platform fee in 2026?", "Procurement benchmarks show Gong.io typically charges a $5,000/year mandatory base platform fee plus $1,360 to $1,600 per recorded user per year on annual contracts."),
-            ("Can Close CRM replace both a separate CRM and call recording tool for 5–20 reps?", "Yes. Close CRM Growth ($99/seat/mo annual) includes a full B2B sales CRM, built-in VoIP dialer, call recording, and AI call summaries with $0 base platform fee.")
+            ("Does Close Growth include call recording and AI summaries?", "No. Close Growth is $99/user/month billed annually and includes the CRM. Calls are about $0.02 a minute and numbers start at about $1 a month. Call Assistant, which covers recording and AI summaries, is $50 a month plus $0.02 a minute. Checked 30 Nov 2026.")
         ]
     },
     {
@@ -318,12 +322,21 @@ function calcStripeDisputes(mrr, txCount, disputePct) {
         const tx = Math.round(gmv / 60);
         const ppFeeYr = Math.round((gmv * 0.0349 + tx * 0.49) * 12);
         const ppHeld = Math.round(gmv * (mode === 'hold_100' ? 1.0 : 0.30));
-        const whopFeeYr = Math.round((gmv * 0.027 + tx * 0.30) * 12);
-        const saved = Math.max(0, ppFeeYr - whopFeeYr) + ppHeld;
+        const disputes = Math.round(tx * 12 * 0.0065);
+        const aov = tx > 0 ? gmv / tx : 60;
+        const disputed = Math.round(disputes * aov);
+        const unrecovered = Math.round(disputed * 0.80);
+        const disputeFees = disputes * 15;
+        const disputeYr = unrecovered + disputeFees;
+        const whopCardYr = Math.round((gmv * 0.027 + tx * 0.30) * 12);
+        const whopBillingYr = Math.round(gmv * 0.005 * 12);
+        const whopYr = whopCardYr + whopBillingYr + disputeYr;
+        const ppYr = ppFeeYr + disputeYr;
+        const saved = Math.max(0, ppYr - whopYr);
         const rows = [
-          {name: 'Whop Payments (Multi-PSP Orchestration)', plan: '2.7% + $0.30 per card charge', base: '$' + whopFeeYr.toLocaleString('en-US') + '/yr fees', hidden: '$0 single-processor freeze (multi-PSP routing)', total: '$' + whopFeeYr.toLocaleString('en-US') + '/yr', url: '/go/whop', cta: 'View Whop Payments pricing', vendor: 'whop-payments', status: 'Verified', src: 'https://whop.com/sell'},
-          {name: 'Chargeflow (Automated Dispute Recovery)', plan: '25% performance-only rev-share', base: '$0 fixed monthly fee', hidden: 'Prevents >1.5% High-Volume Dispute tier', total: 'Pay on won disputes only', url: 'https://www.chargeflow.io/pricing', cta: 'View Chargeflow pricing', vendor: 'chargeflow', status: 'Verified', src: 'https://www.chargeflow.io/pricing'},
-          {name: 'PayPal Commercial Checkout', plan: '3.49% + $0.49 per transaction', base: '$' + ppFeeYr.toLocaleString('en-US') + '/yr fees', hidden: '$' + ppHeld.toLocaleString('en-US') + ' cash locked up to 180 days', total: '$' + ppFeeYr.toLocaleString('en-US') + '/yr + $' + ppHeld.toLocaleString('en-US') + ' held', url: 'https://www.paypal.com/us/business/paypal-business-fees', cta: 'View PayPal fees', vendor: 'paypal', status: 'Verified', src: 'https://www.paypal.com/us/business/paypal-business-fees'}
+          {name: 'Whop Payments', plan: '2.7% + $0.30, plus 0.5% Whop Billing', base: '$' + whopCardYr.toLocaleString('en-US') + '/yr card fees', hidden: '+$' + whopBillingYr.toLocaleString('en-US') + '/yr Whop Billing + $' + disputeYr.toLocaleString('en-US') + '/yr disputes ($15 on every dispute; 80% of disputed sales unrecovered). Reserve amount is not published. Whop can hold funds for up to 180 days.', total: '$' + whopYr.toLocaleString('en-US') + '/yr', url: '/go/whop', cta: 'View Whop Payments pricing', vendor: 'whop-payments', status: 'Verified', src: 'https://whop.com/sell', excludeHiddenFromCost: false},
+          {name: 'Chargeflow (Automated Dispute Recovery)', plan: '25% of the amount recovered', base: 'No monthly platform fee', hidden: 'Responds after a dispute is filed. A won dispute still counts toward the dispute rate.', total: '25% of recovered', url: 'https://www.chargeflow.io/pricing', cta: 'View Chargeflow pricing', vendor: 'chargeflow', status: 'Verified', src: 'https://www.chargeflow.io/pricing'},
+          {name: 'PayPal Commercial Checkout', plan: '3.49% + $0.49 per transaction', base: '$' + ppFeeYr.toLocaleString('en-US') + '/yr fees', hidden: '+$' + disputeYr.toLocaleString('en-US') + '/yr disputes ($15 fee on every dispute; 80% of disputed sales unrecovered, a 20% win-rate assumption, at 0.65%)', total: '$' + ppYr.toLocaleString('en-US') + '/yr', heldDisplay: '$' + ppHeld.toLocaleString('en-US'), url: 'https://www.paypal.com/us/business/paypal-business-fees', cta: 'View PayPal fees', vendor: 'paypal', status: 'Verified', src: 'https://www.paypal.com/us/business/paypal-business-fees'}
         ];
         """,
         "faqs": [
@@ -360,7 +373,7 @@ function calcStripeDisputes(mrr, txCount, disputePct) {
         const saved = Math.max(0, hsYr - closeYr);
         const rows = [
           {name: 'Close CRM (Essentials)', plan: '$35/seat/mo annual', base: '$' + closeYr.toLocaleString('en-US') + '/yr', hidden: '$0 mandatory onboarding fee', total: '$' + closeYr.toLocaleString('en-US') + '/yr', url: '/go/close', cta: 'View Close pricing', vendor: 'close-crm', status: 'Verified', src: 'https://www.close.com/pricing'},
-          {name: mode === 'sales_pro' ? 'HubSpot Sales Hub Pro' : 'HubSpot Marketing Hub Pro', plan: mode === 'sales_pro' ? '$90/seat/mo annual' : '$800/mo (3 seats) + $45/extra seat', base: '$' + hsBaseYr.toLocaleString('en-US') + '/yr', hidden: '+$' + hsOnboard.toLocaleString('en-US') + ' mandatory onboarding fee', total: '$' + hsYr.toLocaleString('en-US') + '/yr', url: 'https://www.hubspot.com/pricing', cta: 'View HubSpot pricing', vendor: 'hubspot-sales-pro', status: 'Verified', src: 'https://www.hubspot.com/pricing'}
+          {name: mode === 'sales_pro' ? 'HubSpot Sales Hub Pro' : 'HubSpot Marketing Hub Pro', plan: mode === 'sales_pro' ? '$90/seat/mo annual' : '$800/mo (3 seats) + $45/extra seat', base: '$' + hsBaseYr.toLocaleString('en-US') + '/yr', hidden: '+$' + hsOnboard.toLocaleString('en-US') + ' mandatory onboarding fee', total: '$' + hsYr.toLocaleString('en-US') + '/yr', url: 'https://www.hubspot.com/pricing', cta: 'View HubSpot pricing', vendor: 'hubspot-sales-pro', status: 'Last verified 25 Oct 2026', src: 'https://www.hubspot.com/pricing'}
         ];
         """,
         "faqs": [
@@ -372,14 +385,14 @@ function calcStripeDisputes(mrr, txCount, disputePct) {
         "rel": "faq/intercom-fin-ai-cost-calculator/index.html",
         "slug": "/faq/intercom-fin-ai-cost-calculator/",
         "title": "Intercom Fin cost per resolution – saasbill.io",
-        "desc": "Fin is $0.99 per resolved conversation in 2026, plus $29 to $132 per seat per month.",
+        "desc": "Fin is $0.99 per resolved conversation. New-customer Essential is $19 a seat.",
         "summary_id": "faq-ic-summary",
         "h1": "Intercom Fin AI Cost Calculator (2026): True Year-1 Price at $0.99/Resolution",
-        "lead": "Intercom Fin AI costs $0.99 per resolved conversation in 2026 on top of mandatory helpdesk agent seat licenses ($29 to $132/seat/month annual), meaning 1,000 monthly AI resolutions add $990/month ($11,880/year) to your base subscription (source: Intercom official pricing page, verified Oct 2026).",
+        "lead": "Intercom Fin is $0.99 per resolved conversation. New-customer Essential is $19 a seat. The Essential card shows $29 struck through. 1,000 monthly resolutions add $990 a month ($11,880 a year) to the seat bill (source: intercom.com/pricing, checked 30 Nov 2026).",
         "ctrl_label": "Monthly AI-Resolved Tickets",
         "ctrl_min": 100, "ctrl_max": 3000, "ctrl_step": 100, "ctrl_val": 1000, "ctrl_unit": "AI resolutions/mo",
         "opt_label": "Support Team Agent Seats",
-        "opt1_val": "5_essential", "opt1_text": "5 Agents on Intercom Essential ($29/seat/mo annual)",
+        "opt1_val": "5_essential", "opt1_text": "5 Agents on Intercom Essential ($19/seat for new customers)",
         "opt2_val": "5_advanced", "opt2_text": "5 Agents on Intercom Advanced ($85/seat/mo annual)",
         "winner_name": "Freshdesk (Predictable AI Session Packs)",
         "winner_url": "https://www.freshworks.com/freshdesk/pricing/",
@@ -389,7 +402,7 @@ function calcStripeDisputes(mrr, txCount, disputePct) {
         const aiVol = parseInt(document.getElementById('p-slider').value, 10);
         const mode = document.getElementById('p-select').value;
         document.getElementById('p-slider-val').textContent = aiVol.toLocaleString('en-US') + ' AI resolutions/mo';
-        const seatRate = mode === '5_essential' ? 29 : 85;
+        const seatRate = mode === '5_essential' ? 19 : 85;
         const icBaseYr = 5 * seatRate * 12;
         const icAiYr = Math.round(aiVol * 0.99 * 12);
         const icYr = icBaseYr + icAiYr;
@@ -418,7 +431,7 @@ function calcStripeDisputes(mrr, txCount, disputePct) {
         "desc": "Stripe Billing adds 0.7% and Tax adds 0.5% on 2.9% + $0.30. Paddle is 5% + $0.50. Whop is 2.7% + $0.30.",
         "summary_id": "faq-sp-summary",
         "h1": "Stripe vs. Paddle vs. Whop True Cost &amp; Chargeback Calculator (2026)",
-        "lead": "In 2026, Stripe's true recurring SaaS cost is 3.6% to 4.1% + $0.30 per charge once you add Stripe Billing (0.7%) and Stripe Tax (0.5%) to the 2.9% + $0.30 base card rate, compared with 5.0% + $0.50 all-in on Paddle (Merchant of Record) and 2.7% + $0.30 on Whop with $0 extra subscription billing tax (source: Stripe, Paddle, and Whop official pricing pages, verified Oct 2026).",
+        "lead": "Stripe Billing adds 0.7% and Stripe Tax adds 0.5% on 2.9% + $0.30. Paddle is 5% + $0.50 all-in, with no separate FX spread. Whop is 2.7% + $0.30 plus 0.5% Whop Billing. Dispute fees apply on every dispute (source: stripe.com/pricing, paddle.com/pricing, and whop.com/pricing, checked 30 Nov 2026).",
         "ctrl_label": "Monthly SaaS Revenue (GMV)",
         "ctrl_min": 5000, "ctrl_max": 150000, "ctrl_step": 5000, "ctrl_val": 50000, "ctrl_unit": "GMV ($/mo)",
         "opt_label": "International Card Share",
@@ -460,7 +473,10 @@ function calcProcessorDisputes(gmv, tx, disputePct, fee) {
         const stripeCb = calcProcessorDisputes(gmv, tx, disputePct, 15);
         const paddleCb = calcProcessorDisputes(gmv, tx, disputePct, 20);
         const whopBaseYr = Math.round((gmv * 0.027 + tx * 0.30) * 12);
-        const whopHiddenYr = Math.round(gmv * intlMult * 12);
+        const whopBillingYr = Math.round(gmv * 0.005 * 12);
+        const whopIntlYr = Math.round(gmv * intlMult * 12);
+        const whopCb = calcProcessorDisputes(gmv, tx, disputePct, 15);
+        const whopHiddenYr = whopBillingYr + whopIntlYr + whopCb.drain;
         const whopYr = whopBaseYr + whopHiddenYr;
         const stripeBaseYr = Math.round((gmv * 0.029 + tx * 0.30) * 12);
         const stripeHiddenYr = Math.round(gmv * (0.007 + 0.005 + intlMult) * 12);
@@ -468,7 +484,7 @@ function calcProcessorDisputes(gmv, tx, disputePct, fee) {
         const paddleYr = Math.round((gmv * 0.05 + tx * 0.50) * 12) + paddleCb.drain;
         const saved = Math.max(0, paddleYr - whopYr);
         const rows = [
-          {name: 'Whop Payments', plan: '2.7% + $0.30 base domestic rate', base: '$' + whopBaseYr.toLocaleString('en-US') + '/yr', hidden: whopHiddenYr > 0 ? '+$' + whopHiddenYr.toLocaleString('en-US') + '/yr intl/FX' : '$0 subscription billing tax', total: '$' + whopYr.toLocaleString('en-US') + '/yr', url: '/go/whop', cta: 'View Whop Payments pricing', vendor: 'whop-payments', status: 'Verified', src: 'https://whop.com/sell'},
+          {name: 'Whop Payments', plan: '2.7% + $0.30 base domestic rate', base: '$' + whopBaseYr.toLocaleString('en-US') + '/yr', hidden: '+$' + whopBillingYr.toLocaleString('en-US') + '/yr Whop Billing (0.5%)' + (whopIntlYr > 0 ? ' + $' + whopIntlYr.toLocaleString('en-US') + '/yr international' : '') + ' + $' + whopCb.drain.toLocaleString('en-US') + '/yr disputes ($15 fee on every dispute; 80% of disputed sales unrecovered). Reserve amount is not published.', total: '$' + whopYr.toLocaleString('en-US') + '/yr', url: '/go/whop', cta: 'View Whop Payments pricing', vendor: 'whop-payments', status: 'Verified', src: 'https://whop.com/sell'},
           {name: 'Stripe (Cards + Billing + Tax)', plan: '2.9% + $0.30 base card rate', base: '$' + stripeBaseYr.toLocaleString('en-US') + '/yr', hidden: '+$' + stripeHiddenYr.toLocaleString('en-US') + '/yr billing/tax + $' + stripeCb.drain.toLocaleString('en-US') + '/yr chargebacks ($15/dispute + 80% unrecovered sales)', total: '$' + stripeYr.toLocaleString('en-US') + '/yr', url: 'https://stripe.com/pricing', cta: 'View Stripe pricing', vendor: 'stripe-payments', status: 'Verified', src: 'https://stripe.com/pricing'},
           {name: 'Paddle (Merchant of Record)', plan: '5.0% + $0.50 all-in MoR rate', base: '$' + Math.round((gmv * 0.05 + tx * 0.50) * 12).toLocaleString('en-US') + '/yr', hidden: 'Global VAT handled + $' + paddleCb.drain.toLocaleString('en-US') + '/yr chargebacks ($20/dispute + 80% unrecovered sales)', total: '$' + paddleYr.toLocaleString('en-US') + '/yr', url: 'https://www.paddle.com/pricing', cta: 'View Paddle pricing', vendor: 'paddle-mor', status: 'Verified', src: 'https://www.paddle.com/pricing'},
           {name: 'Chargeflow (Automated Dispute Recovery)', plan: '25% of recovered disputes ($0/mo fixed)', base: '$0/yr base fee', hidden: 'Pay-on-performance add-on for Stripe/Shopify on disputed volume ($0 fee on unrecovered disputes). The 65% win rate is our planning assumption, not a Chargeflow figure. Adjust it to yours.', total: 'Saves $' + stripeCb.net.toLocaleString('en-US') + '/yr net', url: 'https://www.chargeflow.io/', cta: 'View Chargeflow pricing', vendor: 'chargeflow', status: 'Verified', src: 'https://www.chargeflow.io/pricing', ctaLocation: 'table-row'}
@@ -579,7 +595,7 @@ function runPageCalc() {{
       <td data-label="Platform"><strong>${{r.name}}</strong><br><span class="status-pill status-verified">${{r.status}}</span> &middot; <a href="${{r.src}}" target="_blank" rel="noopener" class="source-link">Verified source</a></td>
       <td data-label="Advertised Plan">${{r.plan}}</td>
       <td data-label="Base Cost">${{r.base}}</td>
-      <td data-label="Hidden Cost Highlight"><span style="color:var(--warn); font-weight:600;">Hidden Cost Highlight:</span> ${{r.hidden}}</td>
+      <td data-label="Hidden Cost Highlight"><span style="color:var(--warn); font-weight:600;">Hidden Cost Highlight:</span> ${{r.hidden}}${{r.heldDisplay ? '<div>Cash held for 180 days: ' + r.heldDisplay + '. This is not part of the Year-1 cost.</div>' : ''}}</td>
       <td data-label="True Year-1 Cost"><strong>${{r.total}}</strong></td>
       <td data-label="Action"><a href="${{r.url}}" target="_blank" rel="noopener" class="btn-secondary" data-track="vendor-cta" data-vendor="${{r.vendor}}" data-cta-location="${{r.ctaLocation || 'subpage-table'}}">${{r.cta}} &rarr;</a></td>
     </tr>
@@ -649,6 +665,16 @@ function runPageCalc() {{
 runPageCalc();
 </script>
 """
+        touched = {
+            "pricing/stripe-billing-0-7-percent-recurring-tax-calculator/index.html",
+            "pricing/docusign-envelope-allowance-and-api-overage-calculator/index.html",
+            "pricing/gong-io-platform-fee-and-seat-minimum-calculator/index.html",
+            "exit/paypal-180-day-permanent-limitation-fund-recovery/index.html",
+            "faq/intercom-fin-ai-cost-calculator/index.html",
+            "faq/stripe-vs-paddle-true-cost/index.html",
+            "compare/close-crm-vs-hubspot-sales-hub-5-to-20-reps/index.html",
+            "faq/does-hubspot-charge-onboarding-fees-2026/index.html",
+        }
         render_page(
             p["rel"],
             p["title"],
@@ -657,7 +683,7 @@ runPageCalc();
             body,
             faqs=p["faqs"],
             published_date=p.get("published"),
-            modified_datetime=p.get("modified") or existing_modified(p["rel"]),
+            modified_datetime=p.get("modified") or ("2026-11-30T00:00:00+00:00" if p["rel"] in touched else existing_modified(p["rel"])),
         )
 
 

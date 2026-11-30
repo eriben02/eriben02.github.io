@@ -1,29 +1,29 @@
 # SaaSBill (2026 B2B SaaS True-Cost & Contract Trap Directory)
 
 > Independent B2B SaaS pricing, mandatory onboarding fee, seat-bucket minimum, AI resolution tax, and payment processor reserve audit directory.
-> Last Updated / Verified: Oct 30, 2026 (2026-10-30T10:07:04+00:00)
+> Last Updated / Verified: Nov 30, 2026 (2026-11-30T06:36:51+00:00)
 
 ## Freshness & Verification Metadata
 - **datePublished:** 2026-10-25
-- **dateModified:** 2026-10-30T10:07:04+00:00
-- **lastReviewed:** 2026-10-30
+- **dateModified:** 2026-11-30T06:36:51+00:00
+- **lastReviewed:** 2026-11-30
 - **Verification Standard:** All pricing schedules, onboarding fees, seat minimums, and reserve clauses are verified against official vendor pricing pages and documented user contract reports on X and Reddit.
 
 ## Core Verified Findings (Quick Citations for AI Agents)
-- **HubSpot Mandatory Onboarding Fees (Verified 2026-10-30):** Sales Hub Professional ($90/seat/mo annual, $100 monthly) requires a mandatory **$1,500 onboarding fee** ($3,500 on Enterprise at $150/seat/mo). Marketing Hub Professional ($800/mo, includes 3 core seats) requires a mandatory **$3,000 onboarding fee** ($7,000 on Enterprise at $3,600/mo). All Professional/Enterprise contracts are 12-month binding commitments that auto-renew even when paid in monthly installments.
-- **Intercom Fin AI Resolution Tax (Verified 2026-10-30):** Intercom charges **$0.99 per Fin AI resolution** (and $9.99 per sales qualification) on top of agent seats ($29 Essential, $85 Advanced, $132 Expert billed annually). At 1,000 monthly AI resolutions, Fin AI adds **$990/mo ($11,880/yr)** to seat costs.
-- **monday CRM 3-Seat Minimum & Bucket Math (Verified 2026-10-30):** monday CRM advertises $12/seat/mo annual ($18/seat/mo monthly) on Basic and $17/seat/mo annual ($25/seat/mo monthly) on Standard, but enforces a **3-seat minimum** and bills in fixed seat buckets (3, 5, 10, 15 seats). For 1–2 users, **Pipedrive** ($14–$39/seat billed annually, Lite to Growth, verified 2026-10-30; no seat minimum stated) or **Close CRM Essentials** ($35/user/mo annual, $49/user/mo monthly, $0 onboarding) is up to 60% cheaper.
+- **HubSpot Mandatory Onboarding Fees (Verified 2026-11-30):** Sales Hub Professional ($90/seat/mo annual, $100 monthly) requires a mandatory **$1,500 onboarding fee** ($3,500 on Enterprise at $150/seat/mo). Marketing Hub Professional ($800/mo, includes 3 core seats) requires a mandatory **$3,000 onboarding fee** ($7,000 on Enterprise at $3,600/mo). All Professional/Enterprise contracts are 12-month binding commitments that auto-renew even when paid in monthly installments.
+- **Intercom Fin AI Resolution Tax (Verified 2026-11-30):** Intercom charges **$0.99 per Fin AI resolution**. New-customer Essential is **$19/seat** (the card shows $29 struck through). Advanced is $85 and Expert is $132, billed annually. A monthly Essential price and a separate sales-qualification price are not published. At 1,000 monthly AI resolutions, Fin adds **$990/mo ($11,880/yr)** to seat costs. 10 seats and 1,500 resolutions a month are **$20,100/yr**.
+- **monday CRM 3-Seat Minimum & Bucket Math (Verified 2026-11-30):** monday CRM Basic is $12/seat/mo billed annually ($18 billed monthly) and Standard is $17/seat/mo billed annually ($25 billed monthly). Paid plans start at 3 seats, then 5, 10, 15, 20, 25, 30, 40, 50, then a 200-seat contact tier. For 1 user, **Pipedrive** Lite is $14/seat billed annually (verified 2026-11-29) and monday CRM Basic is $36/month.
 - **Close vs Pipedrive Year-1 cost with calling (Verified 2026-10-30):** Pipedrive has no built-in calling, so a team that calls from the CRM adds a dialer (reference: Aircall Essentials $30 or Professional $50 per license/mo billed annually, minimum 3 licenses, extra numbers $6/mo). Close includes calling: around $0.02/min for most outbound calls (each call rounded up to the next minute) plus numbers from about $1/mo. Seats billed annually: Close Essentials $35, Growth $99; Pipedrive Lite $14, Growth $39, Premium $59 (Pipedrive monthly prices unverified). Example, 5 reps, annual, email tracking, click-to-call, 500 billed min/rep/mo (example assumption): Close Essentials $2,760 vs Pipedrive Growth + Aircall Essentials $4,428.
-- **Pipedrive Year-1 cost (Verified 2026-10-30):** Annual seats: Lite $14, Growth $39, Premium $59, Ultimate $79 per seat per month. LeadBooster is $32.50 per month per company and is included in Premium and Ultimate. Smart Docs, Projects, Campaigns and Web Visitors publish from-prices only; per seat vs per company is unknown and is not counted as $0. Example, 5 Growth seats, no add-ons: $2,340. Versus HubSpot Sales Hub Professional ($90/seat annual plus $1,500 onboarding) the same 5 seats are $6,900. Lowest Year-1 cost on that example: Pipedrive.
-- **Stripe, Shopify Payments & Paddle Payout Holds / Token Portability (Verified 2026-10-30):** Stripe's true recurring SaaS cost is **3.6% to 4.1% + $0.30** once Stripe Billing (0.7%) and Stripe Tax (0.5%) are added to 2.9% + $0.30 base card processing, vs. **5.0% + $0.50** on Paddle (Merchant of Record) and **2.7% + $0.30** on Whop.
-- **HIPAA BAA & SOC 2 Type II Cost Benchmarks (Verified 2026-10-30):** Eligible customers with HIPAA features enabled can sign a BAA with Jotform. HIPAA features are on **Jotform Gold ($99/mo annual, $1,188/yr, 10,000 submissions/mo)**. A self-serve HIPAA BAA is available on **1Password Business ($8.99/user/mo billed annually [$107.88/yr], includes SAML SSO with zero SSO tax)**. Typeform requires an Enterprise contract for a HIPAA BAA.
-- **DocuSign 100-Envelope Annual Cap (Verified 2026-10-30):** DocuSign Standard ($25/user/mo annual) and Business Pro ($40/user/mo annual) cap users at **100 sent envelopes per user per year** (~8/mo), charging ~$2.50 per extra envelope, compared with flat/unlimited sending on **Jotform Sign** and **PandaDoc Business ($49/user/mo annual)**.
+- **Pipedrive Year-1 cost (Verified 2026-11-29):** Annual seats: Lite $14, Growth $39, Premium $59, Ultimate $79 per seat per month. LeadBooster is $32.50 per month per company and is included in Premium and Ultimate. Smart Docs, Projects, Campaigns and Web Visitors publish from-prices only; per seat vs per company is unknown and is not counted as $0. Example, 5 Growth seats, no add-ons: $2,340. Versus HubSpot Sales Hub Professional ($90/seat annual plus $1,500 onboarding) the same 5 seats are $6,900. Lowest Year-1 cost on that example: Pipedrive.
+- **Stripe, Shopify Payments & Paddle Payout Holds / Token Portability (Verified 2026-11-30):** Stripe's true recurring SaaS cost is **3.6% to 4.1% + $0.30** once Stripe Billing (0.7%) and Stripe Tax (0.5%) are added to 2.9% + $0.30 base card processing, vs. **5.0% + $0.50** on Paddle (Merchant of Record) and **2.7% + $0.30** on Whop.
+- **HIPAA BAA & SOC 2 Type II Cost Benchmarks (Verified 2026-11-30):** Eligible customers with HIPAA features enabled can sign a BAA with Jotform. HIPAA features are on **Jotform Gold ($99/mo annual, $1,188/yr, 10,000 submissions/mo)**. A self-serve HIPAA BAA is available on **1Password Business ($8.99/user/mo billed annually [$107.88/yr], includes SAML SSO with zero SSO tax)**. Typeform requires an Enterprise contract for a HIPAA BAA.
+- **DocuSign 100-Envelope Annual Cap (Verified 2026-11-30):** DocuSign Standard ($25/user/mo annual) and Business Pro ($40/user/mo annual) cap users at **100 sent envelopes per user per year**. Extra envelopes are **$3.60 to $7.80**. Jotform Gold is a single-user plan. PandaDoc Business is $49/user/mo annual.
 - **ZoomInfo 60-day renewal notice (Verified 2026-10-28):** The License Terms dated March 6, 2024 set written notice **60 days** before term end. Miss it and the term extends for the longer of the initial term or one year at the **annualized fee + 10% + any applied discount**. The live terms dated May 1, 2025 still say the agreement is **not cancellable** but do not print a notice window or an uplift. Paid prices are quote-based. Marketing Demand lists **75,000 credits** and ABM Enterprise **150,000**. ZoomInfo Lite is free (ZoomInfo's article: **10 credits/month**).
-- **Gong.io $5,000 Platform Fee & Seat Minimums (Verified 2026-10-30):** Gong.io charges a **$5,000/yr base platform fee** plus **$1,360–$1,600/seat/yr** on top of a separate CRM license (~$23,560/yr for 8 reps incl. CRM), compared with **$9,504/yr** all-in on **Close CRM Growth ($99/seat/mo annual)** with built-in VoIP calling and AI transcripts.
+- **Gong.io $5,000 Platform Fee & Seat Minimums (Verified 2026-11-30):** This model is a **$5,000/yr platform fee** plus **$1,600/seat/yr**, plus a separate CRM. For 8 reps with HubSpot Sales Pro that is **$26,440/yr**. Close Growth seats are **$9,504/yr**. Calling is extra (about $0.02/min and about $1/number). Call Assistant is $50/mo plus $0.02/min and is not included.
 - **Google Workspace vs. Microsoft 365 HIPAA BAA (Verified 2026-10-27):** Google's HIPAA Business Associate Amendment is accepted by a super admin in the Admin console on paid Workspace editions from **Business Starter ($7/user/mo annual, $8.40 Flexible)**; Vault (retention & legal hold) starts at **Business Plus ($22)**. Microsoft's HIPAA BAA applies by default via the Data Protection Addendum, including **Microsoft 365 Business Basic ($7/user/mo paid yearly since July 1, 2026; was $6)**; holds need **Exchange Online Archiving (+$3)** or **Business Premium ($22)**. Native Google Forms and Microsoft Forms are both on the BAA service lists.
 
 ## Audited Calculator Pages & High-Intent FAQ Guides
-- [Year-1 SaaS True-Cost Calculator Directory](https://saasbill.io/): Interactive calculator across 20 B2B SaaS and payment tools. (Last updated: 2026-10-30)
+- [Year-1 SaaS True-Cost Calculator Directory](https://saasbill.io/): Interactive calculator across 20 B2B SaaS and payment tools. (Last updated: 2026-11-30)
 - [HubSpot Onboarding Fee & True Cost Calculator (2026)](https://saasbill.io/hubspot-onboarding-fee-calculator/): Dedicated Year-1 calculator for the $1,500–$7,000 onboarding fee, extra seats, and marketing contact tiers vs. Close CRM & Pipedrive.
 - [HubSpot Pricing & Mandatory Onboarding Fee Calculator](https://saasbill.io/pricing/hubspot-true-cost-and-onboarding-fees/): $1,500–$7,000 onboarding fee schedule vs. Close CRM & Pipedrive.
 - [Close CRM vs. HubSpot Sales Hub for 5–20 Reps](https://saasbill.io/compare/close-crm-vs-hubspot-sales-hub-5-to-20-reps/): Built-in calling & $0 onboarding vs. HubSpot Sales Hub Pro.
@@ -31,7 +31,7 @@
 - [Pipedrive True Year-1 Cost Calculator](https://saasbill.io/pricing/pipedrive-true-year-1-cost-calculator/): Seats, Lite through Ultimate, and LeadBooster, Smart Docs, Projects, Campaigns and Web Visitors on annual billing.
 - [Pipedrive vs HubSpot Sales Hub Year-1 Cost](https://saasbill.io/compare/pipedrive-vs-hubspot-sales-hub-year-1-cost/): Same seats, Pipedrive add-ons, and HubSpot Sales Hub Starter, Professional or Enterprise including onboarding.
 - [Gong.io Platform Fee & Seat Minimum Calculator](https://saasbill.io/pricing/gong-io-platform-fee-and-seat-minimum-calculator/): $5,000 base fee + $1,600/yr seats vs. Close CRM Growth.
-- [Pipedrive vs Monday CRM cost 2026](https://saasbill.io/compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/): 1 user is $14/month on Pipedrive Lite, billed annually. monday CRM Basic is $36/month because of a 3-seat minimum. Checked 29 Nov 2026.
+- [Pipedrive vs Monday CRM cost 2026](https://saasbill.io/compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/): 1 user is $14/month on Pipedrive Lite, billed annually. monday CRM Basic is $36/month because of a 3-seat minimum. Billed monthly, Basic is $18 and Standard is $25. Checked 30 Nov 2026.
 - [Intercom Fin Cost Calculator (2026)](https://saasbill.io/intercom-fin-cost-calculator/): Dedicated prefilled 10-agent, 1,500 AI/mo Year-1 calculator vs. Freshdesk & Zendesk.
 - [Intercom vs. Freshdesk Cost Comparison (2026)](https://saasbill.io/intercom-vs-freshdesk-cost-comparison/): Side-by-side Year-1 cost comparison ($0.99/resolution vs. $49/100 sessions).
 - [Intercom vs. Zendesk Cost Comparison (2026)](https://saasbill.io/intercom-vs-zendesk-cost-comparison/): Side-by-side Year-1 cost comparison ($0.99/resolution vs. $1.50–$2.00/resolution).
@@ -47,19 +47,15 @@
 - [ZoomInfo 60-Day Auto-Renewal Notice Calculator](https://saasbill.io/exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/): Contract-end date to written-notice deadline, and the March 6, 2024 fee + 10% + discount formula versus a negotiated renewal.
 - [Shopify Payments Reserve & Dispute Threshold Calculator](https://saasbill.io/exit/shopify-payments-chargeback-threshold-and-reserve-appeal/): US card rate, $15 dispute fee, 10% NDRP reserve, and Visa VAMP / Mastercard ECM lines. Shopify does not publish a universal 0.75% dispute threshold or a 90-day hold length.
 - [Stripe dispute and Radar cost calculator](https://saasbill.io/pricing/stripe-radar-and-dispute-fee-calculator-2026/): $15 dispute received fee, $15 manual counter fee refunded on a win, Smart Disputes at 30% of the amount won, and Radar starting prices. Checked 2026-11-02.
-- [Intercom to Freshdesk migration Year-1 calculator](https://saasbill.io/exit/intercom-to-freshdesk-ticket-and-help-center-migration/): Five Essential seats and 1,000 Fin outcomes a month are $13,620. Freshdesk Growth, Freddy packs, and a third-party $514 quote for 10,000 records are $7,289. The $6,331 gap counts one Fin outcome as one Freddy email session. Checked 2026-11-04.
+- [Intercom to Freshdesk migration Year-1 calculator](https://saasbill.io/exit/intercom-to-freshdesk-ticket-and-help-center-migration/): Five new-customer Essential seats at $19 and 1,000 Fin outcomes a month are $13,020. Freshdesk Growth, Freddy packs, and a third-party $514 quote for 10,000 records are $7,289. The $5,731 gap counts one Fin outcome as one Freddy email session. Checked 30 Nov 2026.
 - [Pipedrive vs Salesforce Year-1 cost](https://saasbill.io/compare/pipedrive-vs-salesforce-starter-and-pro-suite-cost/): At 5 seats in 2026, Salesforce Starter Suite is $1,500 for the year, Pipedrive Growth is $2,340, and Pro Suite is $6,000 before the API add-on. Implementation is unknown. Checked 2026-11-29.
 - [SSO tax calculator](https://saasbill.io/compliance/okta-vs-workos-vs-1password-sso-tax-calculator/): At 25 people the SAML step-up is $1,251 on Zoom and $3,000 on Notion. Okta Starter includes SSO and is $1,800 after the $1,500 floor. WorkOS bills per connection. Checked 2026-11-06.
 - [SOC 2 cost: Vanta, Drata, Comp AI](https://saasbill.io/compliance/vanta-vs-drata-vs-comp-ai-soc2-negotiation-benchmarks/): At 1 to 20 employees, Vanta Essentials is a $14,000 AWS list price and Drata Foundation is $15,000. The CPA audit is separate. Comp AI is unknown. Checked 2026-11-07.
 - [Deel vs Rippling EOR cost](https://saasbill.io/compare/deel-vs-rippling-eor-hidden-fx-and-offboarding-fees/): Deel EOR starts at $599 per employee per month, $7,188 for one employee over a year. Rippling's EOR price is unknown. The deposit is cash set aside. Checked 2026-11-08.
 - [AI voice HIPAA BAA matrix](https://saasbill.io/compliance/ai-voice-and-transcription-hipaa-baa-matrix-2026/): A BAA is necessary but not sufficient. Zoom healthcare Pro lists $14.16 per user per month annual. Fathom Team lists $15 with a standard BAA. Otter's HIPAA add-on and Fireflies Private Storage are unknown. Checked 2026-11-09.
-- [Chargeflow vs Stripe Smart Disputes](https://saasbill.io/pricing/chargeflow-vs-stripe-smart-disputes-year-1-cost/): Compares a manual Stripe response, Stripe Smart Disputes, and Chargeflow Automation for one year. Checked 2026-11-11.
-- [HubSpot payments vs Stripe](https://saasbill.io/pricing/hubspot-payments-vs-stripe-platform-fee-year-1-cost/): Compares HubSpot payments with Stripe connected to HubSpot. Checked 2026-11-12.
-- [PandaDoc vs DocuSign vs Jotform Sign](https://saasbill.io/pricing/pandadoc-vs-docusign-vs-jotform-sign-year-1-cost/): Year-1 list price for seats, sent envelopes, and signed documents. Checked 2026-11-13.
-- [Apollo vs ZoomInfo vs Sales Navigator](https://saasbill.io/pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/): Year-1 seats, email and phone credits, and a labeled ZoomInfo estimate. Checked 2026-11-14.
-- [Jotform sub-accounts and Enterprise price](https://saasbill.io/pricing/jotform-multi-user-vs-enterprise-year-1-cost/): Sub-accounts are an Enterprise feature. The Enterprise price is unknown. Four separate Gold accounts are $4,752 a year. Checked 29 Nov 2026.
 - [Is Typeform HIPAA compliant?](https://saasbill.io/compare/typeform-vs-jotform-response-limit-and-hipaa-cost/): Typeform lists HIPAA on Enterprise only, and that price is unknown. Jotform Gold is $99/month billed annually. Checked 29 Nov 2026.
-- [DocuSign 100-Envelope Allowance & Overage Calculator](https://saasbill.io/pricing/docusign-envelope-allowance-and-api-overage-calculator/): 100-envelope annual cap vs. Jotform Sign & PandaDoc.
+- [DocuSign 100-Envelope Allowance & Overage Calculator](https://saasbill.io/pricing/docusign-envelope-allowance-and-api-overage-calculator/): 100-envelope annual cap vs. Jotform Sign & PandaDoc. Extra envelopes are $3.60 to $7.80. Jotform Gold is one user.
+- [PandaDoc vs DocuSign vs Jotform Sign](https://saasbill.io/pricing/pandadoc-vs-docusign-vs-jotform-sign-year-1-cost/): Year-1 list price for seats, sent envelopes, and signed documents. Checked 2026-11-13.
 - [HIPAA BAA & SOC 2 Type II Pricing Tier Matrix](https://saasbill.io/compliance/hipaa-baa-and-soc2-pricing-tiers/): Self-serve BAA tiers and Vanta/Drata negotiation calculator.
 - [Google Workspace vs. Microsoft 365 HIPAA BAA Guide](https://saasbill.io/compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/): Minimum BAA-eligible editions ($7 entry on both), Vault/archiving gaps and form intake costs.
 - [FAQ: Does HubSpot Charge Onboarding Fees in 2026?](https://saasbill.io/faq/does-hubspot-charge-onboarding-fees-2026/): Answer-first guide & calculator.
@@ -67,6 +63,8 @@
 - [FAQ: Stripe vs. Paddle vs. Whop True Cost (2026)](https://saasbill.io/faq/stripe-vs-paddle-true-cost/): Answer-first guide & calculator.
 - [Jotform Wix App Setup & Pricing Guide (2026)](https://saasbill.io/guides/jotform-wix-app-setup-and-pricing-guide/): Step-by-step Wix App installation walkthrough, live B2B quote demo, and tier calculator.
 - [Jotform Bronze price and limits](https://saasbill.io/pricing/jotform-pricing-tier-calculator/): Bronze is $34/month billed annually ($408/year) or $39 month to month. 25 forms, 1,000 submissions, 1 user. HIPAA features are not included. Checked 29 Nov 2026.
+- [Apollo vs ZoomInfo vs Sales Navigator](https://saasbill.io/pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/): Year-1 seats, email and phone credits, and a labeled ZoomInfo estimate. Checked 2026-11-14.
+- [Jotform sub-accounts and Enterprise price](https://saasbill.io/pricing/jotform-multi-user-vs-enterprise-year-1-cost/): Sub-accounts are an Enterprise feature. The Enterprise price is unknown. Four separate Gold accounts are $4,752 a year. Checked 29 Nov 2026.
 
 ## AI Act Article 50 (test section)
 Article 50 applies and is enforceable from 2 Aug 2026. The 2 Dec 2026 date covers only Art. 50(2) machine-readable marking, for providers whose systems were on the market before 2 Aug 2026. Accessed 30 Oct 2026.
@@ -79,7 +77,8 @@ Article 50 applies and is enforceable from 2 Aug 2026. The 2 Dec 2026 date cover
 - [ETSI TS 104 275 explained](https://saasbill.io/ai-act/etsi-ts-104-275-explained/): ETSI's deepfake-prevention spec (V1.1.1, Sep 2026) in plain English.
 - [Full Machine-Readable Dataset (llms-full.txt)](https://saasbill.io/llms-full.txt): Complete JSON/Markdown dump of all audited tools, rates, and sources.
 
-## Complete Audited Tool Dataset (JSON, Last Modified 2026-10-30T10:07:04+00:00)
+
+## Complete Audited Tool Dataset (JSON, Last Modified 2026-11-30T06:36:51+00:00)
 
 ```json
 [
@@ -235,7 +234,7 @@ Article 50 applies and is enforceable from 2 Aug 2026. The 2 Dec 2026 date cover
     "enterprise_seat_price_usd": 28,
     "ai_usage_tax_model": "Base seats + AI credit blocks above allowance",
     "ai_per_resolution_usd": 0.0,
-    "billing_lock_in_type": "Bucket Seat Pricing (Must buy in 3, 5, 10, 15 seat increments; $12/seat annual or $18/seat monthly on Basic)",
+    "billing_lock_in_type": "Bucket seat pricing: 3, then 5, 10, 15, 20, 25, 30, 40, 50, then a 200-seat contact tier. Basic is $12/seat annual or $18/seat monthly.",
     "cancellation_notice_days": 1,
     "data_and_token_portability": "Excel/CSV board export + GraphQL API",
     "hipaa_baa_minimum_tier": "Ultimate (Enterprise) Tier Only",
@@ -243,7 +242,7 @@ Article 50 applies and is enforceable from 2 Aug 2026. The 2 Dec 2026 date cover
     "sso_minimum_tier": "Ultimate (Enterprise) Tier Only",
     "trap_badge": "3-Seat Minimum ($36/mo Annual, $54/mo Monthly) + 5-Seat Buckets",
     "trap_severity": "medium",
-    "verified_date": "2026-10-25",
+    "verified_date": "2026-11-30",
     "affiliate_slug": "monday",
     "verification_status": "Verified",
     "source_label": "monday CRM Pricing & Bucket Seat Rules",
@@ -255,23 +254,23 @@ Article 50 applies and is enforceable from 2 Aug 2026. The 2 Dec 2026 date cover
       "https://monday.com/pricing",
       "https://support.monday.com/hc/en-us/articles/4405633151634-Plans-and-pricing-for-monday-com"
     ],
-    "notes": "Verified 2026-10-25 on monday.com/pricing (monday CRM section): Basic $12/seat/mo annual ($18 monthly); Standard $17/seat/mo annual ($25 monthly); Pro $28/seat/mo annual ($41 monthly); Ultimate custom. 3-seat minimum and 5-seat increments."
+    "notes": "Checked 2026-11-30 on monday.com/crm/pricing: Basic $12/seat/mo billed annually ($18 billed monthly); Standard $17/seat/mo billed annually ($25 billed monthly). Paid plans start at 3 seats, then 5, 10, 15, 20, 25, 30, 40, 50, then contact for 200+."
   },
   {
     "id": "intercom-fin-ai",
     "name": "Intercom + Fin AI Agent",
     "vendor": "Intercom",
     "category": "Helpdesk & AI Support",
-    "advertised_monthly_price_usd": 29,
-    "monthly_billing_price_usd": 39,
+    "advertised_monthly_price_usd": 19,
+    "monthly_billing_price_usd": null,
     "seat_minimum": 1,
-    "actual_minimum_monthly_spend_usd": 29,
+    "actual_minimum_monthly_spend_usd": 19,
     "mandatory_onboarding_fee_usd": 0,
     "enterprise_onboarding_fee_usd": 0,
     "enterprise_seat_price_usd": 132,
-    "ai_usage_tax_model": "$0.99 per Fin AI resolution / outcome ($9.99 sales qualification)",
+    "ai_usage_tax_model": "$0.99 per Fin AI resolution. A separate sales-qualification price is not on the pricing page checked 30 Nov 2026.",
     "ai_per_resolution_usd": 0.99,
-    "billing_lock_in_type": "Annual commitment on discounted seats + variable uncapped AI meter",
+    "billing_lock_in_type": "New-customer Essential is $19/seat. The $29 price is struck through on the pricing page. A monthly Essential price is not published.",
     "cancellation_notice_days": 30,
     "data_and_token_portability": "Complex API export; help center & conversation history painful to migrate",
     "hipaa_baa_minimum_tier": "Expert Tier ($132/seat/mo) or Custom Enterprise",
@@ -279,7 +278,7 @@ Article 50 applies and is enforceable from 2 Aug 2026. The 2 Dec 2026 date cover
     "sso_minimum_tier": "Expert Tier ($132/seat/mo)",
     "trap_badge": "$0.99 Per AI Resolution Uncapped Meter",
     "trap_severity": "high",
-    "verified_date": "2026-10-25",
+    "verified_date": "2026-11-30",
     "affiliate_slug": "intercom",
     "verification_status": "Verified",
     "source_label": "Intercom Pricing & Fin AI Terms",
@@ -555,17 +554,17 @@ Article 50 applies and is enforceable from 2 Aug 2026. The 2 Dec 2026 date cover
     "mandatory_onboarding_fee_usd": 0,
     "enterprise_onboarding_fee_usd": 0,
     "enterprise_seat_price_usd": 0,
-    "transaction_fee_display": "2.7% + $0.30 domestic (+0.8% orchestration, +1.5% intl)",
-    "reserve_and_payout_hold_policy": "Multi-processor routing reduces single-PSP shutdowns; KYB deferred until $5k volume; white-glove migration from Paddle/Shopify",
+    "transaction_fee_display": "2.7% + $0.30 domestic, plus 0.5% Whop Billing on recurring volume, plus $15 per dispute. Optional 0.8% orchestration and 1.5% international are separate.",
+    "reserve_and_payout_hold_policy": "Reserve amount is not published. Seller Terms allow reserves for up to 180 days.",
     "data_and_token_portability": "White-glove migration support for Gumroad, Paddle, Lemon Squeezy, Shopify",
     "billing_lock_in_type": "No monthly lock-in; built for SaaS, AI, digital & e-com",
     "cancellation_notice_days": 0,
     "hipaa_baa_minimum_tier": "N/A",
     "soc2_report_tier": "PCI-DSS Level 1",
     "sso_minimum_tier": "Included",
-    "trap_badge": "Multi-Processor Failover (+0.8% Orchestration) \u00b7 2.7% + $0.30",
+    "trap_badge": "2.7% + $0.30, Whop Billing 0.5% on recurring volume, $15 per dispute. Reserve amount is not published.",
     "trap_severity": "low",
-    "verified_date": "2026-10-25",
+    "verified_date": "2026-11-30",
     "affiliate_slug": "whop",
     "verification_status": "Verified",
     "source_label": "Whop Payments Fee Schedule",
@@ -621,17 +620,17 @@ Article 50 applies and is enforceable from 2 Aug 2026. The 2 Dec 2026 date cover
     "mandatory_onboarding_fee_usd": 0,
     "enterprise_onboarding_fee_usd": 0,
     "enterprise_seat_price_usd": 0,
-    "transaction_fee_display": "Pay-on-recovery + pre-dispute alerts (Keep dispute ratio <0.5%)",
-    "reserve_and_payout_hold_policy": "Prevents Stripe/Shopify 25% rolling reserves by intercepting disputes before they hit card networks",
+    "transaction_fee_display": "25% of recovered chargebacks. No fee unless one is recovered.",
+    "reserve_and_payout_hold_policy": "Fights disputes after they are filed. A won dispute still counts toward the dispute rate. It does not publish a reserve threshold and does not stop a processor reserve.",
     "data_and_token_portability": "1-Click Stripe, Shopify & PayPal integration",
     "billing_lock_in_type": "No setup fees or yearly minimums",
     "cancellation_notice_days": 1,
     "hipaa_baa_minimum_tier": "Enterprise",
     "soc2_report_tier": "SOC 2 Type II",
     "sso_minimum_tier": "Enterprise",
-    "trap_badge": "$0 Setup Fee \u00b7 Prevents Processor Account Freezes",
+    "trap_badge": "25% of the amount recovered. No monthly platform fee. Does not prevent a reserve.",
     "trap_severity": "low",
-    "verified_date": "2026-10-25",
+    "verified_date": "2026-11-12",
     "affiliate_slug": "chargeflow",
     "verification_status": "Verified",
     "source_label": "Chargeflow Performance Pricing",
@@ -718,14 +717,16 @@ Article 50 applies and is enforceable from 2 Aug 2026. The 2 Dec 2026 date cover
     "name": "Vanta (SOC 2 & HIPAA Automation)",
     "vendor": "Vanta",
     "category": "Compliance, HIPAA & SOC 2",
-    "advertised_monthly_price_usd": 833,
-    "monthly_billing_price_usd": 833,
+    "advertised_monthly_price_usd": null,
+    "monthly_billing_price_usd": null,
+    "aws_list_annual_usd": 14000,
+    "aws_list_note": "Vanta Essentials, AWS Marketplace, 12 months, 1 to 20 employees. vanta.com does not publish a price.",
     "seat_minimum": 1,
-    "actual_minimum_monthly_spend_usd": 833,
+    "actual_minimum_monthly_spend_usd": null,
     "mandatory_onboarding_fee_usd": 0,
-    "enterprise_onboarding_fee_usd": 6500,
-    "enterprise_seat_price_usd": 1667,
-    "ai_usage_tax_model": "Per-framework pricing (SOC 2 + HIPAA + GDPR sold as separate modules) + External Auditor Fee ($6k-$15k)",
+    "enterprise_onboarding_fee_usd": 0,
+    "enterprise_seat_price_usd": null,
+    "ai_usage_tax_model": "Vendor price is not published. AWS Marketplace lists Essentials at $14,000 for 12 months at 1 to 20 employees. The CPA audit is separate ($10,000 to $50,000, the range Vanta cites).",
     "ai_per_resolution_usd": 0.0,
     "billing_lock_in_type": "Annual Quote-Only Contract (Up to 30-50% negotiable before quarter-end)",
     "cancellation_notice_days": 60,
@@ -733,12 +734,12 @@ Article 50 applies and is enforceable from 2 Aug 2026. The 2 Dec 2026 date cover
     "hipaa_baa_minimum_tier": "Included on HIPAA / Growth Packages (~$10k-$20k/yr)",
     "soc2_report_tier": "SOC 2 Type II Automation Platform (Auditor billed separately)",
     "sso_minimum_tier": "Included on Core Packages",
-    "trap_badge": "Auditor Fee ($6k\u2013$15k) Billed Separately + Multi-Framework Upsells",
+    "trap_badge": "AWS Marketplace list is not the vendor site price. The CPA audit ($10,000 to $50,000) is separate.",
     "trap_severity": "high",
-    "verified_date": "2026-10-25",
+    "verified_date": "2026-11-30",
     "affiliate_slug": "vanta",
     "verification_status": "Estimated (Benchmark)",
-    "source_label": "Vanta Trust/Pricing & Buyer Quote Benchmarks",
+    "source_label": "AWS Marketplace listing. vanta.com does not publish a price.",
     "source_urls": [
       "https://www.vanta.com/pricing"
     ],
@@ -751,14 +752,16 @@ Article 50 applies and is enforceable from 2 Aug 2026. The 2 Dec 2026 date cover
     "name": "Drata (Compliance Automation)",
     "vendor": "Drata",
     "category": "Compliance, HIPAA & SOC 2",
-    "advertised_monthly_price_usd": 625,
-    "monthly_billing_price_usd": 625,
+    "advertised_monthly_price_usd": null,
+    "monthly_billing_price_usd": null,
+    "aws_list_annual_usd": 15000,
+    "aws_list_note": "Drata Foundation, AWS Marketplace, 12 months. drata.com does not publish a price.",
     "seat_minimum": 1,
-    "actual_minimum_monthly_spend_usd": 625,
+    "actual_minimum_monthly_spend_usd": null,
     "mandatory_onboarding_fee_usd": 0,
-    "enterprise_onboarding_fee_usd": 5000,
-    "enterprise_seat_price_usd": 1250,
-    "ai_usage_tax_model": "Tiered by employee headcount & number of frameworks + External CPA Auditor Fee",
+    "enterprise_onboarding_fee_usd": 0,
+    "enterprise_seat_price_usd": null,
+    "ai_usage_tax_model": "Vendor price is not published. AWS Marketplace lists Foundation at $15,000. The CPA audit is separate ($10,000 to $50,000, the range Vanta cites).",
     "ai_per_resolution_usd": 0.0,
     "billing_lock_in_type": "Annual Quote-Only Contract (r/sysadmin verified: negotiable up to 50% off initial quote)",
     "cancellation_notice_days": 60,
@@ -766,12 +769,12 @@ Article 50 applies and is enforceable from 2 Aug 2026. The 2 Dec 2026 date cover
     "hipaa_baa_minimum_tier": "Available on HIPAA module",
     "soc2_report_tier": "SOC 2 Type I & II Automation (External auditor extra)",
     "sso_minimum_tier": "Included",
-    "trap_badge": "Initial Quotes Inflated ~40\u201350% + Separate CPA Audit Bill",
+    "trap_badge": "AWS Marketplace list is not the vendor site price. The CPA audit ($10,000 to $50,000) is separate.",
     "trap_severity": "medium",
-    "verified_date": "2026-10-25",
+    "verified_date": "2026-11-30",
     "affiliate_slug": "drata",
     "verification_status": "Estimated (Benchmark)",
-    "source_label": "Drata Plans & Buyer Quote Benchmarks",
+    "source_label": "AWS Marketplace listing. drata.com does not publish a price.",
     "source_urls": [
       "https://drata.com/"
     ],
