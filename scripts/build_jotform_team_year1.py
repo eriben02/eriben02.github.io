@@ -9,7 +9,7 @@ import json
 import os
 import shutil
 
-from layout import BASE_DIR, DATA_DIR, PUBLIC_DIR, render_page, render_workbench, wrap_calculator_shell
+from layout import BASE_DIR, DATA_DIR, PUBLIC_DIR, render_jotform_cost_pages, render_page, render_workbench, wrap_calculator_shell
 
 TITLE = "Jotform sub-accounts and Enterprise price – saasbill.io"
 DESCRIPTION = "Jotform sub-accounts are an Enterprise feature. The Enterprise price is unknown. Four separate Gold accounts are $4,752 a year. Checked 29 Nov 2026."
@@ -20,6 +20,7 @@ LEAD = (
     "Four separate Gold accounts are $4,752 a year."
 )
 HERO = """
+  <p class="summary-interpretation"><a href="/pricing/jotform-pricing-tier-calculator/" data-track="internal-audit">Jotform pricing plans compared</a></p>
   <p class="src-cluster"><a class="src-link" href="https://www.jotform.com/enterprise/faq/" target="_blank" rel="noopener">Jotform Enterprise FAQ</a> <span class="src-date">Accessed 29 Nov 2026.</span> <a class="src-link" href="https://www.jotform.com/pricing/" target="_blank" rel="noopener">Jotform pricing</a> <span class="src-date">Accessed 29 Nov 2026.</span></p>
   <div class="cta-stack">
     <a class="btn-cta" href="/go/jotform" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="hero">See Jotform pricing &rarr;</a>
@@ -433,6 +434,7 @@ def build():
         + "</section>"
         + workbench
         + REST
+        + render_jotform_cost_pages(CANONICAL)
         + SCRIPT
     )
     if body.count(LEAD) != 1:

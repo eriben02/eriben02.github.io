@@ -10,7 +10,7 @@ import json
 import os
 import shutil
 
-from layout import BASE_DIR, DATA_DIR, PUBLIC_DIR, render_page, render_workbench, wrap_calculator_shell
+from layout import BASE_DIR, DATA_DIR, PUBLIC_DIR, render_jotform_cost_pages, render_page, render_workbench, wrap_calculator_shell
 
 TITLE = "PandaDoc vs DocuSign vs Jotform – saasbill.io"
 DESCRIPTION = "Year-1 list price for PandaDoc, DocuSign, and Jotform Sign. Checked 13 Nov 2026."
@@ -93,7 +93,7 @@ REST = r"""
   </div>
   <p class="paid-partnership-note">Paid partnership with Jotform (#JotformPartner)</p>
   <div class="cta-stack">
-    <a class="btn-cta" href="__JOTFORM_PRICING__" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="subpage-summary">Jotform pricing &rarr;</a>
+    <a class="btn-cta" href="/go/jotform" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="subpage-summary">Jotform pricing &rarr;</a>
   </div>
 </section>
 
@@ -124,7 +124,7 @@ REST = r"""
 </section>
 
 <p class="summary-caveat">Checked 13 Nov 2026. <span class="src-cluster"><a class="src-link" href="https://www.pandadoc.com/pricing/" target="_blank" rel="noopener">PandaDoc pricing</a> <span class="src-date">Accessed 13 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://support.pandadoc.com/en/articles/9715033-compare-subscription-plan-features" target="_blank" rel="noopener">PandaDoc plan comparison</a> <span class="src-date">Accessed 13 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.docusign.com/products-and-pricing" target="_blank" rel="noopener">DocuSign plans and pricing</a> <span class="src-date">Accessed 13 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.docusign.com/blog/docusign-plans-and-pricing" target="_blank" rel="noopener">DocuSign plans article</a> <span class="src-date">Accessed 13 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.nodshake.com/guides/docusign-cost-per-envelope" target="_blank" rel="noopener">nodshake overage table</a> <span class="src-date">Updated 15 Oct 2026. Accessed 13 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/pricing/" target="_blank" rel="noopener">Jotform pricing</a> <span class="src-date">Accessed 13 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.jotform.com/products/sign/" target="_blank" rel="noopener">Jotform Sign</a> <span class="src-date">Accessed 13 Nov 2026.</span></span></p>
-""".replace("__JOTFORM_PRICING__", JOTFORM_PRICING)
+"""
 
 FORMULA_DEFAULT = (
     "3 senders. 20 documents a month, 240 in the year. Annual, paid upfront. HIPAA is off. "
@@ -455,6 +455,7 @@ def build():
         + "</section>"
         + workbench
         + REST
+        + render_jotform_cost_pages(CANONICAL)
         + SCRIPT
     )
     if LEAD and body.count(LEAD) != 1:
