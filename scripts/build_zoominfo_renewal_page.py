@@ -29,6 +29,9 @@ body = """
 <section class="hero">
   <h1>ZoomInfo auto-renewal notice (2026): the 60-day window and what the extension costs</h1>
   <p class="lead">In 2026, send ZoomInfo written notice 60 days before the term ends or the March 6, 2024 terms extend the contract. A missed deadline renews at your annual fee plus 10% plus any discount you had negotiated.</p>
+  <div class="cta-stack">
+    <a class="btn-cta" href="/go/apollo" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="apollo" data-cta-location="hero">View Apollo pricing &rarr;</a>
+  </div>
 </section>
 
 <section class="calc-box" id="zi-summary" aria-labelledby="zi-calc-heading">
@@ -661,4 +664,5 @@ render_page(
     faqs=faqs,
     extra_schema=extra,
     published_date="2026-10-28",
+    modified_datetime="2026-11-30T06:35:24+00:00",
 )

@@ -678,6 +678,44 @@ def render_related_links(rel_path, prefix):
     </section>
     """
 
+# Pricing-context pages send the cluster button to /go/jotform-pricing.
+# HIPAA and Gold pages send it to /go/jotform. Same split as the existing
+# calculator buttons: Gold, and a result while HIPAA is selected, stay on
+# /go/jotform.
+JOTFORM_COST_PAGES = (
+    ("/pricing/jotform-pricing-tier-calculator/", "Jotform pricing tiers calculator", "/go/jotform-pricing"),
+    ("/pricing/jotform-multi-user-vs-enterprise-year-1-cost/", "Jotform Enterprise vs multi-user Year-1 cost", "/go/jotform"),
+    ("/compare/typeform-vs-jotform-response-limit-and-hipaa-cost/", "Typeform vs Jotform HIPAA cost", "/go/jotform"),
+    ("/pricing/pandadoc-vs-docusign-vs-jotform-sign-year-1-cost/", "PandaDoc vs DocuSign vs Jotform Sign", "/go/jotform-pricing"),
+    ("/guides/jotform-wix-app-setup-and-pricing-guide/", "Jotform Wix app pricing", "/go/jotform-pricing"),
+)
+
+
+def render_jotform_cost_pages(canonical_path):
+    """The other four Jotform cost pages, plus one neutral partner button."""
+    current = canonical_path if str(canonical_path).endswith("/") else canonical_path + "/"
+    go = None
+    items = []
+    for href, anchor, partner in JOTFORM_COST_PAGES:
+        if href == current:
+            go = partner
+            continue
+        items.append('<li><a href="%s" data-track="internal-audit">%s</a></li>' % (href, anchor))
+    if go is None or len(items) != 4:
+        raise ValueError("Jotform cluster is missing " + str(canonical_path))
+    return """
+<section id="related-jotform-cost-pages" aria-labelledby="related-jotform-cost-pages-heading">
+  <h2 id="related-jotform-cost-pages-heading">Related Jotform cost pages</h2>
+  <ul class="key-list">
+    %s
+  </ul>
+  <div class="cta-stack">
+    <a class="btn-cta" href="%s" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="jotform" data-cta-location="related-jotform">See Jotform pricing &rarr;</a>
+  </div>
+</section>
+""" % ("\n    ".join(items), go)
+
+
 def render_page(rel_path, title, description, canonical_path, body_html, faqs=None, extra_schema=None, published_date=None, show_affiliate_note=True, modified_datetime=None):
     iso_date, iso_datetime, human_date = get_freshness_timestamps()
     if modified_datetime:

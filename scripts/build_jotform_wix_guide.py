@@ -8,7 +8,7 @@ Builds:
 import os
 import shutil
 
-from layout import render_page, SITE_ORIGIN, wrap_calculator_shell
+from layout import render_jotform_cost_pages, render_page, SITE_ORIGIN, wrap_calculator_shell
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 # Paid and free signup clicks on these two pages go through /go/jotform-pricing
@@ -350,6 +350,7 @@ function updateJotformWixCalc() {{
 updateJotformWixCalc();
 </script>
 """
+    body += render_jotform_cost_pages(slug)
 
     faqs = [
         (
@@ -374,6 +375,7 @@ updateJotformWixCalc();
         wrap_calculator_shell(body),
         faqs=faqs,
         published_date="2026-10-30",
+        modified_datetime="2026-11-30T06:35:24+00:00",
         extra_schema={
             "@type": "HowTo",
             "name": "How to Embed a B2B Custom Quote Form on Wix Using the Jotform Wix App",
@@ -580,7 +582,11 @@ runJfTierCalc();
   </ul>
 </section>
 """
-    body = body.replace("</section>\n\n<script>", "</section>\n" + who + "\n<script>", 1)
+    body = body.replace(
+        "</section>\n\n<script>",
+        "</section>\n" + who + render_jotform_cost_pages(slug) + "\n<script>",
+        1,
+    )
     page = wrap_calculator_shell(body)
     for old, new in (
         ('id="shell-product">Year-1 total<', 'id="shell-product">Jotform Bronze<'),

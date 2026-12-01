@@ -3,7 +3,7 @@ import json
 import os
 import re
 
-from layout import DATA_DIR, PUBLIC_DIR, WORKBENCH_JS, render_page, render_workbench
+from layout import DATA_DIR, PUBLIC_DIR, WORKBENCH_JS, render_jotform_cost_pages, render_page, render_workbench
 
 # Pipedrive row on the Close vs HubSpot page: Premium is the current name of the
 # tier that used to be "Professional". Annual price from data/crm_pricing.json.
@@ -62,7 +62,7 @@ PAGES = [
   </ul>
 </section>
 <p class="summary-interpretation"><a href="../../pricing/jotform-pricing-tier-calculator/" data-track="internal-audit">Jotform Bronze price and limits</a> &middot; <a href="../../pricing/jotform-multi-user-vs-enterprise-year-1-cost/" data-track="internal-audit">Jotform sub-accounts and Enterprise price</a></p>
-""",
+""" + render_jotform_cost_pages("/compare/typeform-vs-jotform-response-limit-and-hipaa-cost/"),
         "js_logic": r"""
         const vol = parseInt(document.getElementById('p-slider').value, 10);
         const mode = document.getElementById('p-select').value;
