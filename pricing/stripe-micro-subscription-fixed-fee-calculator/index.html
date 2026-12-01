@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="W7-m7km1_5pZZUG38dpallcgdGss6_Vl2qo5pjVoMdA" />
+  <!-- Bing Webmaster Tools verification: paste <meta name="msvalidate.01" content="YOUR_BING_CODE" /> here or use 1-click Google Search Console import (see BING_WEBMASTER_VERIFICATION.md) -->
+  <title>Stripe fees on a $1 subscription – saasbill.io</title>
+  <meta name="description" content="On a $1 charge Stripe takes $0.33 (33%). Billed yearly at $12 the fee is $0.65 (5.4%)." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta property="og:site_name" content="SaaSBill" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Stripe fees on a $1 subscription – saasbill.io" />
+  <meta property="og:description" content="On a $1 charge Stripe takes $0.33 (33%). Billed yearly at $12 the fee is $0.65 (5.4%)." />
+  <meta property="og:url" content="https://saasbill.io/pricing/stripe-micro-subscription-fixed-fee-calculator/" />
+  <meta property="og:updated_time" content="2026-12-01T00:00:00+00:00" />
+  <meta property="article:published_time" content="2026-12-01T00:00:00+01:00" />
+  <meta property="article:modified_time" content="2026-12-01T00:00:00+00:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Stripe fees on a $1 subscription – saasbill.io" />
+  <meta name="twitter:description" content="On a $1 charge Stripe takes $0.33 (33%). Billed yearly at $12 the fee is $0.65 (5.4%)." />
+  <meta name="last-modified" content="2026-12-01T00:00:00+00:00" />
+  <meta name="dcterms.modified" content="2026-12-01T00:00:00+00:00" />
+  <meta name="dcterms.issued" content="2026-12-01" />
+  <link rel="canonical" href="https://saasbill.io/pricing/stripe-micro-subscription-fixed-fee-calculator/" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261030c" />
+  <link rel="alternate" type="text/plain" href="https://saasbill.io/llms.txt" title="SaaSBill LLMs.txt Summary" />
+  <script>
+    window.__saasbillEvents = window.__saasbillEvents || [];
+    window.trackSaaSBillEvent = function(eventName, props) {
+      var p = props || {};
+      var entry = { event: eventName, ts: Date.now() };
+      for (var k in p) {
+        if (Object.prototype.hasOwnProperty.call(p, k)) entry[k] = p[k];
+      }
+      window.__saasbillEvents.push(entry);
+    };
+    window.trackEvent = window.trackSaaSBillEvent;
+
+    window.saasbillMoney = function (n) {
+      var v = Math.round(Number(n) || 0);
+      var sign = v < 0 ? '-' : '';
+      return sign + '$' + Math.abs(v).toLocaleString('en-US');
+    };
+    window.saasbillResultLine = function (hidden, sticker) {
+      var h = Math.round(Number(hidden) || 0);
+      var s = Math.round(Number(sticker) || 0);
+      if (h <= 0) return 'Matches advertised price ($0 hidden fees).';
+      var pct = s > 0 ? Math.round((h / s) * 100) : 0;
+      return '+' + window.saasbillMoney(h) + ' (+' + pct + '%) above advertised price.';
+    };
+    window.saasbillApplyWorkbench = function (opts) {
+      opts = opts || {};
+      var sticker = Math.max(0, Math.round(Number(opts.sticker) || 0));
+      var seats = Math.max(0, Math.round(Number(opts.seats) || 0));
+      var hidden = Math.max(0, Math.round(Number(opts.hidden) || 0));
+      var total = Math.round(Number(opts.total));
+      if (!isFinite(total)) total = sticker + seats + hidden;
+      var parts = Math.max(1, sticker + seats + hidden);
+      function node(id) { return document.getElementById(id); }
+      function setText(id, value) {
+        var el = node(id);
+        if (el) el.textContent = value;
+      }
+      function setFlex(id, amount) {
+        var el = node(id);
+        if (!el) return;
+        var share = amount <= 0 ? 8 : (amount / parts) * 100;
+        el.style.flex = share + ' 1 0px';
+      }
+      setText('shell-product', opts.product || '');
+      setText('shell-big', window.saasbillMoney(total));
+      setText('shell-quote', 'True Year-1 cost');
+      setText('shell-sub', window.saasbillResultLine(hidden, sticker + seats));
+      setText('shell-amt-base', window.saasbillMoney(sticker));
+      setText('shell-amt-seats', window.saasbillMoney(seats));
+      setText('shell-amt-hidden', window.saasbillMoney(hidden));
+      setText('shell-title-base', 'Sticker Price');
+      setText('shell-title-seats', opts.seatsTitle || 'Other sticker fees');
+      setText('shell-title-hidden', 'Cost above list price');
+      setText('shell-sub-base', opts.baseLabel || 'Advertised price');
+      setText('shell-sub-seats', opts.seatsLabel || 'Included in the sticker');
+      setText('shell-sub-hidden', opts.hiddenLabel || 'Fees above the advertised price');
+      setFlex('shell-row-base', sticker);
+      setFlex('shell-row-seats', seats);
+      setFlex('shell-row-hidden', hidden);
+      var seatsRow = node('shell-row-seats');
+      if (seatsRow) seatsRow.style.display = seats <= 0 ? 'none' : '';
+      var math = node('shell-math');
+      if (math && opts.mathHtml) math.innerHTML = opts.mathHtml;
+      var best = node('shell-best');
+      if (best && opts.bestHtml) best.innerHTML = opts.bestHtml;
+      var cta = node('shell-cta');
+      if (cta && opts.ctaHref) {
+        cta.href = opts.ctaHref;
+        var label = opts.ctaLabel || 'See pricing';
+        cta.textContent = /→\s*$/.test(label) ? label : label + ' \u2192';
+        if (opts.ctaVendor) cta.setAttribute('data-vendor', opts.ctaVendor);
+      }
+      setText('shell-sticker', window.saasbillMoney(sticker + seats));
+      setText('shell-gap', hidden > 0 ? '+' + window.saasbillMoney(hidden) : '$0');
+      if (opts.product) setText('shell-sticker-note', opts.product);
+    };
+
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://saasbill.io/pricing/stripe-micro-subscription-fixed-fee-calculator/#article", "headline": "Stripe fees on a $1 subscription \u2013 saasbill.io", "description": "On a $1 charge Stripe takes $0.33 (33%). Billed yearly at $12 the fee is $0.65 (5.4%).", "datePublished": "2026-12-01", "dateModified": "2026-12-01T00:00:00+00:00", "author": {"@type": "Organization", "name": "SaaSBill Editorial", "url": "https://saasbill.io/"}, "publisher": {"@type": "Organization", "name": "SaaSBill", "url": "https://saasbill.io/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://saasbill.io/pricing/stripe-micro-subscription-fixed-fee-calculator/"}}, {"@type": "WebPage", "@id": "https://saasbill.io/pricing/stripe-micro-subscription-fixed-fee-calculator/", "url": "https://saasbill.io/pricing/stripe-micro-subscription-fixed-fee-calculator/", "name": "Stripe fees on a $1 subscription \u2013 saasbill.io", "description": "On a $1 charge Stripe takes $0.33 (33%). Billed yearly at $12 the fee is $0.65 (5.4%).", "inLanguage": "en-US", "datePublished": "2026-12-01", "dateModified": "2026-12-01T00:00:00+00:00", "lastReviewed": "2026-12-01", "reviewedBy": {"@type": "Organization", "name": "SaaSBill Editorial"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SaaSBill", "item": "https://saasbill.io/"}, {"@type": "ListItem", "position": 2, "name": "Stripe fees on a $1 subscription", "item": "https://saasbill.io/pricing/stripe-micro-subscription-fixed-fee-calculator/"}]}, {"@type": "FAQPage", "@id": "https://saasbill.io/pricing/stripe-micro-subscription-fixed-fee-calculator/#faq", "datePublished": "2026-12-01", "dateModified": "2026-12-01T00:00:00+00:00", "mainEntity": [{"@type": "Question", "name": "How much does Stripe take from a $1 a month subscription?", "dateCreated": "2026-12-01", "dateModified": "2026-12-01T00:00:00+00:00", "acceptedAnswer": {"@type": "Answer", "text": "Stripe's US pricing page lists 2.9% + $0.30 on a successful domestic card charge. Rounded to the cent, a $1 charge is $0.33, which is 33% of the charge. Accessed 1 Dec 2026.", "dateCreated": "2026-12-01", "dateModified": "2026-12-01T00:00:00+00:00"}}, {"@type": "Question", "name": "What if a $1 a month plan is billed once a year?", "dateCreated": "2026-12-01", "dateModified": "2026-12-01T00:00:00+00:00", "acceptedAnswer": {"@type": "Answer", "text": "One $12 charge uses the same 2.9% + $0.30 formula. Rounded to the cent, the fee is $0.65, which is 5.4% of $12. Accessed 1 Dec 2026.", "dateCreated": "2026-12-01", "dateModified": "2026-12-01T00:00:00+00:00"}}, {"@type": "Question", "name": "Does ACH avoid the fixed card fee on a small subscription?", "dateCreated": "2026-12-01", "dateModified": "2026-12-01T00:00:00+00:00", "acceptedAnswer": {"@type": "Answer", "text": "Stripe's US pricing page lists ACH Direct Debit at 0.8% with a $5 cap and no 30 cent fee. Whop's fee docs list ACH at 1.5% with a $5 cap. Paddle and Lemon Squeezy do not publish an ACH rate. Accessed 1 Dec 2026.", "dateCreated": "2026-12-01", "dateModified": "2026-12-01T00:00:00+00:00"}}, {"@type": "Question", "name": "Is Whop cheaper than Stripe on a $1 subscription?", "dateCreated": "2026-12-01", "dateModified": "2026-12-01T00:00:00+00:00", "acceptedAnswer": {"@type": "Answer", "text": "With the billing add-on off, a $1 card charge rounds to the same cent on Stripe and on Whop. On a yearly card charge, Whop's 2.7% + $0.30 is lower than Stripe's 2.9% + $0.30. On a US bank debit with the add-on off, Stripe's 0.8% rate is lower than Whop's 1.5% rate. The line above the table names the lower Year-1 fee for the inputs you set.", "dateCreated": "2026-12-01", "dateModified": "2026-12-01T00:00:00+00:00"}}, {"@type": "Question", "name": "Does Paddle publish a lower fee under $10?", "dateCreated": "2026-12-01", "dateModified": "2026-12-01T00:00:00+00:00", "acceptedAnswer": {"@type": "Answer", "text": "Paddle's pricing page lists 5% + $0.50 per checkout transaction and says to contact them for bespoke pricing on a product under $10. That bespoke rate is not published, so this calculator uses 5% + $0.50. Accessed 1 Dec 2026.", "dateCreated": "2026-12-01", "dateModified": "2026-12-01T00:00:00+00:00"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand-wrap">
+        <a href="../../index.html" class="brand">SaaSBill<span>.io</span></a>
+        <span class="brand-tagline">Year-1 software cost &amp; contract calculators</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../../index.html#all-calculators">Audits &amp; Guides</a>
+        <a href="../../ai-act/">AI Act</a>
+        <a href="../../index.html#methodology">Methodology</a>
+        <span class="byline-bar">Updated <time datetime="2026-12-01" itemprop="dateModified">Dec 01, 2026</time></span>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <article itemscope itemtype="https://schema.org/TechArticle">
+      <meta itemprop="datePublished" content="2026-12-01" />
+      <meta itemprop="dateModified" content="2026-12-01T00:00:00+00:00" />
+      
+<section class="hero editorial-hero editorial-hero-wrap">
+  <h1>Stripe fees on a $1 subscription</h1>
+  <p class="lead">On a $1 charge, Stripe's 2.9% + $0.30 takes $0.33 (33%). Billed yearly at $12, it is $0.65 (5.4%).</p>
+  <p class="src-cluster"><a class="src-link" href="https://stripe.com/pricing" target="_blank" rel="noopener">Stripe pricing</a> <span class="src-date">Accessed 1 Dec 2026.</span> <a class="src-link" href="https://stripe.com/billing/pricing" target="_blank" rel="noopener">Stripe Billing pricing</a> <span class="src-date">Accessed 1 Dec 2026.</span> <a class="src-link" href="https://www.paddle.com/pricing" target="_blank" rel="noopener">Paddle pricing</a> <span class="src-date">Accessed 1 Dec 2026.</span> <a class="src-link" href="https://www.lemonsqueezy.com/pricing" target="_blank" rel="noopener">Lemon Squeezy pricing</a> <span class="src-date">Accessed 1 Dec 2026.</span> <a class="src-link" href="https://docs.lemonsqueezy.com/help/getting-started/fees" target="_blank" rel="noopener">Lemon Squeezy fees</a> <span class="src-date">Accessed 1 Dec 2026.</span> <a class="src-link" href="https://docs.whop.com/fees" target="_blank" rel="noopener">Whop fees</a> <span class="src-date">Accessed 1 Dec 2026.</span></p>
+  <p class="summary-caveat">whop.com/pricing did not show a rate card on 1 Dec 2026. Whop rates are not verified on that URL. They are taken from the fee docs above.</p>
+  <div class="cta-stack">
+    <a class="btn-cta" href="/go/whop" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="whop-payments" data-cta-location="hero">See Whop pricing &rarr;</a>
+  </div>
+  <p class="summary-caveat">To check the current rate on the vendor page.</p>
+  <p class="summary-caveat"><a class="footer-disclosure" href="../../index.html#methodology">Some links are affiliate links. They never change the math.</a></p>
+</section>
+
+<div class="unified-inspector-tray">
+<section class="calc-box editorial-workbench" aria-label="True cost calculator">
+  <div class="workbench-grid">
+    <div class="wb-col-controls">
+      <div class="wb-col-title">Your subscription</div>
+      <div class="wb-controls-stack">
+        
+        <div class="wb-control-item">
+          <label class="wb-control-label" for="micro-price">Price per month <span class="val-pill" id="micro-price-val">$1.00</span></label>
+          <div class="wb-slider-row">
+            <input type="range" id="micro-price" min="1" max="50" step="1" value="1" aria-label="Price per month" data-track="calculator-control" data-control="price" />
+          </div>
+        </div>
+        <div class="wb-control-item">
+          <label class="wb-control-label" for="micro-interval">Billing interval</label>
+          <select id="micro-interval" class="wb-tool-select" data-track="calculator-control" data-control="interval">
+            <option value="monthly" selected>Monthly</option>
+            <option value="quarterly">Quarterly</option>
+            <option value="yearly">Yearly</option>
+          </select>
+        </div>
+        <div class="wb-control-item">
+          <label class="wb-control-label" for="micro-subs">Subscribers <span class="val-pill" id="micro-subs-val">1</span></label>
+          <div class="wb-slider-row">
+            <input type="range" id="micro-subs" min="1" max="500" step="1" value="1" aria-label="Number of subscribers" data-track="calculator-control" data-control="subscribers" />
+          </div>
+        </div>
+        <div class="wb-control-item">
+          <label class="wb-control-label" for="micro-method">Payment method</label>
+          <select id="micro-method" class="wb-tool-select" data-track="calculator-control" data-control="method">
+            <option value="card" selected>Card (US domestic)</option>
+            <option value="ach">ACH Direct Debit (US)</option>
+          </select>
+        </div>
+        <div class="wb-control-item">
+          <label class="wb-control-label" for="micro-billing">Subscription billing add-on</label>
+          <select id="micro-billing" class="wb-tool-select" data-track="calculator-control" data-control="billing">
+            <option value="off" selected>Off</option>
+            <option value="on">On</option>
+          </select>
+          <p class="wb-budget-subnote">On adds Stripe Billing at 0.7% and Whop Billing at 0.5%. Paddle and Lemon Squeezy already include billing in the list rate.</p>
+        </div>
+        <div class="wb-control-item">
+          <label class="wb-control-label" for="micro-disputes">Card disputes this year, optional <span class="val-pill" id="micro-disputes-val">0</span></label>
+          <div class="wb-slider-row">
+            <input type="range" id="micro-disputes" min="0" max="20" step="1" value="0" aria-label="Card disputes this year" data-track="calculator-control" data-control="disputes" />
+          </div>
+          <p class="wb-budget-subnote">Adds the published $15 card dispute fee on Stripe and on Whop. The same count is used for both. Paddle's list price includes chargebacks. Lemon Squeezy's per-dispute fee is not verified.</p>
+        </div>
+
+      </div>
+    </div>
+    <div class="wb-col-chart">
+      <div class="wb-col-title">Stripe fee</div>
+      <div class="wb-vbar-container" aria-live="polite">
+        <div class="wb-vbar-row" id="shell-row-base" style="flex: 40 1 0px;">
+          <div class="wb-vbar-block block-base"><span class="wb-block-amount" id="shell-amt-base">$0.33</span></div>
+          <div class="wb-callout-item"><div class="wb-leader-line"></div><div class="wb-callout-text"><strong id="shell-title-base">Fee per charge</strong><span id="shell-sub-base">Stripe</span></div></div>
+        </div>
+        <div class="wb-vbar-row" id="shell-row-seats" style="display:none;">
+          <div class="wb-vbar-block block-seats"><span class="wb-block-amount" id="shell-amt-seats">$0</span></div>
+          <div class="wb-callout-item"><div class="wb-leader-line"></div><div class="wb-callout-text"><strong id="shell-title-seats">Other sticker fees</strong><span id="shell-sub-seats">Included in the sticker</span></div></div>
+        </div>
+        <div class="wb-vbar-row" id="shell-row-hidden" style="flex: 52 1 0px;">
+          <div class="wb-vbar-block block-hidden"><span class="wb-block-amount" id="shell-amt-hidden">$3.96</span></div>
+          <div class="wb-callout-item"><div class="wb-leader-line"></div><div class="wb-callout-text"><strong id="shell-title-hidden">Year-1 fees</strong><span id="shell-sub-hidden">Stripe</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="wb-result-col" id="shell-result">
+      <div class="wb-selected-product" id="shell-product">Stripe fee per charge</div>
+      <div class="wb-big-total"><span id="shell-big">$0.33</span> <span class="wb-per-year">per charge</span></div>
+      <details class="math-drawer" id="shell-calc">
+        <summary>Show calculation</summary>
+        <div class="math-drawer-body" id="shell-math">Charge $1.00 (12 charges a year per subscriber). Revenue $12.00. Stripe 2.9% + $0.30: $0.33 per charge. Year-1 fees $3.96. Paddle 5% + $0.50: $0.55 per charge. Year-1 fees $6.60. Lemon Squeezy 5% + $0.50 + 0.5% subscription: $0.56 per charge. Year-1 fees $6.72. Whop 2.7% + $0.30: $0.33 per charge. Year-1 fees $3.96.</div>
+      </details>
+      <p class="wb-budget-quote" id="shell-quote">True Year-1 cost</p>
+      <p class="wb-budget-subnote" id="shell-sub">Year-1 fees $3.96. Net $8.04.</p>
+      <div class="wb-best-option" id="shell-best">Lowest Year-1 fees: Stripe and Whop at $3.96.</div>
+      <div class="cta-stack">
+        <a id="shell-cta" class="btn-cta wb-primary-cta" href="/go/whop" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="whop-payments" data-cta-location="workbench">See Whop pricing &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<section class="verdict-section" aria-label="Sticker price and hidden cost gap">
+  <div class="summary-strip" id="shell-summary">
+    <div class="summary-card result-card">
+      <div class="summary-label">Year-1 revenue</div>
+      <div class="summary-metric" id="shell-sticker">$12.00</div>
+      <div class="summary-scenario" id="shell-sticker-note">1 subscriber</div>
+    </div>
+    <div class="summary-card result-card card-hidden">
+      <div class="summary-label">Year-1 fees</div>
+      <div class="summary-metric" id="shell-gap">$3.96</div>
+      <div class="summary-scenario">Stripe</div>
+    </div>
+  </div>
+</section>
+
+<p class="summary-interpretation" id="micro-lowest">Lowest Year-1 fees: Stripe and Whop at $3.96.</p>
+<p class="summary-caveat" id="micro-under-ten">This charge is under $10. Paddle's pricing page says to ask for bespoke pricing, and that rate is not published. Lemon Squeezy's fee docs say to ask about custom pricing for products under $10. Both rows use the published list rate.</p>
+<div class="table-wrap editorial-gap-table mobile-cards">
+  <table>
+    <caption>Fee per charge, share of that charge, Year-1 fees, and net revenue. One subscriber, billing add-on off, no disputes.</caption>
+    <thead>
+      <tr>
+        <th>Provider</th>
+        <th>Fee per charge</th>
+        <th>Share of revenue</th>
+        <th>Year-1 fees</th>
+        <th>Net revenue</th>
+      </tr>
+    </thead>
+    <tbody id="micro-tbody"><tr><td data-label="Provider">Stripe <span class="summary-caveat">2.9% + $0.30</span></td><td data-label="Fee per charge">$0.33</td><td data-label="Share of revenue">33%</td><td data-label="Year-1 fees">$3.96</td><td data-label="Net revenue">$8.04</td></tr><tr><td data-label="Provider">Paddle <span class="summary-caveat">5% + $0.50</span></td><td data-label="Fee per charge">$0.55</td><td data-label="Share of revenue">55%</td><td data-label="Year-1 fees">$6.60</td><td data-label="Net revenue">$5.40</td></tr><tr><td data-label="Provider">Lemon Squeezy <span class="summary-caveat">5% + $0.50 + 0.5% subscription</span></td><td data-label="Fee per charge">$0.56</td><td data-label="Share of revenue">56%</td><td data-label="Year-1 fees">$6.72</td><td data-label="Net revenue">$5.28</td></tr><tr><td data-label="Provider">Whop <span class="summary-caveat">2.7% + $0.30</span></td><td data-label="Fee per charge">$0.33</td><td data-label="Share of revenue">33%</td><td data-label="Year-1 fees">$3.96</td><td data-label="Net revenue">$8.04</td></tr></tbody>
+  </table>
+</div>
+<p class="summary-caveat">US list prices for a domestic card or a US bank debit. Stripe adds 1.5% for international cards. Lemon Squeezy adds 1.5% outside the US and 1.5% for PayPal. Those adders are not in the table. Paddle and Lemon Squeezy include tax handling in the list rate. Stripe's card rate does not include Stripe Tax. Whop tax add-ons are off.</p>
+<section id="micro-cut">
+  <h2>How to cut the fixed fee</h2>
+  <ul class="key-list">
+    <li><strong>Yearly billing.</strong> A $5 plan on a Stripe card is $0.45 a charge, $5.40 over the year (9% of each charge). One $60 charge is $2.04 (3.4%).</li>
+    <li><strong>ACH.</strong> That $5 plan on Stripe ACH is $0.04 a debit (0.8%), $0.48 over the year. Whop's ACH fee on the same $5 debit is $0.08.</li>
+    <li><strong>A higher price.</strong> A $10 Stripe card charge is $0.59 (5.9%). The fixed part of the card fee is a smaller share than on the $5 charge.</li>
+    <li><strong>Bundling.</strong> Two $5 Stripe card charges are $0.90. One $10 charge is $0.59.</li>
+  </ul>
+</section>
+<section>
+  <h2>Who should pick which</h2>
+  <ul class="key-list">
+    <li>You can take a US bank debit and the billing add-on is off: Stripe's ACH rate is lower than Whop's on every price in this calculator. Turn the add-on on and a large yearly debit can make Whop lower. Paddle and Lemon Squeezy do not publish an ACH rate, so those rows say unknown.</li>
+    <li>You bill a card once a year and the billing add-on is off: Whop's 2.7% + $0.30 is lower than Stripe's 2.9% + $0.30. The line above the table names the lower Year-1 fee, including when Stripe is lower.</li>
+    <li>You want tax handling and chargebacks inside one list rate: Paddle, or Lemon Squeezy. On a small card charge those list rates are higher than Stripe. Paddle's price under $10 is not published.</li>
+  </ul>
+</section>
+<p class="summary-interpretation"><a href="../../faq/stripe-vs-paddle-true-cost/" data-track="internal-audit">Stripe vs Paddle vs Whop</a> &middot; <a href="../../compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/" data-track="internal-audit">Gumroad vs Whop vs Lemon Squeezy</a> &middot; <a href="../stripe-billing-0-7-percent-recurring-tax-calculator/" data-track="internal-audit">Stripe Billing 0.7% calculator</a></p>
+<script>
+
+function microMoneyFromCents(cents) {
+  var n = Math.round(Number(cents));
+  var sign = n < 0 ? "-" : "";
+  var abs = Math.abs(n);
+  if (abs === 0) return "$0";
+  var dollars = Math.floor(abs / 100);
+  var rem = abs % 100;
+  var body = String(dollars);
+  var i = body.length - 3;
+  while (i > 0) {
+    body = body.slice(0, i) + "," + body.slice(i);
+    i -= 3;
+  }
+  var frac = rem < 10 ? "0" + rem : String(rem);
+  return sign + "$" + body + "." + frac;
+}
+
+function microPercent(feeCents, amountCents) {
+  if (!amountCents) return "unknown";
+  var tenths = Math.round(feeCents / amountCents * 1000);
+  var whole = Math.floor(tenths / 10);
+  var frac = tenths % 10;
+  if (frac === 0) return String(whole) + "%";
+  return String(whole) + "." + String(frac) + "%";
+}
+
+function calcMicroSubscription(input) {
+  var price = Number(input.price);
+  var interval = input.interval || "monthly";
+  var subscribers = Math.round(Number(input.subscribers) || 1);
+  var method = input.method === "ach" ? "ach" : "card";
+  var billingOn = !!input.billingOn;
+  var disputes = Math.max(0, Math.round(Number(input.disputes) || 0));
+  var months = interval === "yearly" ? 12 : (interval === "quarterly" ? 3 : 1);
+  var chargesPerYear = 12 / months;
+  var amountCents = Math.round(price * months * 100);
+  var revenueCents = Math.round(price * 12 * subscribers * 100);
+
+  function feeCents(percent, fixedCents, capCents, billPercent) {
+    var pay = Math.round(amountCents * percent + fixedCents);
+    if (typeof capCents === "number" && pay > capCents) pay = capCents;
+    var bill = billPercent ? Math.round(amountCents * billPercent) : 0;
+    return pay + bill;
+  }
+
+  function makeRow(spec) {
+    var processingKnown = method === "card" || !!spec.ach;
+    var per = 0;
+    var rate = method === "ach" ? spec.achRate : spec.cardRate;
+    if (processingKnown && method === "ach") {
+      per = feeCents(spec.achPercent, 0, spec.achCapCents, billingOn ? spec.bill : 0);
+    } else if (processingKnown) {
+      per = feeCents(spec.cardPercent, spec.cardFixedCents, spec.cardCapCents, billingOn ? spec.bill : 0);
+    }
+    var disputeKnown = true;
+    var disputeAdd = 0;
+    if (disputes > 0 && spec.dispute === "unpublished") disputeKnown = false;
+    if (disputes > 0 && spec.dispute === "fee") disputeAdd = disputes * spec.disputeCents;
+    var yearKnown = processingKnown && disputeKnown;
+    var year = yearKnown ? per * chargesPerYear * subscribers + disputeAdd : 0;
+    return {
+      id: spec.id,
+      name: spec.name,
+      rate: rate,
+      billLabel: spec.billLabel || "",
+      processingKnown: processingKnown,
+      perChargeCents: processingKnown ? per : 0,
+      yearKnown: yearKnown,
+      yearCents: year,
+      dispute: spec.dispute
+    };
+  }
+
+  return {
+    price: price,
+    interval: interval,
+    subscribers: subscribers,
+    method: method,
+    billingOn: billingOn,
+    disputes: disputes,
+    months: months,
+    chargesPerYear: chargesPerYear,
+    amountCents: amountCents,
+    revenueCents: revenueCents,
+    rows: [
+      makeRow({
+        id: "stripe", name: "Stripe",
+        cardPercent: 0.029, cardFixedCents: 30, cardRate: "2.9% + $0.30",
+        ach: true, achPercent: 0.008, achCapCents: 500, achRate: "0.8%, cap $5",
+        bill: 0.007, billLabel: "0.7%", dispute: "fee", disputeCents: 1500
+      }),
+      makeRow({
+        id: "paddle", name: "Paddle",
+        cardPercent: 0.05, cardFixedCents: 50, cardRate: "5% + $0.50",
+        ach: false, achRate: "No ACH rate published",
+        bill: 0, billLabel: "", dispute: "included"
+      }),
+      makeRow({
+        id: "lemonsqueezy", name: "Lemon Squeezy",
+        cardPercent: 0.055, cardFixedCents: 50, cardRate: "5% + $0.50 + 0.5% subscription",
+        ach: false, achRate: "No ACH rate published",
+        bill: 0, billLabel: "", dispute: "unpublished"
+      }),
+      makeRow({
+        id: "whop", name: "Whop",
+        cardPercent: 0.027, cardFixedCents: 30, cardRate: "2.7% + $0.30",
+        ach: true, achPercent: 0.015, achCapCents: 500, achRate: "1.5%, cap $5",
+        bill: 0.005, billLabel: "0.5%", dispute: "fee", disputeCents: 1500
+      })
+    ]
+  };
+}
+
+function microLowestSentence(result) {
+  var known = [];
+  var i;
+  for (i = 0; i < result.rows.length; i++) {
+    if (result.rows[i].yearKnown) known.push(result.rows[i]);
+  }
+  if (!known.length) return "Lowest Year-1 fees: unknown.";
+  var min = known[0].yearCents;
+  for (i = 1; i < known.length; i++) {
+    if (known[i].yearCents < min) min = known[i].yearCents;
+  }
+  var names = [];
+  for (i = 0; i < known.length; i++) {
+    if (known[i].yearCents === min) names.push(known[i].name);
+  }
+  var label = names.length === 1 ? names[0] : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  return "Lowest Year-1 fees: " + label + " at " + microMoneyFromCents(min) + ".";
+}
+
+function microTableHtml(input) {
+  var result = calcMicroSubscription(input);
+  var html = "";
+  var i;
+  for (i = 0; i < result.rows.length; i++) {
+    var row = result.rows[i];
+    var rate = row.rate;
+    if (result.billingOn && row.billLabel && row.processingKnown) rate = rate + " + " + row.billLabel + " billing";
+    var per = row.processingKnown ? microMoneyFromCents(row.perChargeCents) : "unknown";
+    var pct = row.processingKnown ? microPercent(row.perChargeCents, result.amountCents) : "unknown";
+    var year = row.yearKnown ? microMoneyFromCents(row.yearCents) : "unknown";
+    var net = row.yearKnown ? microMoneyFromCents(result.revenueCents - row.yearCents) : "unknown";
+    html += "<tr><td data-label=\"Provider\">" + row.name + " <span class=\"summary-caveat\">" + rate + "</span></td>";
+    html += "<td data-label=\"Fee per charge\">" + per + "</td>";
+    html += "<td data-label=\"Share of revenue\">" + pct + "</td>";
+    html += "<td data-label=\"Year-1 fees\">" + year + "</td>";
+    html += "<td data-label=\"Net revenue\">" + net + "</td></tr>";
+  }
+  return html;
+}
+
+function microMathText(result) {
+  var lines = [];
+  var i;
+  lines.push("Charge " + microMoneyFromCents(result.amountCents) + " (" + String(result.chargesPerYear) + " charges a year per subscriber). Revenue " + microMoneyFromCents(result.revenueCents) + ".");
+  for (i = 0; i < result.rows.length; i++) {
+    var row = result.rows[i];
+    if (!row.processingKnown) {
+      lines.push(row.name + ": ACH rate not published.");
+      continue;
+    }
+    var bit = row.name + " " + row.rate + ": " + microMoneyFromCents(row.perChargeCents) + " per charge";
+    if (result.billingOn && row.billLabel) bit += " including " + row.billLabel + " billing";
+    if (result.disputes > 0 && row.dispute === "fee") bit += " plus " + String(result.disputes) + " times the $15 dispute fee";
+    if (result.disputes > 0 && row.dispute === "included") bit += ". Chargebacks are included in the list rate";
+    if (result.disputes > 0 && row.dispute === "unpublished") bit += ". Dispute fee not verified";
+    if (row.yearKnown) bit += ". Year-1 fees " + microMoneyFromCents(row.yearCents);
+    lines.push(bit + ".");
+  }
+  return lines.join(" ");
+}
+
+function microShell(input) {
+  var result = calcMicroSubscription(input);
+  var stripe = result.rows[0];
+  var yearKnown = stripe.yearKnown;
+  return {
+    big: stripe.processingKnown ? microMoneyFromCents(stripe.perChargeCents) : "unknown",
+    sub: yearKnown ? ("Year-1 fees " + microMoneyFromCents(stripe.yearCents) + ". Net " + microMoneyFromCents(result.revenueCents - stripe.yearCents) + ".") : "Year-1 fees unknown.",
+    best: microLowestSentence(result),
+    sticker: microMoneyFromCents(result.revenueCents),
+    gap: yearKnown ? microMoneyFromCents(stripe.yearCents) : "unknown",
+    base: stripe.processingKnown ? microMoneyFromCents(stripe.perChargeCents) : "unknown",
+    hidden: yearKnown ? microMoneyFromCents(stripe.yearCents) : "unknown",
+    math: microMathText(result),
+    table: microTableHtml(input),
+    lowest: microLowestSentence(result)
+  };
+}
+
+function microBuildPayload() {
+  var card = { subscribers: 1, method: "card", billingOn: false, disputes: 0 };
+  function pack(input) {
+    var result = calcMicroSubscription(input);
+    var stripe = result.rows[0];
+    var whop = result.rows[3];
+    return {
+      per: microMoneyFromCents(stripe.perChargeCents),
+      pct: microPercent(stripe.perChargeCents, result.amountCents),
+      year: microMoneyFromCents(stripe.yearCents),
+      net: microMoneyFromCents(result.revenueCents - stripe.yearCents),
+      whopPer: microMoneyFromCents(whop.perChargeCents),
+      whopYear: microMoneyFromCents(whop.yearCents),
+      shell: microShell(input)
+    };
+  }
+  return {
+    monthly: pack({ price: 1, interval: "monthly", subscribers: 1, method: "card", billingOn: false, disputes: 0 }),
+    yearly: pack({ price: 1, interval: "yearly", subscribers: 1, method: "card", billingOn: false, disputes: 0 }),
+    fiveMonthly: pack({ price: 5, interval: "monthly", subscribers: 1, method: "card", billingOn: false, disputes: 0 }),
+    fiveYearly: pack({ price: 5, interval: "yearly", subscribers: 1, method: "card", billingOn: false, disputes: 0 }),
+    fiveAch: pack({ price: 5, interval: "monthly", subscribers: 1, method: "ach", billingOn: false, disputes: 0 }),
+    ten: pack({ price: 10, interval: "monthly", subscribers: 1, method: "card", billingOn: false, disputes: 0 }),
+    bundleTwo: microMoneyFromCents(calcMicroSubscription({ price: 5, interval: "monthly", subscribers: 1, method: "card", billingOn: false, disputes: 0 }).rows[0].perChargeCents * 2)
+  };
+}
+
+
+function renderMicroPage() {
+  var input = {
+    price: Number(document.getElementById("micro-price").value),
+    interval: document.getElementById("micro-interval").value,
+    subscribers: Number(document.getElementById("micro-subs").value),
+    method: document.getElementById("micro-method").value,
+    billingOn: document.getElementById("micro-billing").value === "on",
+    disputes: Number(document.getElementById("micro-disputes").value)
+  };
+  document.getElementById("micro-price-val").textContent = microMoneyFromCents(Math.round(input.price * 100));
+  document.getElementById("micro-subs-val").textContent = String(input.subscribers);
+  document.getElementById("micro-disputes-val").textContent = String(input.disputes);
+  var shell = microShell(input);
+  var result = calcMicroSubscription(input);
+  document.getElementById("micro-tbody").innerHTML = shell.table;
+  document.getElementById("micro-lowest").textContent = shell.lowest;
+  var under = document.getElementById("micro-under-ten");
+  if (under) under.hidden = result.amountCents >= 1000;
+  document.getElementById("shell-product").textContent = "Stripe fee per charge";
+  document.getElementById("shell-big").textContent = shell.big;
+  document.getElementById("shell-sub").textContent = shell.sub;
+  document.getElementById("shell-best").textContent = shell.best;
+  document.getElementById("shell-sticker").textContent = shell.sticker;
+  document.getElementById("shell-sticker-note").textContent = String(input.subscribers) + (input.subscribers === 1 ? " subscriber" : " subscribers");
+  document.getElementById("shell-gap").textContent = shell.gap;
+  document.getElementById("shell-amt-base").textContent = shell.base;
+  document.getElementById("shell-title-base").textContent = "Fee per charge";
+  document.getElementById("shell-sub-base").textContent = "Stripe";
+  document.getElementById("shell-amt-hidden").textContent = shell.hidden;
+  document.getElementById("shell-title-hidden").textContent = "Year-1 fees";
+  document.getElementById("shell-sub-hidden").textContent = "Stripe";
+  document.getElementById("shell-math").textContent = shell.math;
+  var seats = document.getElementById("shell-row-seats");
+  if (seats) seats.style.display = "none";
+  if (typeof window.trackSaaSBillEvent === "function") {
+    window.trackSaaSBillEvent("result_rendered", { page: "/pricing/stripe-micro-subscription-fixed-fee-calculator/" });
+  }
+}
+["micro-price", "micro-interval", "micro-subs", "micro-method", "micro-billing", "micro-disputes"].forEach(function (id) {
+  var el = document.getElementById(id);
+  el.addEventListener("input", renderMicroPage);
+  el.addEventListener("change", renderMicroPage);
+});
+renderMicroPage();
+
+</script>
+
+      
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Common questions</h2>
+          <div class="faq-list">
+            
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+              <h3 itemprop="name">How much does Stripe take from a $1 a month subscription?</h3>
+              <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                <p itemprop="text">Stripe's US pricing page lists 2.9% + $0.30 on a successful domestic card charge. Rounded to the cent, a $1 charge is $0.33, which is 33% of the charge. Accessed 1 Dec 2026.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+              <h3 itemprop="name">What if a $1 a month plan is billed once a year?</h3>
+              <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                <p itemprop="text">One $12 charge uses the same 2.9% + $0.30 formula. Rounded to the cent, the fee is $0.65, which is 5.4% of $12. Accessed 1 Dec 2026.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+              <h3 itemprop="name">Does ACH avoid the fixed card fee on a small subscription?</h3>
+              <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                <p itemprop="text">Stripe's US pricing page lists ACH Direct Debit at 0.8% with a $5 cap and no 30 cent fee. Whop's fee docs list ACH at 1.5% with a $5 cap. Paddle and Lemon Squeezy do not publish an ACH rate. Accessed 1 Dec 2026.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+              <h3 itemprop="name">Is Whop cheaper than Stripe on a $1 subscription?</h3>
+              <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                <p itemprop="text">With the billing add-on off, a $1 card charge rounds to the same cent on Stripe and on Whop. On a yearly card charge, Whop's 2.7% + $0.30 is lower than Stripe's 2.9% + $0.30. On a US bank debit with the add-on off, Stripe's 0.8% rate is lower than Whop's 1.5% rate. The line above the table names the lower Year-1 fee for the inputs you set.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+              <h3 itemprop="name">Does Paddle publish a lower fee under $10?</h3>
+              <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                <p itemprop="text">Paddle's pricing page lists 5% + $0.50 per checkout transaction and says to contact them for bespoke pricing on a product under $10. That bespoke rate is not published, so this calculator uses 5% + $0.50. Accessed 1 Dec 2026.</p>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+      
+    <section aria-labelledby="related-calculators-heading" style="margin-top:36px; padding-top:24px; border-top:1px solid var(--border);">
+      <h2 id="related-calculators-heading" style="font-size:1.2rem; margin-top:0;">Related calculators</h2>
+      <div class="related-calc-grid">
+        
+        <div class="card" style="padding:14px 16px;">
+          <h3 style="margin:0 0 6px; font-size:0.98rem;"><a href="../../faq/stripe-vs-paddle-true-cost/" data-track="internal-audit">Stripe vs. Paddle vs. Whop True Cost &amp; Chargeback Calculator &rarr;</a></h3>
+          <p style="margin:0; font-size:0.84rem; color:var(--muted);">Processing, billing, tax, and dispute cost side by side.</p>
+        </div>
+        <div class="card" style="padding:14px 16px;">
+          <h3 style="margin:0 0 6px; font-size:0.98rem;"><a href="../../compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/" data-track="internal-audit">Gumroad vs. Whop vs. Lemon Squeezy Take-Rate &amp; Chargeback Calculator &rarr;</a></h3>
+          <p style="margin:0; font-size:0.84rem; color:var(--muted);">10%, 2.7%, and 5% take rates plus dispute fees.</p>
+        </div>
+        <div class="card" style="padding:14px 16px;">
+          <h3 style="margin:0 0 6px; font-size:0.98rem;"><a href="../../pricing/stripe-billing-0-7-percent-recurring-tax-calculator/" data-track="internal-audit">Stripe Billing 0.7% Fee, Tax &amp; Chargeback Calculator &rarr;</a></h3>
+          <p style="margin:0; font-size:0.84rem; color:var(--muted);">Recurring revenue tax, Stripe Tax, and subscription chargebacks versus Whop and Paddle.</p>
+        </div>
+      </div>
+      <details class="footer-directory-details">
+        <summary>Browse all calculators and guides</summary>
+        <div class="footer-directory-links">
+          <a href="../../index.html#site-directory" data-track="internal-audit">Every calculator and guide &rarr;</a><a href="../../" data-track="internal-audit">Year-1 SaaS True-Cost Directory &rarr;</a><a href="../../pricing/hubspot-true-cost-and-onboarding-fees/" data-track="internal-audit">HubSpot True Cost &amp; Onboarding &rarr;</a><a href="../../compare/close-crm-vs-hubspot-sales-hub-5-to-20-reps/" data-track="internal-audit">Close CRM vs. HubSpot Sales Hub &rarr;</a><a href="../../compare/close-vs-pipedrive-year-1-cost-calculator/" data-track="internal-audit">Close vs. Pipedrive Year-1 Cost (Calling Included) &rarr;</a><a href="../../compare/pipedrive-vs-salesforce-starter-and-pro-suite-cost/" data-track="internal-audit">Pipedrive vs Salesforce Year-1 cost &rarr;</a><a href="../../pricing/pipedrive-true-year-1-cost-calculator/" data-track="internal-audit">Pipedrive True Year-1 Cost &rarr;</a><a href="../../compare/pipedrive-vs-hubspot-sales-hub-year-1-cost/" data-track="internal-audit">Pipedrive vs. HubSpot Sales Hub Year-1 Cost &rarr;</a><a href="../../pricing/gong-io-platform-fee-and-seat-minimum-calculator/" data-track="internal-audit">Gong.io $5,000 Platform Fee &amp; Seat Calculator &rarr;</a><a href="../../compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/" data-track="internal-audit">monday CRM 3/5/10-Seat Bucket Calculator &rarr;</a><a href="../../intercom-fin-cost-calculator/" data-track="internal-audit">Intercom Fin AI Cost Calculator &rarr;</a><a href="../../intercom-vs-freshdesk-cost-comparison/" data-track="internal-audit">Intercom vs. Freshdesk Cost Comparison &rarr;</a><a href="../../exit/intercom-to-freshdesk-ticket-and-help-center-migration/" data-track="internal-audit">Intercom to Freshdesk migration Year-1 &rarr;</a><a href="../../intercom-vs-zendesk-cost-comparison/" data-track="internal-audit">Intercom vs. Zendesk Cost Comparison &rarr;</a><a href="../../pricing/intercom-fin-ai-resolution-cost-calculator/" data-track="internal-audit">Intercom Fin cost per AI resolution &rarr;</a><a href="../../zendesk-ai-cost-calculator/" data-track="internal-audit">Zendesk AI Cost Calculator &rarr;</a><a href="../../zendesk-vs-freshdesk-cost-comparison/" data-track="internal-audit">Zendesk vs. Freshdesk Cost Comparison &rarr;</a><a href="../../hubspot-onboarding-fee-calculator/" data-track="internal-audit">HubSpot Onboarding Fee Calculator &rarr;</a><a href="../../pricing/zendesk-ai-resolution-and-automated-outcome-cost/" data-track="internal-audit">Zendesk automated resolution cost &rarr;</a><a href="../../pricing/stripe-billing-0-7-percent-recurring-tax-calculator/" data-track="internal-audit">Stripe Billing 0.7% Fee, Tax &amp; Chargeback Calculator &rarr;</a><a href="../../pricing/stripe-micro-subscription-fixed-fee-calculator/" data-track="internal-audit">Stripe fees on a $1 subscription &rarr;</a><a href="../../compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/" data-track="internal-audit">Gumroad vs. Whop vs. Lemon Squeezy Take-Rate &amp; Chargeback Calculator &rarr;</a><a href="../../exit/stripe-shopify-paddle-frozen-funds-alternatives/" data-track="internal-audit">Stripe, Shopify &amp; Paddle Frozen Funds &amp; Reserve Calculator &rarr;</a><a href="../../chargeback-fee-and-recovery-calculator/" data-track="internal-audit">Stripe, Shopify &amp; Paddle Chargeback Cost Calculator &rarr;</a><a href="../../exit/paypal-180-day-permanent-limitation-fund-recovery/" data-track="internal-audit">PayPal 180-Day Hold &amp; Reserve Cost Calculator &rarr;</a><a href="../../exit/shopify-payments-chargeback-threshold-and-reserve-appeal/" data-track="internal-audit">Shopify Payments Reserve &amp; Dispute Threshold Calculator &rarr;</a><a href="../../pricing/stripe-radar-and-dispute-fee-calculator-2026/" data-track="internal-audit">Stripe dispute and Radar cost &rarr;</a><a href="../../exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/" data-track="internal-audit">ZoomInfo 60-Day Auto-Renewal Notice &rarr;</a><a href="../../pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/" data-track="internal-audit">Apollo vs ZoomInfo vs Sales Navigator &rarr;</a><a href="../../compare/typeform-vs-jotform-response-limit-and-hipaa-cost/" data-track="internal-audit">Typeform vs. Jotform Response &amp; HIPAA Calculator &rarr;</a><a href="../../guides/jotform-wix-app-setup-and-pricing-guide/" data-track="internal-audit">Jotform Wix App Setup &amp; Pricing Guide &rarr;</a><a href="../../pricing/jotform-pricing-tier-calculator/" data-track="internal-audit">Jotform 2026 Pricing Tier Calculator &rarr;</a><a href="../../pricing/docusign-envelope-allowance-and-api-overage-calculator/" data-track="internal-audit">DocuSign 100-Envelope Cap &amp; Overage Calculator &rarr;</a><a href="../../pricing/pandadoc-vs-docusign-vs-jotform-sign-year-1-cost/" data-track="internal-audit">PandaDoc vs DocuSign vs Jotform Sign &rarr;</a><a href="../../pricing/jotform-multi-user-vs-enterprise-year-1-cost/" data-track="internal-audit">Jotform team Year-1 cost &rarr;</a><a href="../../compliance/hipaa-baa-and-soc2-pricing-tiers/" data-track="internal-audit">HIPAA BAA &amp; SOC 2 Pricing Tiers &rarr;</a><a href="../../compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/" data-track="internal-audit">Google Workspace vs. Microsoft 365 HIPAA BAA &rarr;</a><a href="../../compliance/okta-vs-workos-vs-1password-sso-tax-calculator/" data-track="internal-audit">SSO tax calculator &rarr;</a><a href="../../compliance/vanta-vs-drata-vs-comp-ai-soc2-negotiation-benchmarks/" data-track="internal-audit">SOC 2 cost calculator &rarr;</a><a href="../../compare/deel-vs-rippling-eor-hidden-fx-and-offboarding-fees/" data-track="internal-audit">Deel vs Rippling EOR cost &rarr;</a><a href="../../compliance/ai-voice-and-transcription-hipaa-baa-matrix-2026/" data-track="internal-audit">AI voice HIPAA BAA matrix &rarr;</a><a href="../../faq/does-hubspot-charge-onboarding-fees-2026/" data-track="internal-audit">Does HubSpot Charge Onboarding Fees in 2026? &rarr;</a><a href="../../faq/intercom-fin-ai-cost-calculator/" data-track="internal-audit">How much does Intercom Fin cost per resolution? &rarr;</a><a href="../../faq/stripe-vs-paddle-true-cost/" data-track="internal-audit">Stripe vs. Paddle vs. Whop True Cost &amp; Chargeback Calculator &rarr;</a><a href="../../pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/" data-track="internal-audit">Chargeflow ROI vs manual dispute handling &rarr;</a><a href="../../pricing/chargeflow-vs-stripe-smart-disputes-year-1-cost/" data-track="internal-audit">Chargeflow vs Stripe Smart Disputes &rarr;</a><a href="../../pricing/hubspot-payments-vs-stripe-platform-fee-year-1-cost/" data-track="internal-audit">HubSpot payments vs connecting Stripe &rarr;</a>
+        </div>
+      </details>
+    </section>
+    
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>SaaSBill</strong> &middot; Year-1 cost &amp; contract calculators for B2B software.</p>
+      <p class="footer-note"><a class="footer-disclosure" href="../../index.html#methodology">Some links are affiliate links. They never change the math.</a> &middot; Updated <time datetime="2026-12-01">Dec 01, 2026</time> &middot; Inquiries: <a href="mailto:info@saasbill.io">info@saasbill.io</a></p>
+    </div>
+  </footer>
+  <script>
+  /* Local event dispatcher for: calculator_interaction, category_select, result_rendered, vendor_cta_click */
+  window.__saasbillEvents = window.__saasbillEvents || [];
+  try {
+    var p = (window.location && window.location.pathname ? window.location.pathname : '').toLowerCase();
+    if (p && p !== '/' && p !== '/index.html') {
+      var ctxCat = '';
+      var ctxTool = '';
+      if (p.indexOf('zoominfo') !== -1) {
+        ctxCat = 'CRM & Sales';
+        ctxTool = 'close-crm';
+      } else if (p.indexOf('stripe') !== -1 || p.indexOf('paddle') !== -1 || p.indexOf('whop') !== -1 || p.indexOf('gumroad') !== -1 || p.indexOf('paypal') !== -1) {
+        ctxCat = 'Payment Processors & MoR';
+        ctxTool = p.indexOf('paddle') !== -1 ? 'paddle-mor' : (p.indexOf('whop') !== -1 ? 'whop-payments' : 'stripe-payments');
+      } else if (p.indexOf('hubspot') !== -1 || p.indexOf('close-crm') !== -1 || p.indexOf('pipedrive') !== -1 || p.indexOf('monday-crm') !== -1 || p.indexOf('gong') !== -1) {
+        ctxCat = 'CRM & Sales';
+        ctxTool = p.indexOf('monday') !== -1 ? 'monday-crm' : (p.indexOf('close') !== -1 ? 'close-crm' : (p.indexOf('pipedrive') !== -1 ? 'pipedrive-crm' : 'hubspot-sales-pro'));
+      } else if (p.indexOf('hipaa') !== -1 || p.indexOf('soc2') !== -1 || p.indexOf('docusign') !== -1 || p.indexOf('typeform') !== -1 || p.indexOf('jotform') !== -1) {
+        ctxCat = 'Compliance, HIPAA & SOC 2';
+        ctxTool = (p.indexOf('typeform') !== -1 || p.indexOf('jotform') !== -1) ? 'jotform-hipaa' : 'vanta-soc2';
+      } else if (p.indexOf('intercom') !== -1 || p.indexOf('zendesk') !== -1 || p.indexOf('freshdesk') !== -1) {
+        ctxCat = 'Helpdesk & AI Support';
+        ctxTool = p.indexOf('intercom') !== -1 ? 'intercom-fin-ai' : (p.indexOf('freshdesk') !== -1 ? 'freshdesk-support' : 'zendesk-suite-team');
+      }
+      if (ctxCat && window.sessionStorage) {
+        sessionStorage.setItem('saasbill_last_cat', ctxCat);
+        if (ctxTool) sessionStorage.setItem('saasbill_last_tool', ctxTool);
+      }
+    }
+  } catch (err) {}
+  document.addEventListener('click', function(e) {
+    var cta = e.target.closest('[data-track="vendor-cta"], [data-track="vendor_cta_click"]');
+    if (cta) {
+      var vendor = cta.getAttribute('data-vendor') || '';
+      var location = cta.getAttribute('data-cta-location') || 'subpage-result';
+      var href = cta.getAttribute('href') || '';
+      if (typeof window.trackSaaSBillEvent === 'function') {
+        window.trackSaaSBillEvent('vendor_cta_click', { vendor: vendor, location: location, href: href });
+      }
+      return;
+    }
+    var catBtn = e.target.closest('[data-track="category-select"], [data-track="category_select"]');
+    if (catBtn) {
+      var cat = catBtn.getAttribute('data-cat') || '';
+      if (typeof window.trackSaaSBillEvent === 'function') {
+        window.trackSaaSBillEvent('category_select', { category: cat });
+      }
+    }
+  });
+  var _lastCalcTrackKey = '';
+  var _lastCalcTrackTs = 0;
+  function handleCalcControlEvent(e) {
+    var ctrl = e.target.closest('[data-track="calculator-control"], [data-track="calculator_interaction"], input[type="range"], select');
+    if (ctrl) {
+      var control = ctrl.getAttribute('data-control') || ctrl.id || '';
+      var val = String(ctrl.value);
+      var now = Date.now();
+      var key = control + ':' + val;
+      if (key === _lastCalcTrackKey && (now - _lastCalcTrackTs) < 150) return;
+      _lastCalcTrackKey = key;
+      _lastCalcTrackTs = now;
+      if (typeof window.trackSaaSBillEvent === 'function') {
+        window.trackSaaSBillEvent('calculator_interaction', { control: control, value: val });
+        if (ctrl.id === 'cat-filter') {
+          window.trackSaaSBillEvent('category_select', { category: val });
+        }
+      }
+    }
+  }
+  document.addEventListener('input', handleCalcControlEvent);
+  document.addEventListener('change', handleCalcControlEvent);
+  </script>
+  <script src="../../assets/app.js?v=20261030a"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "94a8dcc3648c4d3a93119f4f7dfc1577"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
