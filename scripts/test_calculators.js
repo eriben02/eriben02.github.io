@@ -210,4 +210,90 @@ assert.strictEqual(payCf.b, 0);
 assert.strictEqual(payCf.s, 0);
 
 console.log("ok payment calculators: reserve net $1,901, stripe billing net $1,170, stripe vs paddle net $1,462");
+
+const microRel = "pricing/stripe-micro-subscription-fixed-fee-calculator/index.html";
+const microHtml = fs.readFileSync(path.join(root, microRel), "utf8");
+const microPublic = fs.readFileSync(path.join(root, "public", microRel), "utf8");
+assert.strictEqual(microHtml, microPublic);
+for (const bad of ["\u2014", "&mdash;", "Best option", "Winner", "$0.00"]) {
+  if (microHtml.includes(bad)) fail("micro page banned token " + bad);
+}
+const microBox = {};
+vm.createContext(microBox);
+let microSrc = "";
+for (const name of ["microMoneyFromCents", "microPercent", "calcMicroSubscription", "microLowestSentence", "microTableHtml", "microMathText", "microShell"]) {
+  const re = new RegExp("function " + name + "\\([^)]*\\) \\{[\\s\\S]*?\\n\\}");
+  const m = microHtml.match(re);
+  if (!m) fail("missing " + name);
+  microSrc += m[0] + "\n";
+}
+vm.runInContext(microSrc, microBox);
+const microMoney = microBox.microMoneyFromCents;
+const microPercent = microBox.microPercent;
+const calcMicro = microBox.calcMicroSubscription;
+const microLowest = microBox.microLowestSentence;
+const microTable = microBox.microTableHtml;
+const microShell = microBox.microShell;
+const card = { subscribers: 1, method: "card", billingOn: false, disputes: 0 };
+const monthly = calcMicro(Object.assign({ price: 1, interval: "monthly" }, card));
+const yearly = calcMicro(Object.assign({ price: 1, interval: "yearly" }, card));
+assert.strictEqual(monthly.rows[0].perChargeCents, 33);
+assert.strictEqual(microPercent(33, 100), "33%");
+assert.strictEqual(monthly.rows[0].yearCents, 396);
+assert.strictEqual(monthly.revenueCents - monthly.rows[0].yearCents, 804);
+assert.strictEqual(yearly.rows[0].perChargeCents, 65);
+assert.strictEqual(microPercent(65, 1200), "5.4%");
+assert.strictEqual(yearly.rows[3].perChargeCents, 62);
+assert.strictEqual(monthly.rows[1].perChargeCents, 55);
+assert.strictEqual(monthly.rows[2].perChargeCents, 56);
+assert.strictEqual(monthly.rows[3].perChargeCents, 33);
+assert.strictEqual(microLowest(monthly), "Lowest Year-1 fees: Stripe and Whop at $3.96.");
+assert.ok(microHtml.includes(microTable(Object.assign({ price: 1, interval: "monthly" }, card))));
+assert.ok(microHtml.includes(microShell(Object.assign({ price: 1, interval: "monthly" }, card)).sub));
+assert.ok(microHtml.includes("On a $1 charge, Stripe's 2.9% + $0.30 takes $0.33 (33%). Billed yearly at $12, it is $0.65 (5.4%)."));
+const five = calcMicro({ price: 5, interval: "monthly", subscribers: 1, method: "card", billingOn: false, disputes: 0 });
+assert.strictEqual(five.rows[0].perChargeCents, 45);
+assert.strictEqual(five.rows[0].yearCents, 540);
+assert.strictEqual(microPercent(45, 500), "9%");
+const fiveYear = calcMicro({ price: 5, interval: "yearly", subscribers: 1, method: "card", billingOn: false, disputes: 0 });
+assert.strictEqual(fiveYear.rows[0].perChargeCents, 204);
+assert.strictEqual(microPercent(204, 6000), "3.4%");
+const fiveAch = calcMicro({ price: 5, interval: "monthly", subscribers: 1, method: "ach", billingOn: false, disputes: 0 });
+assert.strictEqual(fiveAch.rows[0].perChargeCents, 4);
+assert.strictEqual(fiveAch.rows[0].yearCents, 48);
+assert.strictEqual(fiveAch.rows[3].perChargeCents, 8);
+assert.strictEqual(fiveAch.rows[1].processingKnown, false);
+assert.strictEqual(fiveAch.rows[2].processingKnown, false);
+const ten = calcMicro({ price: 10, interval: "monthly", subscribers: 1, method: "card", billingOn: false, disputes: 0 });
+assert.strictEqual(ten.rows[0].perChargeCents, 59);
+assert.strictEqual(microPercent(59, 1000), "5.9%");
+assert.strictEqual(microMoney(five.rows[0].perChargeCents * 2), "$0.90");
+for (const token of ["$0.45", "$5.40", "$2.04", "3.4%", "$0.04", "0.8%", "$0.48", "$0.08", "$0.59", "5.9%", "$0.90"]) {
+  if (!microHtml.includes(token)) fail("static page missing " + token);
+}
+const disputed = calcMicro({ price: 1, interval: "monthly", subscribers: 1, method: "card", billingOn: false, disputes: 2 });
+assert.strictEqual(disputed.rows[0].yearCents, 396 + 3000);
+assert.strictEqual(disputed.rows[3].yearCents, 396 + 3000);
+assert.strictEqual(disputed.rows[1].yearCents, 660);
+assert.strictEqual(disputed.rows[2].yearKnown, false);
+const achDollar = calcMicro({ price: 1, interval: "monthly", subscribers: 1, method: "ach", billingOn: false, disputes: 0 });
+assert.strictEqual(achDollar.rows[0].perChargeCents, 1);
+assert.strictEqual(achDollar.rows[3].perChargeCents, 2);
+for (const interval of ["monthly", "quarterly", "yearly"]) {
+  for (let price = 1; price <= 50; price++) {
+    const achOff = calcMicro({ price: price, interval: interval, subscribers: 1, method: "ach", billingOn: false, disputes: 0 });
+    assert.ok(achOff.rows[0].yearCents < achOff.rows[3].yearCents, "Stripe ACH should be lower at " + price + " " + interval);
+    const cardOff = calcMicro({ price: price, interval: interval, subscribers: 1, method: "card", billingOn: false, disputes: 0 });
+    if (interval === "yearly") {
+      assert.ok(cardOff.rows[3].yearCents < cardOff.rows[0].yearCents, "Whop yearly card should be lower at " + price);
+    }
+  }
+}
+const bigAch = calcMicro({ price: 50, interval: "yearly", subscribers: 1, method: "ach", billingOn: true, disputes: 0 });
+assert.ok(bigAch.rows[3].yearCents < bigAch.rows[0].yearCents, "Whop ACH can be lower once billing is on");
+const billedYear = calcMicro({ price: 1, interval: "yearly", subscribers: 1, method: "card", billingOn: true, disputes: 0 });
+assert.strictEqual(billedYear.rows[0].perChargeCents, 73);
+assert.strictEqual(billedYear.rows[3].perChargeCents, 68);
+
+console.log("ok micro subscription: $1 card $0.33 (33%), yearly $0.65 (5.4%)");
 require(path.join(root, "tests/test_calculator_scenarios.js")).main();

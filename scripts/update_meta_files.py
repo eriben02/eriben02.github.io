@@ -35,6 +35,7 @@ def generate_meta_files(extra_urls=None):
         "/pricing/pipedrive-true-year-1-cost-calculator/",
         "/compare/pipedrive-vs-hubspot-sales-hub-year-1-cost/",
         "/pricing/stripe-billing-0-7-percent-recurring-tax-calculator/",
+        "/pricing/stripe-micro-subscription-fixed-fee-calculator/",
         "/pricing/docusign-envelope-allowance-and-api-overage-calculator/",
         "/pricing/gong-io-platform-fee-and-seat-minimum-calculator/",
         "/exit/paypal-180-day-permanent-limitation-fund-recovery/",
@@ -200,6 +201,7 @@ Sitemap: {SITE_ORIGIN}/sitemap.xml
 - [Zendesk vs. Freshdesk Cost Comparison (2026)]({SITE_ORIGIN}/zendesk-vs-freshdesk-cost-comparison/): Year-1 seat prices checked 29 Nov 2026. The lowest published annual plan is $19 per agent per month on both. Five agents are $1,140 before AI.
 - [Zendesk AI Outcome Pricing Calculator]({SITE_ORIGIN}/pricing/zendesk-ai-resolution-and-automated-outcome-cost/): Per-verified-resolution overage ($1.50/$2.00) vs. Freshdesk & Help Scout.
 - [Stripe Billing 0.7% Recurring Tax Calculator]({SITE_ORIGIN}/pricing/stripe-billing-0-7-percent-recurring-tax-calculator/): Stripe 2.9% + 0.7% Billing + 0.5% Tax vs. Whop & Paddle.
+- [Stripe fees on a $1 subscription]({SITE_ORIGIN}/pricing/stripe-micro-subscription-fixed-fee-calculator/): On a $1 domestic card charge, Stripe's 2.9% + $0.30 is $0.33 (33%). Billed yearly at $12 it is $0.65 (5.4%). Checked 1 Dec 2026.
 - [Gumroad vs. Whop vs. Lemon Squeezy Net Payout Calculator]({SITE_ORIGIN}/compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/): Creator & SaaS take rates.
 - [Stripe, Shopify Payments & Paddle Payout Holds Matrix]({SITE_ORIGIN}/exit/stripe-shopify-paddle-frozen-funds-alternatives/): Rolling reserve simulator and MoR token lock-in audit.
 - [PayPal 180-Day Permanent Limitation Calculator]({SITE_ORIGIN}/exit/paypal-180-day-permanent-limitation-fund-recovery/): Frozen cashflow calculator & multi-PSP failover with Whop.

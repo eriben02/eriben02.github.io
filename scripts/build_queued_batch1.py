@@ -161,6 +161,7 @@ PAGES = [
         "winner_url": "/go/whop",
         "winner_cta": "View Whop Payments pricing",
         "winner_vendor": "whop-payments",
+        "extra_html": '<p class="summary-interpretation"><a href="/pricing/stripe-micro-subscription-fixed-fee-calculator/" data-track="internal-audit">Stripe fees on a $1 subscription</a></p>',
         "extra_controls": """
     <div class="control-group">
       <label for="sb-dispute-rate">Subscription dispute / chargeback rate: <span class="val-pill" id="sb-dispute-val">0.50%</span></label>
@@ -441,6 +442,7 @@ function calcStripeDisputes(mrr, txCount, disputePct) {
         "winner_url": "/go/whop",
         "winner_cta": "View Whop Payments pricing",
         "winner_vendor": "whop-payments",
+        "extra_html": '<p class="summary-interpretation"><a href="/pricing/stripe-micro-subscription-fixed-fee-calculator/" data-track="internal-audit">Stripe fees on a $1 subscription</a></p>',
         "extra_controls": """
     <div class="control-group">
       <label for="sp-dispute-rate">Dispute / chargeback rate: <span class="val-pill" id="sp-dispute-val">0.50%</span></label>

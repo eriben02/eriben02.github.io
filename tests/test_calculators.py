@@ -20,6 +20,7 @@ HERO_AFFILIATE_NOTE = {
     "pricing/jotform-pricing-tier-calculator/index.html",
     "compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/index.html",
     "compare/close-vs-pipedrive-year-1-cost-calculator/index.html",
+    "pricing/stripe-micro-subscription-fixed-fee-calculator/index.html",
 }
 
 
@@ -669,7 +670,7 @@ class TestSaaSBillCalculators(unittest.TestCase):
 
         with open(os.path.join(PUBLIC_DIR, "sitemap.xml"), encoding="utf-8") as f:
             sitemap = f.read()
-        self.assertEqual(sitemap.count("<url><loc>"), 50)
+        self.assertEqual(sitemap.count("<url><loc>"), 51)
         self.assertIn("https://saasbill.io/pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/", sitemap)
         self.assertIn("https://saasbill.io/pricing/jotform-multi-user-vs-enterprise-year-1-cost/", sitemap)
         self.assertIn("https://saasbill.io/pricing/pandadoc-vs-docusign-vs-jotform-sign-year-1-cost/", sitemap)
