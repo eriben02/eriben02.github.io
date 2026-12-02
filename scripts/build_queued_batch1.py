@@ -3,7 +3,7 @@ import json
 import os
 import re
 
-from layout import DATA_DIR, PUBLIC_DIR, WORKBENCH_JS, render_jotform_cost_pages, render_page, render_workbench
+from layout import DATA_DIR, PUBLIC_DIR, WORKBENCH_JS, render_jotform_cost_pages, render_page, render_pipedrive_close_cost_pages, render_workbench
 
 # Pipedrive row on the Close vs HubSpot page: Premium is the current name of the
 # tier that used to be "Professional". Annual price from data/crm_pricing.json.
@@ -113,6 +113,11 @@ PAGES = [
         "summary_id": "ch-summary",
         "h1": "Close CRM vs. HubSpot Sales Hub for 5&ndash;20 Reps (2026): True Year-1 Cost",
         "lead": "For 8 reps, HubSpot Sales Pro is $10,140 in Year 1 and Close Essentials is $3,360 (close.com/pricing, 25 Nov 2026).",
+        "hero_extra": """  <div class="cta-stack">
+    <a class="btn-cta" href="/go/close" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="close-crm" data-cta-location="hero">View Close pricing &rarr;</a>
+  </div>
+""",
+        "extra_html": render_pipedrive_close_cost_pages("/compare/close-crm-vs-hubspot-sales-hub-5-to-20-reps/"),
         "ctrl_label": "Sales Reps (Seats)",
         "ctrl_min": 1, "ctrl_max": 25, "ctrl_step": 1, "ctrl_val": 8, "ctrl_unit": "sales reps",
         "opt_label": "Close CRM Tier Comparison",

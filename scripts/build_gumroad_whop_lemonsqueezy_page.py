@@ -5,7 +5,7 @@ import json
 import os
 import shutil
 
-from layout import render_page, wrap_calculator_shell
+from layout import LEMON_SQUEEZY_WINDDOWN_NOTE, render_page, wrap_calculator_shell
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
@@ -196,6 +196,7 @@ body = f"""
       <tbody id="tr-tbody"></tbody>
     </table>
   </div>
+  {LEMON_SQUEEZY_WINDDOWN_NOTE}
   <p id="tr-note" style="font-size:0.84rem; color:var(--muted); margin-top:10px;"></p>
 </section>
 
@@ -427,7 +428,7 @@ faqs = [
     ("Are Gumroad, Lemon Squeezy and Whop merchants of record?",
      "Gumroad has been merchant of record for all sales since January 1, 2025, and Lemon Squeezy is merchant of record for every sale; both include sales tax and VAT handling in their fee. Whop handles tax on Discover marketplace sales. For direct sales you choose 'Whop collects and remits tax' (US, EU and UK, 2%), 'Whop collects tax, I remit' (2%) or handling tax yourself."),
     ("Is Lemon Squeezy shutting down after the Stripe acquisition?",
-     "No shutdown date has been announced. Stripe acquired Lemon Squeezy in 2024, and in a January 28, 2026 update Lemon Squeezy said its goal is to give users an easy way to migrate to Stripe Managed Payments, Stripe's merchant of record product, which adds 3.5% per transaction on top of standard Stripe processing fees."),
+     "Yes. The note under the fee table states the dates and links to Lemon Squeezy's announcement. Stripe acquired Lemon Squeezy in 2024, and in a January 28, 2026 update Lemon Squeezy said its goal is to give users an easy way to migrate to Stripe Managed Payments, Stripe's merchant of record product, which adds 3.5% per transaction on top of standard Stripe processing fees."),
     ("How long do Gumroad and Whop hold payouts?",
      "Gumroad requires a $100 minimum balance and holds each sale at least 7 days on weekly, monthly and quarterly schedules; new accounts go through a 1–3 week review. Whop makes sale proceeds withdrawable in 1–4 business days but can place rolling or fixed reserves on new or high-risk accounts; its Seller Terms cap reserves at 180 days."),
 ]
@@ -447,6 +448,7 @@ if __name__ == "__main__":
         faqs=faqs,
         extra_schema=extra,
         published_date=CHECKED_ISO,
+        modified_datetime="2026-11-30T06:35:24+00:00",
     )
     src = os.path.join(BASE_DIR, "public", REL)
     dst = os.path.join(BASE_DIR, REL)

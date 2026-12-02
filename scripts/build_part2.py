@@ -1,6 +1,6 @@
 import os
 import json
-from layout import render_page, load_data, PUBLIC_DIR, SITE_ORIGIN, wrap_calculator_shell
+from layout import render_page, load_data, PUBLIC_DIR, SITE_ORIGIN, render_pipedrive_close_cost_pages, wrap_calculator_shell
 
 TOOLS, AFFILIATES = load_data()
 
@@ -476,6 +476,11 @@ p4_faqs = [
     ("What is the monday CRM monthly price?", "Billed monthly, Basic is $18 a seat and Standard is $25 a seat. Billed annually, Basic is $12 and Standard is $17. Checked 30 Nov 2026."),
 ]
 
+p4_body = p4_body.replace(
+    "<script>",
+    render_pipedrive_close_cost_pages("/compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/") + "<script>",
+    1,
+)
 _p4_html = wrap_calculator_shell(_fill_pd(p4_body))
 for _old, _new in (
     ('id="shell-product">Year-1 total<', 'id="shell-product">monday CRM<'),

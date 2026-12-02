@@ -26,7 +26,7 @@ Pro above Starter is $4,500.
 import os
 import shutil
 
-from layout import BASE_DIR, PUBLIC_DIR, render_page, render_workbench, wrap_calculator_shell
+from layout import BASE_DIR, PUBLIC_DIR, render_page, render_pipedrive_close_cost_pages, render_workbench, wrap_calculator_shell
 
 TITLE = "Pipedrive vs Salesforce 2026 Year-1 – saasbill.io"
 DESCRIPTION = (
@@ -474,7 +474,7 @@ def build():
         + "<p class=\"summary-interpretation\"><a href=\"../close-vs-pipedrive-year-1-cost-calculator/\" data-track=\"internal-audit\">Close vs Pipedrive cost</a> &middot; <a href=\"../monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/\" data-track=\"internal-audit\">Pipedrive vs Monday CRM cost 2026</a></p>"
         + "</section>"
         + workbench
-        + REST
+        + REST.replace("<script>", render_pipedrive_close_cost_pages(CANONICAL) + "<script>", 1)
     )
     if body.count('href="../../go/pipedrive/"') < 2:
         raise SystemExit("expected a hero CTA and a result CTA")

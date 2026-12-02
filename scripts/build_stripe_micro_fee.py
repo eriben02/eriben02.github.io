@@ -14,7 +14,7 @@ import os
 import subprocess
 import tempfile
 
-from layout import BASE_DIR, PUBLIC_DIR, render_page, render_workbench
+from layout import BASE_DIR, LEMON_SQUEEZY_WINDDOWN_NOTE, PUBLIC_DIR, render_page, render_workbench
 
 TITLE = "Stripe fees on a $1 subscription"
 REL = "pricing/stripe-micro-subscription-fixed-fee-calculator/index.html"
@@ -516,6 +516,14 @@ def build_body(payload):
     )
     # The middle string used %% so literal percents survive. The related link label
     # also contained a percent sign.
+    table_end = "</table>\n</div>\n<p class=\"summary-caveat\">US list prices"
+    if table_end not in middle:
+        raise SystemExit("missing provider table for the Lemon Squeezy note")
+    middle = middle.replace(
+        table_end,
+        "</table>\n</div>\n" + LEMON_SQUEEZY_WINDDOWN_NOTE + "\n<p class=\"summary-caveat\">US list prices",
+        1,
+    )
     middle = middle.replace("0.7%%", "0.7%")
     script = "<script>\n" + MICRO_JS + "\n" + RENDER_JS + "\n</script>\n"
     faqs = [
