@@ -13,7 +13,7 @@ import shutil
 import subprocess
 from datetime import date
 
-from layout import BASE_DIR, DATA_DIR, PUBLIC_DIR, render_page, render_workbench
+from layout import BASE_DIR, DATA_DIR, PUBLIC_DIR, render_page, render_pipedrive_close_cost_pages, render_workbench
 
 REL = "compare/close-vs-pipedrive-year-1-cost-calculator/index.html"
 SLUG = "/compare/close-vs-pipedrive-year-1-cost-calculator/"
@@ -543,7 +543,7 @@ def body_html(pricing, affiliates, runs, data, core):
     <li>On the 5-rep example above, Close is lower. If you turn calling off, rerun the inputs. The lower total can change.</li>
   </ul>
 </section>
-
+{render_pipedrive_close_cost_pages(SLUG)}
 <script>
 {core}
 {PAGE_JS}

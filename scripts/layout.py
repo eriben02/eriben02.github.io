@@ -724,6 +724,55 @@ def render_jotform_cost_pages(canonical_path):
 """ % ("\n    ".join(items), go)
 
 
+# One partner button per page. The label stays the existing vendor CTA.
+PIPEDRIVE_CLOSE_COST_PAGES = (
+    ("/compare/pipedrive-vs-salesforce-starter-and-pro-suite-cost/", "Pipedrive vs Salesforce Year-1 cost", "/go/pipedrive", "See Pipedrive pricing", "pipedrive"),
+    ("/compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/", "monday CRM vs Pipedrive seat minimums", "/go/pipedrive", "See Pipedrive pricing", "pipedrive"),
+    ("/compare/close-vs-pipedrive-year-1-cost-calculator/", "Close vs Pipedrive Year-1 cost with calling", "/go/close", "View Close pricing", "close-crm"),
+    ("/compare/close-crm-vs-hubspot-sales-hub-5-to-20-reps/", "Close CRM vs HubSpot Sales Hub for 5 to 20 reps", "/go/close", "View Close pricing", "close-crm"),
+    ("/compare/pipedrive-vs-hubspot-sales-hub-year-1-cost/", "Pipedrive vs HubSpot Sales Hub Year-1 cost", "/go/pipedrive", "See Pipedrive pricing", "pipedrive"),
+)
+
+# Confirmed on Lemon Squeezy's 16 Nov 2026 announcement:
+# https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy
+# The migration docs list the same dates:
+# https://docs.lemonsqueezy.com/migration
+LEMON_SQUEEZY_WINDDOWN_NOTE = (
+    '<p class="src-cluster">Lemon Squeezy closed new store sign-ups on 16 Nov 2026 and stops processing payments on 31 Mar 2027. '
+    '<a class="src-link" href="https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy" target="_blank" rel="noopener">Lemon Squeezy announcement</a> '
+    '<span class="src-date">Accessed 2 Dec 2026.</span></p>'
+)
+
+
+def render_pipedrive_close_cost_pages(canonical_path):
+    """The other four Pipedrive and Close cost pages, plus one partner button."""
+    current = canonical_path if str(canonical_path).endswith("/") else canonical_path + "/"
+    go = None
+    label = None
+    vendor = None
+    items = []
+    for href, anchor, partner, button, data_vendor in PIPEDRIVE_CLOSE_COST_PAGES:
+        if href == current:
+            go = partner
+            label = button
+            vendor = data_vendor
+            continue
+        items.append('<li><a href="%s" data-track="internal-audit">%s</a></li>' % (href, anchor))
+    if go is None or label is None or len(items) != 4:
+        raise ValueError("Pipedrive and Close cluster is missing " + str(canonical_path))
+    return """
+<section id="related-pipedrive-close-cost-pages" aria-labelledby="related-pipedrive-close-cost-pages-heading">
+  <h2 id="related-pipedrive-close-cost-pages-heading">Related Pipedrive and Close cost pages</h2>
+  <ul class="key-list">
+    %s
+  </ul>
+  <div class="cta-stack">
+    <a class="btn-cta" href="%s" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="%s" data-cta-location="related-pipedrive-close">%s &rarr;</a>
+  </div>
+</section>
+""" % ("\n    ".join(items), go, vendor, label)
+
+
 def render_page(rel_path, title, description, canonical_path, body_html, faqs=None, extra_schema=None, published_date=None, show_affiliate_note=True, modified_datetime=None):
     iso_date, iso_datetime, human_date = get_freshness_timestamps()
     if modified_datetime:

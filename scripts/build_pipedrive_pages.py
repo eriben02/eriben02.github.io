@@ -13,7 +13,7 @@ import shutil
 import subprocess
 from datetime import date
 
-from layout import BASE_DIR, DATA_DIR, PUBLIC_DIR, load_data, render_page, render_workbench
+from layout import BASE_DIR, DATA_DIR, PUBLIC_DIR, load_data, render_page, render_pipedrive_close_cost_pages, render_workbench
 
 CALC_JS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pipedrive_year1_calc.js")
 PD_REL = "pricing/pipedrive-true-year-1-cost-calculator/index.html"
@@ -515,22 +515,29 @@ def build():
 <section class="hero editorial-hero editorial-hero-wrap">
   <h1>Pipedrive vs HubSpot Sales Hub (2026): true Year-1 cost</h1>
   <p class="lead">{hs_lead}</p>
+  <div class="cta-stack">
+    <a class="btn-cta" href="/go/pipedrive" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="pipedrive-crm" data-cta-location="hero">{data["pipedrive"]["ctaLabel"]} &rarr;</a>
+  </div>
 </section>
 {shell_for(hs_controls(data), "/go/pipedrive", data["pipedrive"]["ctaLabel"], "pipedrive-crm", hs_run["best"], hs_run["scenario"], hs_run["cards"], "py-cards")}
 {table_section(hs_run["table"], fine)}
 {tail(pricing, hs, "../pricing/pipedrive-true-year-1-cost-calculator/", "Open the Pipedrive Year-1 calculator", "../pipedrive-vs-salesforce-starter-and-pro-suite-cost/")}
+{render_pipedrive_close_cost_pages(HS_SLUG)}
 <script>
 {core}
 {HS_JS % HS_SLUG}
 </script>
 """
+    kept = "2026-11-30T06:35:24+00:00"
     render_page(PD_REL, "Pipedrive Year-1 cost calculator – saasbill.io",
                 "Pipedrive Year-1 cost from published annual seat prices and add-ons. Unknown price bases are a floor, not $0. Example: %s for 5 Growth seats." % money(pd_row["total"]),
-                PD_SLUG, pd_body, faqs=pd_faqs(pricing, pd_run["r"]), published_date="2026-10-30")
+                PD_SLUG, pd_body, faqs=pd_faqs(pricing, pd_run["r"]), published_date="2026-10-30",
+                modified_datetime=kept)
     render_page(HS_REL, "Pipedrive vs HubSpot Year-1 cost – saasbill.io",
                 "Compare Pipedrive and HubSpot Sales Hub Year-1 cost for the same seats. Default: %s vs %s. Unpublished add-on price bases are not ranked."
                 % (money(cmp["pipedrive"]["total"]), money(cmp["hubspot"]["total"])),
-                HS_SLUG, hs_body, faqs=hs_faqs(pricing, hs, cmp), published_date="2026-10-30")
+                HS_SLUG, hs_body, faqs=hs_faqs(pricing, hs, cmp), published_date="2026-10-30",
+                modified_datetime=kept)
     copy_to_root(PD_REL)
     copy_to_root(HS_REL)
     return pd_run, hs_run
