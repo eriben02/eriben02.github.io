@@ -272,5 +272,15 @@
     "url": "https://saasbill.io/pricing/stripe-micro-subscription-fixed-fee-calculator/",
     "strategic_rationale": "Share of a $1 to $10 monthly subscription that goes to the fixed card fee, and the levers that cut it.",
     "verification_note": "Read 1 Dec 2026. stripe.com/pricing: domestic cards 2.9% + $0.30, ACH Direct Debit 0.8% capped at $5, dispute received fee $15. stripe.com/billing/pricing: Billing 0.7% of volume, same card and ACH rates. paddle.com/pricing: 5% + $0.50, bespoke pricing under $10 not published, chargebacks included. lemonsqueezy.com/pricing: 5% + $0.50, extra fees mentioned without amounts, no per-dispute fee. docs.lemonsqueezy.com/help/getting-started/fees: +0.5% on subscription payments, custom pricing under $10, no per-dispute fee. docs.whop.com/fees: 2.7% + $0.30 domestic cards, ACH 1.5% capped at $5, Billing 0.5% when enabled, card dispute $15. whop.com/pricing did not show a rate card, so Whop rates are not verified on that URL."
+  },
+  {
+    "priority": 25,
+    "slug": "/pricing/stripe-uk-vs-square-card-fees-year-1-calculator/",
+    "title": "What do Stripe UK card fees cost versus Square in Year 1?",
+    "category": "Payment Processors & MoR",
+    "primary_affiliate": "stripe",
+    "status": "queued",
+    "strategic_rationale": "Year-1 card processing cost for a UK small business taking payments online and in person, on UK consumer cards, EEA cards, and corporate or commercial cards. Search intent: UK sellers comparing Stripe and Square after reports of a Stripe UK commercial-card fee change. Queries: stripe uk fees vs square, stripe corporate card fee uk, square fees uk online.",
+    "verification_note": "Checked 2026-12-07. https://stripe.com/gb/pricing: 1.5% + 20p for standard UK cards. The header says 2.5% + 20p for EU cards, and the international section says 2.5% + 20p for European Economic Area cards. The same page lists 2.8% + 20p for premium UK cards. It does not say corporate or commercial cards moved from 1.9% to 2.8% + 20p in October 2026, and it does not say premium means corporate or commercial. Do not state that change, or that premium cards are corporate or commercial cards, as fact unless an official Stripe page confirms it at publish time. https://squareup.com/gb/en/pricing: 1.75% in person for UK cards, and 1.75% + 1.5% in person for non-UK cards. The same page lists online UK cards at 1.4% + 25p and online non-UK cards at 2.5% + 25p. Re-verify every rate on those official pages at publish time before the page states it. Do not state the Square online rate as fact unless that official page still shows it at publish time. No affiliate partner for this topic. Do not add a /go/ link. Stripe in affiliate_links.json is an editorial reference with is_affiliate false, not a partner link for this page. Square is not an affiliate. Origin note only, never link Reddit on the page: https://old.reddit.com/r/stripe/comments/1ye5h14/ (6 Dec 2026)."
   }
 ]
