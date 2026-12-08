@@ -1,14 +1,15 @@
 """Build the Pipedrive Year-1 calculator and the Pipedrive vs HubSpot comparison.
 
 Prices come from data/crm_pricing.json. HubSpot Sales Hub Professional and
-Enterprise come from data/tools.json. Starter ($15/seat/month annual, $0
-onboarding) is the figure already published in the HubSpot onboarding FAQ.
+Enterprise come from data/tools.json. Starter is the standard seat price in
+data/crm_pricing.json (hubspot_sales_hub.starter). Year-1 math uses that
+standard price. A time-limited new-customer offer is mentioned once per page
+and is not used in the total.
 Unknown add-on price bases and unverified monthly prices are never treated as $0.
 """
 import html
 import json
 import os
-import re
 import shutil
 import subprocess
 from datetime import date
@@ -49,22 +50,27 @@ def unit(n):
     return "$" + (format(int(n), ",") if float(n).is_integer() else "%.2f" % n)
 
 
-def starter_from_existing_faq():
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_queued_batch1.py")
-    with open(path, encoding="utf-8") as handle:
-        text = handle.read()
-    match = re.search(r"HubSpot Starter \(\$(\d+)/seat/month annual\) has \$(\d+) mandatory onboarding", text)
-    if not match:
-        raise SystemExit("HubSpot Starter price is not in the existing onboarding FAQ")
-    return int(match.group(1)), int(match.group(2))
+def starter_from_pricing(pricing):
+    row = pricing["hubspot_sales_hub"]["starter"]
+    if row.get("status") != "verified" or row.get("annual") in (None, 0):
+        raise SystemExit("HubSpot Starter standard price is missing from data/crm_pricing.json")
+    return int(row["annual"]), int(row["onboarding"]), row
 
 
 def hubspot_plans():
     tools, _ = load_data()
     hs = next(t for t in tools if t["id"] == "hubspot-sales-pro")
-    starter, starter_onboarding = starter_from_existing_faq()
+    starter, starter_onboarding, starter_row = starter_from_pricing(load_pricing())
     return {
-        "starter": {"label": "Sales Hub Starter", "annual": starter, "onboarding": starter_onboarding},
+        "starter": {
+            "label": "Sales Hub Starter",
+            "annual": starter,
+            "onboarding": starter_onboarding,
+            "promo_annual": int(starter_row["promo_annual"]),
+            "promo_monthly": int(starter_row["promo_monthly"]),
+            "sourceUrl": starter_row["source_url"],
+            "verifiedDate": starter_row["verified_date"],
+        },
         "professional": {
             "label": "Sales Hub Professional",
             "annual": hs["advertised_monthly_price_usd"],
@@ -204,9 +210,16 @@ def sources_table(pricing, hs):
         ))
     rows.append((
         hs["sourceUrl"],
-        "HubSpot Sales Hub annual: Starter %s/seat and $%s onboarding (existing onboarding FAQ), Professional %s/seat plus %s onboarding, Enterprise %s/seat plus %s onboarding."
-        % (unit(hs["starter"]["annual"]), hs["starter"]["onboarding"], unit(hs["professional"]["annual"]), money(hs["professional"]["onboarding"]), unit(hs["enterprise"]["annual"]), money(hs["enterprise"]["onboarding"])),
+        "HubSpot Sales Hub annual: Professional %s/seat plus %s onboarding, Enterprise %s/seat plus %s onboarding."
+        % (unit(hs["professional"]["annual"]), money(hs["professional"]["onboarding"]), unit(hs["enterprise"]["annual"]), money(hs["enterprise"]["onboarding"])),
         hs["verifiedDate"],
+        "verified",
+    ))
+    rows.append((
+        hs["starter"]["sourceUrl"],
+        "HubSpot Starter standard price is %s per seat per month. Mandatory onboarding is %s. Year-1 math uses this standard price."
+        % (unit(hs["starter"]["annual"]), money(hs["starter"]["onboarding"])),
+        hs["starter"]["verifiedDate"],
         "verified",
     ))
     out = []
@@ -229,7 +242,7 @@ SHARED_TAIL = """
       <li>LeadBooster's annual price is per company. Smart Docs, Projects, Campaigns and Web Visitors publish a from-price only. Whether that price is per seat or per company is unknown, so a selected add-on is a floor (at least the from-price times 12), never $0.</li>
       <li>LeadBooster, Smart Docs and Projects are included in Premium and Ultimate. That inclusion is a verified extra of $0, labeled Included.</li>
       <li>Pipedrive has no built-in dialer. A Marketplace dialer is not added on these pages, and it is not entered as $0.</li>
-      <li>HubSpot Sales Hub Professional is {pro}/seat/month annual plus {pro_on} onboarding. Enterprise is {ent}/seat/month annual plus {ent_on} onboarding. Starter is {st}/seat/month annual and {st_on} onboarding, from the onboarding FAQ already published on this site. Calling credits are not in the HubSpot total.</li>
+      <li>HubSpot Sales Hub Professional is {pro}/seat/month annual plus {pro_on} onboarding. Enterprise is {ent}/seat/month annual plus {ent_on} onboarding. Starter is {st} per seat per month and {st_on} onboarding. A time-limited new-customer offer is {promo_annual} per seat per month billed annually, or {promo_monthly} billed monthly, and is not used in the Year-1 total. Calling credits are not in the HubSpot total.</li>
     </ul></div>
   </details>
   <details class="full-table-disclosure below-disclosure" id="py-sources">
@@ -441,6 +454,8 @@ def tail(pricing, hs, sibling, sibling_label, salesforce):
         ent_on=money(hs["enterprise"]["onboarding"]),
         st=unit(hs["starter"]["annual"]),
         st_on=money(hs["starter"]["onboarding"]),
+        promo_annual=unit(hs["starter"]["promo_annual"]),
+        promo_monthly=unit(hs["starter"]["promo_monthly"]),
         sources=sources_table(pricing, hs),
         sibling=sibling,
         sibling_label=sibling_label,
@@ -478,7 +493,7 @@ def hs_faqs(pricing, hs, result):
          "On the default annual example, Pipedrive %s is %s and %s is %s, which is %s in seats plus %s onboarding. Lowest Year-1 cost: Pipedrive. Change the plan or add an add-on with an unpublished price basis and the page stops naming a lowest option when that unknown could change the order."
          % (pd["planLabel"], money(pd["total"]), hub["planLabel"], money(hub["total"]), money(hub["seat"]), money(hub["onboarding"]))),
         ("What HubSpot prices are in this comparison?",
-         "Sales Hub Starter is %s per seat per month annual with %s onboarding. Professional is %s per seat per month annual plus %s onboarding. Enterprise is %s per seat per month annual plus %s onboarding. Calling credits are not included."
+         "Sales Hub Starter is %s per seat per month with %s onboarding. Professional is %s per seat per month annual plus %s onboarding. Enterprise is %s per seat per month annual plus %s onboarding. Calling credits are not included."
          % (unit(hs["starter"]["annual"]), money(hs["starter"]["onboarding"]), unit(hs["professional"]["annual"]), money(hs["professional"]["onboarding"]), unit(hs["enterprise"]["annual"]), money(hs["enterprise"]["onboarding"]))),
         ("Why are some Pipedrive add-ons shown as at least?",
          "Campaigns, Web Visitors, Projects and Smart Docs publish a from-price, not whether it is per seat or per company. The Year-1 line uses at least that from-price times 12. It is not counted as $0, and no lowest option is named while that choice is open. Pipedrive monthly prices are unverified and are not used."),
@@ -528,7 +543,7 @@ def build():
 {HS_JS % HS_SLUG}
 </script>
 """
-    kept = "2026-11-30T06:35:24+00:00"
+    kept = "2026-12-08T12:00:00+00:00"
     render_page(PD_REL, "Pipedrive Year-1 cost calculator – saasbill.io",
                 "Pipedrive Year-1 cost from published annual seat prices and add-ons. Unknown price bases are a floor, not $0. Example: %s for 5 Growth seats." % money(pd_row["total"]),
                 PD_SLUG, pd_body, faqs=pd_faqs(pricing, pd_run["r"]), published_date="2026-10-30",

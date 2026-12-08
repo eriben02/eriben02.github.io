@@ -55,7 +55,7 @@ CONTROLS = r"""
             <option value="organization">Organization</option>
             <option value="custom">Custom</option>
           </select>
-          <p class="wb-budget-subnote">Annual: Free $0, Basic $49, Professional $79. Organization is Custom. Monthly: Free $0, Basic $65, Professional $99. Checked 30 Nov 2026.</p>
+          <p class="wb-budget-subnote">Annual cards checked 8 Dec 2026: Free $0, Basic $49, Professional $79. Organization is Custom. Monthly: Free $0, Basic $65, Professional $99.</p>
         </div>
         <div class="wb-control-item">
           <label class="wb-control-label" for="ap-emails">Emails revealed per seat per month <span class="val-pill" id="ap-emails-val">300</span></label>
@@ -83,13 +83,13 @@ CONTROLS = r"""
           <p class="wb-budget-subnote">Core is $1,079.88 a year or $119.99 a month. Advanced is $1,799.88 a year or $159.99 a month. LinkedIn calls these estimates and they may exclude VAT. Advanced Plus is a quote.</p>
         </div>
         <div class="wb-control-item">
-          <label class="wb-control-label" for="ap-zi-platform">Third-party ZoomInfo platform fee per year</label>
-          <input id="ap-zi-platform" class="wb-tool-select" type="number" min="0" step="1" value="14995" aria-label="Third-party ZoomInfo platform fee per year" data-track="calculator-control" data-control="zoominfo-platform" />
-          <p class="wb-budget-subnote">ZoomInfo does not publish these rates. ZoomInfo&rsquo;s AI information page says figures such as $14,995 a year are out of date. Edit them to your quote.</p>
+          <label class="wb-control-label" for="ap-zi-platform">ZoomInfo package price per year</label>
+          <input id="ap-zi-platform" class="wb-tool-select" type="number" min="0" step="1" value="3000" aria-label="ZoomInfo package price per year" data-track="calculator-control" data-control="zoominfo-platform" />
+          <p class="wb-budget-subnote">Teams starts at $3,000 a year. Enterprise is talk to sales. A per-seat rate is not published.</p>
         </div>
         <div class="wb-control-item">
-          <label class="wb-control-label" for="ap-zi-seat">Third-party ZoomInfo fee per seat per year</label>
-          <input id="ap-zi-seat" class="wb-tool-select" type="number" min="0" step="1" value="1500" aria-label="Third-party ZoomInfo fee per seat per year" data-track="calculator-control" data-control="zoominfo-seat" />
+          <label class="wb-control-label" for="ap-zi-seat">ZoomInfo per-seat fee per year</label>
+          <input id="ap-zi-seat" class="wb-tool-select" type="number" min="0" step="1" value="" aria-label="ZoomInfo per-seat fee per year" data-track="calculator-control" data-control="zoominfo-seat" />
         </div>
 """
 
@@ -98,7 +98,7 @@ REST = r"""
   <h2>How the year is priced</h2>
   <p>Apollo&rsquo;s year is the seat price times billed seats times 12, plus shortfall credits times an add-on price you type. An email is 1 credit, and never more than 1 credit per contact. A phone number is 8 credits. Credits are pooled, granted at the start of the billing cycle, and they do not roll over. A monthly plan checks each month on its own. An annual plan uses the year&rsquo;s upfront pool. Annual credits per seat are 900 on Free, 30,000 on Basic, and 48,000 on Professional. Monthly credits per seat are 75, 2,500, and 4,000. Organization is Custom, so its price and credit pool are not published. Every priced seat is on the same plan. Add-on credits renew until the slider is set back to zero. Apollo does not publish an add-on credit price, so a blank field stays unknown. An annual invoice cannot move to monthly mid-cycle. A downgrade is immediate and does not refund unused time. Cancellation takes effect at the end of the term. SSO is the Custom plan, which is a quote. Advanced Dialer is not in the total. This page does not price dialer minutes. Seat prices exclude tax. Basic and Professional list a 14-day trial. Checked 30 Nov 2026.</p>
   <p>Sales Navigator uses the published yearly price, or 12 times the monthly price. LinkedIn sells up to five Advanced licenses online. The plan includes 50 InMail messages a month.</p>
-  <p>The ZoomInfo year is the platform fee plus the per-seat fee, billed for at least 3 seats. Each export is one credit. Credits above the 5,000 third-party allowance are not priced, so they are not added. A Vendr median of $33,500 a year is a separate figure and is not this estimate. Renewal notice rules are on the <a href="../../exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/">ZoomInfo renewal notice page</a>. The May 1, 2025 terms say the agreement is not cancellable.</p>
+  <p>The ZoomInfo year is the package price. A per-seat amount is added only when you type one, times the seats you set. A blank seat field stays unknown and is not treated as $0. A Vendr median of $33,500 a year is a separate figure and is not this estimate. Renewal notice rules are on the <a href="../../exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/">ZoomInfo renewal notice page</a>. The May 1, 2025 terms say the agreement is not cancellable.</p>
 </section>
 <section>
   <h2>Year-1 cost</h2>
@@ -128,8 +128,8 @@ REST = r"""
         </tr>
         <tr>
           <td data-label="Path">ZoomInfo estimate</td>
-          <td data-label="Year 1" id="ap-cell-zi-year">$22,495</td>
-          <td data-label="Seat cost" id="ap-cell-zi-seat">$7,500</td>
+          <td data-label="Year 1" id="ap-cell-zi-year">$3,000</td>
+          <td data-label="Seat cost" id="ap-cell-zi-seat">unknown</td>
           <td data-label="Credits" id="ap-cell-zi-credits">19,800 export credits</td>
         </tr>
         <tr>
@@ -149,7 +149,7 @@ REST = r"""
     <li>Anecdotal. On 20 Jan 2026 a team said a plan near $500 a month lost dialer access mid-plan, and that power dialing is an add-on. <span class="src-cluster"><a class="src-link" href="https://www.reddit.com/r/UseApolloIo/comments/1qido3x/" target="_blank" rel="noopener">r/UseApolloIo</a> <span class="src-date">Accessed 14 Nov 2026.</span></span></li>
     <li>Anecdotal. On 9 Jun 2026 one SDR team said a Professional renewal moved from about $150 a user a month to above $200. <span class="src-cluster"><a class="src-link" href="https://www.reddit.com/r/EntrepreneurRideAlong/comments/1u0y9xj/" target="_blank" rel="noopener">r/EntrepreneurRideAlong</a> <span class="src-date">Accessed 14 Nov 2026.</span></span></li>
   </ul>
-  <p class="summary-caveat">Checked 14 Nov 2026. <span class="src-cluster"><a class="src-link" href="https://www.apollo.io/pricing" target="_blank" rel="noopener">Apollo pricing</a> <span class="src-date">Accessed 14 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.apollo.io/pricing/about-credits" target="_blank" rel="noopener">Apollo credits</a> <span class="src-date">Accessed 14 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://business.linkedin.com/sales-solutions/compare-plans" target="_blank" rel="noopener">Sales Navigator plans</a> <span class="src-date">FAQ updated 27 Sep 2026. Accessed 14 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.zoominfo.com/pricing" target="_blank" rel="noopener">ZoomInfo pricing</a> <span class="src-date">Accessed 14 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.zoominfo.com/legal/ltc_05_01_2025" target="_blank" rel="noopener">ZoomInfo terms, 1 May 2025</a> <span class="src-date">Accessed 14 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.zoominfo.com/ai-information" target="_blank" rel="noopener">ZoomInfo AI information</a> <span class="src-date">Accessed 14 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.getcleed.com/blog/zoominfo-pricing" target="_blank" rel="noopener">Cleed ZoomInfo pricing</a> <span class="src-date">Accessed 14 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.pin.com/blog/zoominfo-pricing/" target="_blank" rel="noopener">Pin ZoomInfo pricing</a> <span class="src-date">Accessed 14 Nov 2026.</span></span></p>
+  <p class="summary-caveat">Checked 14 Nov 2026. <span class="src-cluster"><a class="src-link" href="https://www.apollo.io/pricing" target="_blank" rel="noopener">Apollo pricing</a> <span class="src-date">Accessed 14 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.apollo.io/pricing/about-credits" target="_blank" rel="noopener">Apollo credits</a> <span class="src-date">Accessed 14 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://business.linkedin.com/sales-solutions/compare-plans" target="_blank" rel="noopener">Sales Navigator plans</a> <span class="src-date">FAQ updated 27 Sep 2026. Accessed 14 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.zoominfo.com/pricing" target="_blank" rel="noopener">ZoomInfo pricing</a> <span class="src-date">Accessed 8 Dec 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.zoominfo.com/legal/ltc_05_01_2025" target="_blank" rel="noopener">ZoomInfo terms, 1 May 2025</a> <span class="src-date">Accessed 14 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.zoominfo.com/ai-information" target="_blank" rel="noopener">ZoomInfo AI information</a> <span class="src-date">Accessed 14 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.getcleed.com/blog/zoominfo-pricing" target="_blank" rel="noopener">Cleed ZoomInfo pricing</a> <span class="src-date">Accessed 14 Nov 2026.</span></span> <span class="src-cluster"><a class="src-link" href="https://www.pin.com/blog/zoominfo-pricing/" target="_blank" rel="noopener">Pin ZoomInfo pricing</a> <span class="src-date">Accessed 14 Nov 2026.</span></span></p>
 </section>
 """
 
@@ -248,12 +248,14 @@ function calcApolloYear(input) {
       snYear = snSeat;
     }
   }
-  var ziSeats = Math.max(seats, 3);
+  var ziSeats = seats;
   var ziYear = null;
   var ziSeat = null;
   if (ziPlatform !== null && ziSeatRate !== null) {
     ziSeat = ziSeatRate * ziSeats;
     ziYear = ziPlatform + ziSeat;
+  } else if (ziPlatform !== null) {
+    ziYear = ziPlatform;
   }
   var split = null;
   var splitSeat = null;
@@ -349,7 +351,8 @@ function renderApolloYear() {
   addLine("Apollo seats: " + apMoney(result.apolloSeat) + " for " + result.billed + " billed seats.");
   addLine("Credits: " + apCount(result.emailCredits) + " email credits and " + apCount(result.phoneCredits) + " phone credits. Included " + apCount(result.included) + ". Shortfall " + apCount(result.shortfall) + ". Add-on " + apMoney(result.addonCost) + ".");
   addLine("Sales Navigator: " + apMoney(result.snYear) + ".");
-  addLine("ZoomInfo: platform plus " + apMoney(result.ziSeat) + " for " + result.ziSeats + " seats = " + apMoney(result.ziYear) + ". Export credits " + apCount(result.exports) + ".");
+  if (result.ziSeat === null) addLine("ZoomInfo: package " + apMoney(result.ziYear) + ". Per-seat rate is not published. Export credits " + apCount(result.exports) + ".");
+  else addLine("ZoomInfo: package plus " + apMoney(result.ziSeat) + " for " + result.ziSeats + " seats = " + apMoney(result.ziYear) + ". Export credits " + apCount(result.exports) + ".");
   addLine("Split: Apollo Basic " + apMoney(result.basicYear) + " plus Sales Navigator " + apMoney(result.snYear) + " = " + apMoney(result.split) + ".");
   document.getElementById("ap-cell-year").textContent = apMoney(result.apolloYear);
   document.getElementById("ap-cell-seat").textContent = apMoney(result.apolloSeat);
@@ -396,9 +399,9 @@ def build():
     )
     replacements = (
         ('class="wb-vbar-container"', 'class="wb-vbar-container wb-vbar-separate"'),
-        ('id="shell-row-base" style="flex: 40 1 0px;"', 'id="shell-row-base" style="--wb-bar-share: 21.1%;"'),
-        ('id="shell-row-seats" style="flex: 8 1 0px;"', 'id="shell-row-seats" style="--wb-bar-share: 24%;"'),
-        ('id="shell-row-hidden" style="flex: 52 1 0px;"', 'id="shell-row-hidden" style="--wb-bar-share: 100%;"'),
+        ('id="shell-row-base" style="flex: 40 1 0px;"', 'id="shell-row-base" style="--wb-bar-share: 87.8%;"'),
+        ('id="shell-row-seats" style="flex: 8 1 0px;"', 'id="shell-row-seats" style="--wb-bar-share: 100%;"'),
+        ('id="shell-row-hidden" style="flex: 52 1 0px;"', 'id="shell-row-hidden" style="--wb-bar-share: 55.6%;"'),
         ('id="shell-product">Year-1 total<', 'id="shell-product">Apollo Professional<'),
         ('id="shell-big">$0<', 'id="shell-big">$4,740<'),
         ('id="shell-sub">Matches advertised price ($0 hidden fees).</p>', 'id="shell-sub"></p>'),
@@ -410,7 +413,7 @@ def build():
         ('id="shell-amt-seats">$0<', 'id="shell-amt-seats">$5,399.40<'),
         ('id="shell-title-hidden">Cost above list price<', 'id="shell-title-hidden">ZoomInfo<'),
         ('id="shell-sub-hidden">Fees above the advertised price<', 'id="shell-sub-hidden">Year 1<'),
-        ('id="shell-amt-hidden">$0<', 'id="shell-amt-hidden">$22,495<'),
+        ('id="shell-amt-hidden">$0<', 'id="shell-amt-hidden">$3,000<'),
         ('id="shell-best"></div>', 'id="shell-best">$659.40 less than Sales Navigator.</div>'),
         (
             '<a id="shell-cta" class="btn-cta wb-primary-cta" href="../../go/apollo/" data-track="vendor-cta" data-vendor="apollo" data-cta-location="workbench">Apollo pricing &rarr;</a>',
@@ -444,6 +447,7 @@ def build():
         faqs=None,
         published_date="2026-11-14",
         show_affiliate_note=True,
+        modified_datetime="2026-12-08T12:00:00+00:00",
     )
     copy_to_root(REL)
 

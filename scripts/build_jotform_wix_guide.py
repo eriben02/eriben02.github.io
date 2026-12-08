@@ -182,7 +182,7 @@ def build_jotform_wix_guide():
 
   <div class="table-wrap mobile-cards">
     <table>
-      <caption>2026 Jotform Plans vs. Wix Native Forms &amp; Typeform (Verified Oct 27, 2026)</caption>
+      <caption>Jotform plans and Wix native forms. The Typeform comparison is in the result above.</caption>
       <thead>
         <tr>
           <th>Plan / Platform</th>
@@ -199,40 +199,70 @@ def build_jotform_wix_guide():
 </section>
 
 <script>
+function calcJotformWixCompare(vol, mode) {{
+  var recName = 'Jotform Starter (Free)';
+  var recMo = 0;
+  if (mode === 'hipaa') {{
+    recName = 'Jotform Gold';
+    recMo = 99;
+  }} else if (vol <= 100) {{
+    recName = 'Jotform Starter (Free)';
+    recMo = 0;
+  }} else if (vol <= 1000) {{
+    recName = 'Jotform Bronze (No Branding)';
+    recMo = mode === 'annual' ? 34 : 39;
+  }} else if (vol <= 2500) {{
+    recName = 'Jotform Silver';
+    recMo = mode === 'annual' ? 39 : 49;
+  }} else {{
+    recName = 'Jotform Gold';
+    recMo = mode === 'annual' ? 99 : 129;
+  }}
+  var tfName = 'Typeform Enterprise';
+  var tfMo = null;
+  if (mode !== 'hipaa') {{
+    var monthly = mode === 'monthly';
+    if (vol <= 100) {{ tfName = 'Typeform Basic'; tfMo = monthly ? 39 : 28; }}
+    else if (vol <= 1000) {{ tfName = 'Typeform Plus'; tfMo = monthly ? 79 : 56; }}
+    else {{ tfName = 'Typeform Business'; tfMo = monthly ? 129 : 91; }}
+  }}
+  var recYr = recMo * 12;
+  var tfYr = tfMo === null ? null : tfMo * 12;
+  var verdict = 'unknown';
+  var diff = null;
+  if (tfYr !== null) {{
+    diff = tfYr - recYr;
+    if (diff > 0) verdict = 'jotform';
+    else if (diff < 0) verdict = 'typeform';
+    else verdict = 'same';
+  }}
+  return {{ recName: recName, recMo: recMo, recYr: recYr, tfName: tfName, tfMo: tfMo, tfYr: tfYr, diff: diff, verdict: verdict }};
+}}
 function updateJotformWixCalc() {{
   const vol = parseInt(document.getElementById('jw-vol').value, 10);
   const mode = document.getElementById('jw-billing').value;
   document.getElementById('jw-vol-val').textContent = vol.toLocaleString('en-US');
 
-  let recTier = 'Jotform Starter (Free)';
-  let recMo = 0;
+  const cmp = calcJotformWixCompare(vol, mode);
   let recLimit = '5 forms · 100 submissions/mo · 100 MB storage';
   if (mode === 'hipaa') {{
-    recTier = 'Jotform Gold';
-    recMo = 99;
     recLimit = '100 forms · 10,000 submissions/mo · HIPAA features';
   }} else if (vol <= 100) {{
-    recTier = 'Jotform Starter (Free)';
-    recMo = 0;
     recLimit = '5 forms · 100 submissions/mo · Includes Jotform branding';
   }} else if (vol <= 1000) {{
-    recTier = 'Jotform Bronze (No Branding)';
-    recMo = mode === 'annual' ? 34 : 39;
     recLimit = '25 forms · 1,000 submissions/mo · 1 GB storage';
   }} else if (vol <= 2500) {{
-    recTier = 'Jotform Silver';
-    recMo = mode === 'annual' ? 39 : 49;
     recLimit = '50 forms · 2,500 submissions/mo · 10 GB storage';
   }} else {{
-    recTier = 'Jotform Gold';
-    recMo = mode === 'annual' ? 99 : 129;
     recLimit = '100 forms · 10,000 submissions/mo';
   }}
 
-  const recYr = recMo * 12;
-  const tfMo = mode === 'hipaa' ? 500 : (vol <= 100 ? 25 : (vol <= 1000 ? 50 : 83));
-  const tfYr = tfMo * 12;
-  const savedVsTf = Math.max(0, tfYr - recYr);
+  const recYr = cmp.recYr;
+  const recTier = cmp.recName;
+  var tfMetric = 'unknown';
+  if (cmp.verdict === 'jotform') tfMetric = 'Saves $' + cmp.diff.toLocaleString('en-US') + ' / yr vs. ' + cmp.tfName;
+  else if (cmp.verdict === 'typeform') tfMetric = 'Typeform is cheaper by $' + Math.abs(cmp.diff).toLocaleString('en-US') + ' / yr';
+  else if (cmp.verdict === 'same') tfMetric = 'Same Year-1 list price';
   const modeLabel = mode === 'hipaa' ? 'HIPAA BAA required' : (mode === 'annual' ? 'annual billing' : 'monthly billing');
   const jotformCta = mode === 'hipaa' ? '{JOTFORM_HIPAA_GO}' : '{JOTFORM_PRICING_GO}';
 
@@ -248,9 +278,9 @@ function updateJotformWixCalc() {{
     </div>
     <div class="summary-card result-card card-hidden">
       <div class="summary-label">Hidden Cost Highlight (Typeform &amp; Native Caps)</div>
-      <div class="summary-metric" style="color:var(--rose);">Saves $${{savedVsTf.toLocaleString('en-US')}} / yr vs. Typeform</div>
+      <div class="summary-metric" style="color:var(--rose);">${{tfMetric}}</div>
       <div class="summary-scenario">Based on ${{vol.toLocaleString('en-US')}} submissions/mo (${{modeLabel}})</div>
-      <div class="summary-breakdown">Typeform Free caps at just 10 responses/mo across all forms and requires Enterprise (~$6,000+/yr) for a HIPAA BAA.</div>
+      <div class="summary-breakdown">A HIPAA BAA is on Typeform Enterprise only. That price is not published. Contact sales. <span class="src-cluster"><a class="src-link" href="https://www.typeform.com/pricing/" target="_blank" rel="noopener">Typeform pricing</a> <span class="src-date">Accessed 8 Dec 2026.</span></span></div>
       <div class="summary-actions" style="margin-top:8px;">
         <a class="summary-audit-link" href="../../compare/typeform-vs-jotform-response-limit-and-hipaa-cost/" data-track="internal-audit">Read Typeform vs. Jotform audit &rarr;</a>
       </div>
@@ -375,7 +405,7 @@ updateJotformWixCalc();
         wrap_calculator_shell(body),
         faqs=faqs,
         published_date="2026-10-30",
-        modified_datetime="2026-11-30T06:35:24+00:00",
+        modified_datetime="2026-12-08T12:00:00+00:00",
         extra_schema={
             "@type": "HowTo",
             "name": "How to Embed a B2B Custom Quote Form on Wix Using the Jotform Wix App",
