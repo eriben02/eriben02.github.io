@@ -12,6 +12,13 @@ with open(os.path.join(DATA_DIR, "crm_pricing.json")) as _f:
 assert _PD_PREMIUM["annual_status"] == "verified"
 PD_PREMIUM_LABEL = _PD_PREMIUM["label"]
 PD_PREMIUM_ANNUAL = "%g" % _PD_PREMIUM["annual"]
+with open(os.path.join(DATA_DIR, "crm_pricing.json")) as _f:
+    _HS_STARTER = json.load(_f)["hubspot_sales_hub"]["starter"]
+HS_STARTER_FAQ = (
+    "No. HubSpot Starter is $%d per seat per month and has no mandatory onboarding fee. "
+    "Mandatory onboarding starts on Professional and Enterprise. "
+    "A time-limited new-customer offer is $%d per seat per month billed annually, or $%d billed monthly."
+) % (_HS_STARTER["annual"], _HS_STARTER["promo_annual"], _HS_STARTER["promo_monthly"])
 
 PAGES = [
     {
@@ -384,8 +391,10 @@ function calcStripeDisputes(mrr, txCount, disputePct) {
         """,
         "faqs": [
             ("Can you waive HubSpot's $1,500 or $3,000 onboarding fee in 2026?", "HubSpot waives its direct onboarding fee only if you sign up through an accredited HubSpot Solutions Partner agency (who bills their own retainer) or negotiate a multi-hub annual contract at quarter-end."),
-            ("Do HubSpot Starter plans charge an onboarding fee?", "No. HubSpot Starter ($15/seat/month annual) has $0 mandatory onboarding fee; mandatory onboarding starts on Professional and Enterprise tiers.")
-        ]
+            ("Do HubSpot Starter plans charge an onboarding fee?", HS_STARTER_FAQ),
+        ],
+        "published": "2026-11-30",
+        "modified": "2026-12-08T12:00:00+00:00",
     },
     {
         "rel": "faq/intercom-fin-ai-cost-calculator/index.html",

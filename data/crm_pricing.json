@@ -77,6 +77,19 @@
     "sso": {"value": null, "note": "No SSO tier confirmed on the pricing page; the old Power/Enterprise plan names no longer exist", "source_url": "https://www.pipedrive.com/en/pricing", "status": "unknown", "verified_date": "2026-10-30"},
     "vat": {"value": "exclusive", "source_url": "https://www.pipedrive.com/en/pricing", "status": "verified", "verified_date": "2026-11-29"}
   },
+  "hubspot_sales_hub": {
+    "starter": {
+      "label": "Sales Hub Starter",
+      "annual": 20,
+      "onboarding": 0,
+      "promo_annual": 7,
+      "promo_monthly": 10,
+      "promo_note": "time-limited new-customer offer; Year-1 math uses the standard price",
+      "source_url": "https://www.hubspot.com/products/crm/starter",
+      "status": "verified",
+      "verified_date": "2026-12-08"
+    }
+  },
   "dialer_reference_aircall": {
     "name": "Aircall",
     "source_url": "https://aircall.io/pricing/",

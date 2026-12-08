@@ -1,7 +1,9 @@
 """Builds /exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/ .
 
-Prices and clauses below were read on Oct 28, 2026. ZoomInfo does not publish a
-paid list price. The dollar amounts in the calculator are the visitor's order-form
+Prices and clauses below were read on Oct 28, 2026, except the package
+starting price, which was read on zoominfo.com/pricing on Dec 8, 2026.
+Teams packages start at $3,000 per year. Enterprise is talk to sales.
+The dollar amounts in the calculator are the visitor's order-form
 fee. The +10% and 60-day figures apply only to the License Terms dated March 6, 2024.
 """
 from layout import render_page, wrap_calculator_shell
@@ -36,7 +38,7 @@ body = """
 
 <section class="calc-box" id="zi-summary" aria-labelledby="zi-calc-heading">
   <h2 id="zi-calc-heading" style="margin-top:0;">Notice deadline and renewal cost</h2>
-  <p style="color:var(--muted); margin-bottom:16px;">The $20,000 starting fee is an example you replace with the annual number on your order form. ZoomInfo does not publish a paid list price.</p>
+  <p style="color:var(--muted); margin-bottom:16px;">The $20,000 starting fee is an example you replace with the annual number on your order form.</p>
   <div class="calc-grid">
     <div class="control-group">
       <label for="zi-end">Contract end date</label>
@@ -196,7 +198,7 @@ body = """
             </tr>
             <tr>
               <td data-label="Scenario"><strong>Apollo Professional</strong></td>
-              <td data-label="What it prices">5 users x $79/seat/mo billed annually ($4,740). Monthly billing is $99/seat. 48,000 credits per seat per year on annual, granted upfront. A phone number costs 8 credits. Credits do not roll over. Not a ZoomInfo license.</td>
+              <td data-label="What it prices">5 users x $79/seat/mo billed annually ($4,740). 48,000 credits per seat per year, granted upfront. A phone number costs 8 credits. Credits do not roll over. Not a ZoomInfo license.</td>
               <td data-label="Per year">$4,740</td>
               <td data-label="Term the formula uses">1 year of seats, annual billing</td>
               <td data-label="Full-term total">$4,740</td>
@@ -254,64 +256,32 @@ body = """
 
 <section aria-labelledby="zi-price-heading">
   <h2 id="zi-price-heading">Pricing, credits, and seat minimums we could verify</h2>
-  <p class="section-tldr">Paid ZoomInfo pricing is quote-based. Where a dollar figure is not on an official page, it is not in this table.</p>
+  <p class="section-tldr">Where a dollar figure is not on an official page, it is not in this table.</p>
   <div class="table-wrap mobile-cards">
     <table>
-      <caption>What ZoomInfo publishes about packages and credits (checked Oct 28, 2026). Dollar prices for paid plans are not on these pages.</caption>
+      <caption>Packages on zoominfo.com/pricing, checked 8 Dec 2026.</caption>
       <thead>
         <tr><th>Package named on zoominfo.com/pricing</th><th>Published price</th><th>Credits or limits that are printed</th><th>Status</th></tr>
       </thead>
       <tbody>
         <tr>
-          <td data-label="Package"><strong>ZoomInfo Lite</strong><div class="source-inline">Verified source: <a href="https://pipeline.zoominfo.com/sales/how-much-does-zoominfo-cost" target="_blank" rel="noopener">ZoomInfo article</a> and <a href="https://www.zoominfo.com/ai-information" target="_blank" rel="noopener">AI information page</a></div></td>
-          <td data-label="Published price">$0. No credit card and no annual commitment, per ZoomInfo's own article and the October 2026 AI information page.</td>
-          <td data-label="Credits or limits">The article says 10 monthly credits. It also says 25 with Community Edition. The AI information page renames Community Edition to ZoomInfo Lite and does not repeat 25, so we do not treat 25 as current.</td>
+          <td data-label="Package"><strong>Teams</strong><div class="source-inline">Verified source: <a href="https://www.zoominfo.com/pricing" target="_blank" rel="noopener">ZoomInfo pricing</a></div></td>
+          <td data-label="Published price">Starting at $3,000 per year.</td>
+          <td data-label="Credits or limits">Unlimited seats are included. The page does not print a per-seat rate. It describes paying once per record for 12 months, or an unmetered option, and it does not print a credit total.</td>
           <td data-label="Status"><span class="status-pill status-verified">Verified</span></td>
         </tr>
         <tr>
-          <td data-label="Package"><strong>ZoomInfo Professional</strong></td>
-          <td data-label="Published price">Not published. The pricing page says "Start free trial" and the FAQ says price depends on features, licenses, and credit usage.</td>
-          <td data-label="Credits or limits">No credit count printed on the sales package card.</td>
-          <td data-label="Status"><span class="status-pill status-estimated">Quote only</span></td>
-        </tr>
-        <tr>
-          <td data-label="Package"><strong>Copilot Advanced</strong></td>
-          <td data-label="Published price">Not published.</td>
-          <td data-label="Credits or limits">Feature list only (intent, workflows, buying groups). The October 2026 AI information page says Copilot is no longer the current product name and points to GTM Workspace.</td>
-          <td data-label="Status"><span class="status-pill status-estimated">Quote only</span></td>
-        </tr>
-        <tr>
-          <td data-label="Package"><strong>Copilot Enterprise</strong></td>
-          <td data-label="Published price">Not published.</td>
-          <td data-label="Credits or limits">Feature list only, including a dedicated customer service manager and white-glove onboarding. No onboarding dollar fee is printed.</td>
-          <td data-label="Status"><span class="status-pill status-estimated">Quote only</span></td>
-        </tr>
-        <tr>
-          <td data-label="Package"><strong>Marketing Demand</strong></td>
-          <td data-label="Published price">Not published. "Get a demo."</td>
-          <td data-label="Credits or limits">75,000 included credits and 25 intent topics.</td>
-          <td data-label="Status"><span class="status-pill status-verified">Credits verified, price quote-only</span></td>
-        </tr>
-        <tr>
-          <td data-label="Package"><strong>ABM Lite</strong></td>
-          <td data-label="Published price">Not published.</td>
-          <td data-label="Credits or limits">100 intent topics. Display network: 10 active campaigns and 10,000 accounts. No credit total printed on the card.</td>
-          <td data-label="Status"><span class="status-pill status-verified">Limits verified, price quote-only</span></td>
-        </tr>
-        <tr>
-          <td data-label="Package"><strong>ABM Enterprise</strong></td>
-          <td data-label="Published price">Not published.</td>
-          <td data-label="Credits or limits">150,000 included credits and unlimited intent topics.</td>
-          <td data-label="Status"><span class="status-pill status-verified">Credits verified, price quote-only</span></td>
+          <td data-label="Package"><strong>Enterprise</strong><div class="source-inline">Verified source: <a href="https://www.zoominfo.com/pricing" target="_blank" rel="noopener">ZoomInfo pricing</a></div></td>
+          <td data-label="Published price">Not published. Talk to sales.</td>
+          <td data-label="Credits or limits">Everything in Teams, plus the extras on the card. Unlimited seats are included. No dollar price is printed.</td>
+          <td data-label="Status"><span class="status-pill status-verified">Price not published</span></td>
         </tr>
       </tbody>
     </table>
   </div>
   <ul class="key-list">
-    <li><strong>One export, one credit:</strong> the pricing FAQ says a credit is the export of one professional or company profile, including from the main platform, the ReachOut Chrome extension, or an API call from an integration.</li>
-    <li><strong>Bulk-credit minimum:</strong> the same FAQ says packaged integrations have a base cost and require a minimum purchase of bulk credits. It does not print that minimum or that base cost.</li>
-    <li><strong>No fixed seat price:</strong> the October 2026 AI information page says ZoomInfo does not use fixed seat tiers, and that third-party figures such as "$14,995 per year" and "Professional / Advanced / Elite" are estimates or out of date. The pricing page still uses the Professional and Copilot names. We show both statements and do not treat either as a dollar rate.</li>
-    <li><strong>Paid plans are described as annual:</strong> ZoomInfo's own cost article says paid plans are billed annually and that there is no standard monthly option. It also says paid plans include a minimum number of seats, without saying what that number is. Lite has no seat minimum.</li>
+    <li><strong>Third-party seat prices:</strong> the October 2026 AI information page says figures such as "$14,995 per year" are out of date.</li>
+    <li><strong>Older package names are not on this page:</strong> the package names and credit totals from the 28 Oct 2026 read are not printed on the current pricing page, so they are not listed as current prices.</li>
   </ul>
 </section>
 
@@ -358,7 +328,7 @@ body = """
     <li><strong>2025 terms:</strong> the uplift slider starts at 0% because the May 1, 2025 document states no percentage. The chart then shows one year only. A multi-year order form could commit you for longer. That length is not in the published May 2025 terms.</li>
     <li><strong>Negotiated bar:</strong> your percent change applied to the current annual fee, for the same number of years as the extension in 2024 mode (one year in 2025 mode). It is a planning number, not a quote ZoomInfo has offered.</li>
     <li><strong>Close CRM is not a data-license substitute:</strong> Growth is $99 per user per month billed annually and Essentials is $35, from close.com/pricing on Oct 28, 2026. Those totals are seat licenses only. They do not include a ZoomInfo-scale contact database, and they do not include calling or SMS usage.</li>
-    <li><strong>Apollo Professional is a published seat price, not a ZoomInfo swap:</strong> On apollo.io/pricing, checked Oct 29, 2026, Professional is $79 per seat per month billed annually, or $99 per seat per month billed monthly. Annual billing includes 48,000 credits per seat for the year, granted upfront. Monthly billing includes 4,000 credits that month. An email costs 1 credit and a phone number costs 8. Credits are pooled and do not roll over. Basic is $49 per seat per month billed annually ($65 monthly, 2,500 credits that month, or 30,000 per seat per year on annual). Organization is $119 per seat per month billed annually with a 3-seat minimum and 72,000 credits per seat per year. The pricing page marks Organization as annual only. Every seat on an account is the same plan. The table uses Professional times the seat count you set for the Close rows. Cognism and Lusha still have no public price we checked, so they are not in the table.</li>
+    <li><strong>Apollo Professional is a published seat price, not a ZoomInfo swap:</strong> On apollo.io/pricing, annual cards checked 8 Dec 2026, Professional is $79 per seat per month billed annually. Annual billing includes 48,000 credits per seat for the year, granted upfront. An email costs 1 credit and a phone number costs 8. Credits are pooled and do not roll over. Basic is $49 per seat per month billed annually with 30,000 credits per seat per year. Organization is Custom. Its seat price and credit pool are not published. Every seat on an account is the same plan. The table uses Professional times the seat count you set for the Close rows. Cognism and Lusha still have no public price we checked, so they are not in the table.</li>
     <li><strong>Not legal advice:</strong> the ordering document you signed controls. The help-center article on opting out of automatic renewal did not return readable text without a login, so it is not quoted. We also did not find a public X post we could quote.</li>
   </ul>
 </section>
@@ -368,12 +338,12 @@ body = """
   <ol class="key-list" style="font-size:0.9rem;">
     <li>Verified source: <a href="https://www.zoominfo.com/legal/ltc_03_06_2024" target="_blank" rel="noopener">ZoomInfo License Terms, version March 6, 2024, sections 2.1, 3.1, and 3.2</a>. Read Oct 28, 2026.</li>
     <li>Verified source: <a href="https://www.zoominfo.com/legal/ltc" target="_blank" rel="noopener">ZoomInfo License Terms, version May 1, 2025, sections 3.1, 3.2, and 13.6</a>. Read Oct 28, 2026. This is the live /legal/ltc page.</li>
-    <li>Verified source: <a href="https://www.zoominfo.com/pricing" target="_blank" rel="noopener">ZoomInfo pricing and plans</a>, including the credit FAQ and the Marketing Demand (75,000 credits) and ABM Enterprise (150,000 credits) cards. Read Oct 28, 2026.</li>
+    <li>Verified source: <a href="https://www.zoominfo.com/pricing" target="_blank" rel="noopener">ZoomInfo pricing and plans</a>. Read 8 Dec 2026.</li>
     <li>Verified source: <a href="https://www.zoominfo.com/ai-information" target="_blank" rel="noopener">ZoomInfo AI information page</a>, last updated October 2026. States that fixed seat tiers and third-party prices such as $14,995 are not current.</li>
     <li>Verified source: <a href="https://pipeline.zoominfo.com/sales/how-much-does-zoominfo-cost" target="_blank" rel="noopener">ZoomInfo, "How Much Does ZoomInfo Cost?"</a>. Lite at 10 monthly credits, paid plans annual and quote-based, seat minimum mentioned but not numbered.</li>
     <li>Verified source: <a href="https://www.zoominfo.com/legal/ringlead-customer-agreement" target="_blank" rel="noopener">RingLead master services agreement, section 2</a>. 60 days and up to 5% a year. A different contract.</li>
     <li>Verified source: <a href="https://www.close.com/pricing" target="_blank" rel="noopener">Close pricing</a>. Essentials $35 per user per month annual, Growth $99. Read Oct 28, 2026.</li>
-    <li>Verified source: <a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">Apollo pricing</a>. Read Oct 29, 2026. Free $0 (900 credits per seat per year, granted monthly). Basic $49/seat/month billed annually (30,000 credits per seat per year) or $65 billed monthly (2,500 credits). Professional $79/seat/month billed annually (48,000 credits per seat per year, granted upfront) or $99 billed monthly (4,000 credits). Organization $119/seat/month billed annually, minimum 3 seats, 72,000 credits per seat per year. The monthly toggle labels Organization annual only. Credits do not roll over. Email is 1 credit, a phone number is 8.</li>
+    <li>Verified source: <a href="https://www.apollo.io/pricing" target="_blank" rel="noopener">Apollo pricing</a>. Annual cards read 8 Dec 2026. Free $0 (900 credits per seat per year, granted monthly). Basic $49/seat/month billed annually (30,000 credits per seat per year). Professional $79/seat/month billed annually (48,000 credits per seat per year, granted upfront). Organization is Custom. Its price is not published. Credits do not roll over. Email is 1 credit, a phone number is 8.</li>
     <li><a href="https://www.trustpilot.com/review/zoominfo.com?page=4" target="_blank" rel="noopener">Trustpilot reviews</a>, Dec 30, 2025 and Nov 25, 2025.</li>
     <li><a href="https://www.bbb.org/us/wa/vancouver/profile/digital-marketing/zoominfo-1296-22673812/complaints?page=2" target="_blank" rel="noopener">BBB complaints</a>, including the Apr 24, 2025 dissolution complaint.</li>
     <li><a href="https://www.reddit.com/r/legal/comments/142rcsu/can_zoominfo_sue_me_for_not_notifying_of_my/" target="_blank" rel="noopener">r/legal, June 6, 2023</a> and <a href="https://www.reddit.com/r/Recruiter_Advice/comments/1n2q3go/zooinfo_contract_is_a_nightmare_to_get_out_of_do/" target="_blank" rel="noopener">r/Recruiter_Advice, Aug 28, 2025</a>. Indexed text. Direct refetch blocked.</li>
@@ -563,7 +533,7 @@ function renderZoomInfo() {
     { name: version === '2024' ? 'March 2024 extension formula' : 'May 2025 terms, your uplift %', what: version === '2024' ? 'Annual fee + 10% + discount added back' : 'No formula printed. Using your uplift slider.', per: calc.extensionAnnual, term: version === '2024' ? ('Longer of initial term or 1 year (' + termLabel + ')') : '1 year (length not stated in the May 2025 terms)', total: calc.extensionTotal, cta: version === '2024' ? 'Read the March 6, 2024 clause' : 'Read the May 1, 2025 terms', href: version === '2024' ? 'https://www.zoominfo.com/legal/ltc_03_06_2024' : 'https://www.zoominfo.com/legal/ltc', vendor: 'zoominfo' },
     { name: 'Close CRM Essentials', what: seats + ' user' + (seats === 1 ? '' : 's') + ' x $35/mo annual. CRM, email, calling. Not a contact database.', per: closeEss, term: '1 year of licenses', total: closeEss, cta: 'View Close pricing', href: '/go/close', vendor: 'close-crm' },
     { name: 'Close CRM Growth', what: seats + ' user' + (seats === 1 ? '' : 's') + ' x $99/mo annual. Adds workflows and a power dialer. Calling minutes are extra.', per: closeGrowth, term: '1 year of licenses', total: closeGrowth, cta: 'View Close pricing', href: '/go/close', vendor: 'close-crm' },
-    { name: 'Apollo Professional', what: seats + ' user' + (seats === 1 ? '' : 's') + ' x $79/seat/mo billed annually ($99/seat if billed monthly). 48,000 credits per seat per year on annual, granted upfront. A phone number is 8 credits. Credits do not roll over. Not a ZoomInfo license.', per: seats * 79 * 12, term: '1 year of seats, annual billing', total: seats * 79 * 12, cta: 'View Apollo pricing', href: '/go/apollo', vendor: 'apollo' }
+    { name: 'Apollo Professional', what: seats + ' user' + (seats === 1 ? '' : 's') + ' x $79/seat/mo billed annually. 48,000 credits per seat per year, granted upfront. A phone number is 8 credits. Credits do not roll over. Not a ZoomInfo license.', per: seats * 79 * 12, term: '1 year of seats, annual billing', total: seats * 79 * 12, cta: 'View Apollo pricing', href: '/go/apollo', vendor: 'apollo' }
   ];
   document.getElementById('zi-tbody').innerHTML = tableRows.map(function(r) {
     return '<tr>'
@@ -625,7 +595,7 @@ faqs = [
     ),
     (
         "What does the March 6, 2024 extension cost?",
-        "Section 3.2 prices the extension at the annualized subscription fee, plus 10% of that fee, plus any applied discount, multiplied by the length of the term in years. The extension runs for the initial term or one year, whichever is longer. On a $20,000 annual fee with no discount, that is $22,000 per year. The $20,000 is an example, not a ZoomInfo list price. ZoomInfo does not publish paid prices.",
+        "Section 3.2 prices the extension at the annualized subscription fee, plus 10% of that fee, plus any applied discount, multiplied by the length of the term in years. The extension runs for the initial term or one year, whichever is longer. On a $20,000 annual fee with no discount, that is $22,000 per year. The $20,000 is an example, not a ZoomInfo list price.",
     ),
     (
         "Can I cancel ZoomInfo in the middle of the term?",
@@ -633,7 +603,7 @@ faqs = [
     ),
     (
         "How much does ZoomInfo cost in 2026, and what is the seat minimum?",
-        "Paid plans are quote-based. The pricing page names Professional, Copilot Advanced, Copilot Enterprise, Marketing Demand (75,000 included credits), ABM Lite, and ABM Enterprise (150,000 included credits) without dollar prices. ZoomInfo Lite is free and ZoomInfo's own article says it includes 10 monthly credits and no seat minimum. That article says paid plans include a minimum number of seats but does not print the number. The October 2026 AI information page says ZoomInfo does not use fixed seat tiers and that figures such as $14,995 a year are out of date.",
+        "Teams starts at $3,000 per year. Enterprise is talk to sales, and that price is not published. The pricing page does not print a per-seat rate. Unlimited seats are included on both packages.",
     ),
     (
         "Is Close CRM a lower-cost replacement for ZoomInfo?",
@@ -641,14 +611,14 @@ faqs = [
     ),
     (
         "How does Apollo Professional compare with a ZoomInfo renewal on price?",
-        "Apollo publishes a seat price. ZoomInfo paid plans do not. On apollo.io/pricing, checked Oct 29, 2026, Professional is $79 per seat per month billed annually, or $99 per seat per month billed monthly. Five seats on annual billing are $4,740 for the year. That row is lower than the $20,000 example fee on this page, and higher than Close Essentials at the same seat count. It is not the same product. Annual Professional includes 48,000 credits per seat for the year, granted upfront. A phone number costs 8 credits, unused credits expire, and every seat on the account must be the same plan. Basic is $49 per seat per month billed annually. Organization is $119 per seat per month billed annually with a 3-seat minimum. The chart still prices your ZoomInfo order form, not an Apollo quote.",
+        "Apollo publishes a seat price. On apollo.io/pricing, annual cards checked 8 Dec 2026, Professional is $79 per seat per month billed annually. Five seats on annual billing are $4,740 for the year. That row is lower than the $20,000 example fee on this page, and higher than Close Essentials at the same seat count. It is not the same product. Annual Professional includes 48,000 credits per seat for the year, granted upfront. A phone number costs 8 credits, unused credits expire, and every seat on the account must be the same plan. Basic is $49 per seat per month billed annually. Organization is Custom, and that price is not published. The chart still prices your ZoomInfo order form, not an Apollo quote.",
     ),
 ]
 
 extra = {
     "@type": "Dataset",
     "name": "ZoomInfo renewal notice and extension formula (checked 2026-10-28)",
-    "description": "March 6, 2024 60-day Extension Date and annualized fee plus 10% plus applied discount, compared with the May 1, 2025 terms that omit both, plus published credit counts and the free Lite plan.",
+    "description": "March 6, 2024 60-day Extension Date and annualized fee plus 10% plus applied discount, compared with the May 1, 2025 terms that omit both.",
     "creator": {"@type": "Organization", "name": "SaaSBill Editorial"},
     "dateModified": "2026-10-28",
     "isBasedOn": [LTC_2024, LTC_2025, PRICING, AI_INFO, COST_ARTICLE, RINGLEAD, CLOSE_PRICING, APOLLO_PRICING, HELP],
@@ -664,5 +634,5 @@ render_page(
     faqs=faqs,
     extra_schema=extra,
     published_date="2026-10-28",
-    modified_datetime="2026-11-30T06:35:24+00:00",
+    modified_datetime="2026-12-08T12:00:00+00:00",
 )

@@ -98,7 +98,7 @@ class TestPipedriveYear1Math(unittest.TestCase):
 
     def test_starter_can_be_the_lower_exact_total(self):
         result = calc("hs", tier="starter")
-        self.assertEqual(result["hubspot"]["total"], 5 * 15 * 12)
+        self.assertEqual(result["hubspot"]["total"], 5 * 20 * 12)
         self.assertEqual(result["lowest"], "hubspot")
 
 

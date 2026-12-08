@@ -1065,11 +1065,32 @@ function apolloYear() {
   const zero = box.fn(Object.assign({}, base, { plan: "basic", billing: "monthly", seats: 1, emails: 3000, phones: 0, addon: "0" }));
   check(zero.addonCost === 0 && zero.apolloYear === 78000, "an entered zero is a real zero");
   const ziSmall = box.fn(Object.assign({}, base, { seats: 1 }));
-  check(ziSmall.ziSeats === 3 && ziSmall.ziYear === 1949500, "zoominfo estimate keeps a 3-seat minimum");
+  check(ziSmall.ziSeats === 1 && ziSmall.ziYear === 1649500, "zoominfo per-seat quote uses the seats you set");
+  const teams = box.fn(Object.assign({}, base, { ziPlatform: 3000, ziSeat: "" }));
+  check(teams.ziYear === 300000 && teams.ziSeat === null, "blank seat uses the Teams starting price");
   const monthly = box.fn(Object.assign({}, base, { billing: "monthly" }));
   check(monthly.apolloYear === 594000 && monthly.snYear === 719940, "monthly rates are not the annual rates");
   const free = box.fn(Object.assign({}, base, { plan: "free", emails: 0, phones: 0 }));
   check(free.apolloYear === 0 && free.included === 4500, "free is a published zero");
+}
+
+function jotformWixTypeform() {
+  const html = fs.readFileSync(path.join(root, "guides/jotform-wix-app-setup-and-pricing-guide/index.html"), "utf8");
+  const fn = extractBalanced(html, "function calcJotformWixCompare");
+  check(!!fn, "missing Jotform Wix Typeform comparison");
+  check(html.indexOf("~$6,000") === -1 && html.indexOf("$6,000+/yr") === -1, "Typeform Enterprise price is not invented");
+  check(html.indexOf("? 25") === -1 && html.indexOf("? 50") === -1 && html.indexOf(": 83") === -1, "old Typeform monthly rates are gone");
+  const box = {};
+  vm.createContext(box);
+  vm.runInContext(fn + "\nthis.fn = calcJotformWixCompare;", box);
+  const def = box.fn(500, "annual");
+  check(def.tfName === "Typeform Plus" && def.tfYr === 672 && def.recYr === 408 && def.diff === 264 && def.verdict === "jotform", "500 annual saves $264 vs Plus " + JSON.stringify(def));
+  const high = box.fn(5000, "annual");
+  check(high.tfName === "Typeform Business" && high.tfYr === 1092 && high.recYr === 1188 && high.diff === -96 && high.verdict === "typeform", "5000 annual Typeform is cheaper by $96 " + JSON.stringify(high));
+  const monthly = box.fn(500, "monthly");
+  check(monthly.tfMo === 79 && monthly.recMo === 39 && monthly.verdict === "jotform", "monthly toggle uses Plus $79 and Bronze $39");
+  const hipaa = box.fn(500, "hipaa");
+  check(hipaa.tfYr === null && hipaa.verdict === "unknown" && hipaa.recYr === 1188, "HIPAA Typeform price stays unknown");
 }
 
 function main() {
@@ -1095,6 +1116,7 @@ function main() {
   hubspotPayments();
   esignYear1();
   apolloYear();
+  jotformWixTypeform();
   jotformTeamYear1();
   cloudflareBeacon();
   if (errors.length) {
