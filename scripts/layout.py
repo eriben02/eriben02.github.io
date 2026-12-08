@@ -331,6 +331,7 @@ CRAWL_DIRECTORY = [
     ("Payment Processors", [
         ("pricing/stripe-billing-0-7-percent-recurring-tax-calculator/index.html", "Stripe Billing 0.7% recurring revenue tax"),
         ("pricing/stripe-micro-subscription-fixed-fee-calculator/index.html", "Stripe fees on a $1 subscription"),
+        ("pricing/stripe-uk-vs-square-card-fees-year-1-calculator/index.html", "Stripe UK vs Square Year-1 card fees"),
         ("faq/stripe-vs-paddle-true-cost/index.html", "Stripe vs Paddle vs Whop true cost"),
         ("compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/index.html", "Gumroad vs Whop vs Lemon Squeezy take rate"),
         ("exit/stripe-shopify-paddle-frozen-funds-alternatives/index.html", "Stripe, Shopify and Paddle frozen funds"),
@@ -434,6 +435,7 @@ def render_related_links(rel_path, prefix):
         ("pricing/zendesk-ai-resolution-and-automated-outcome-cost/index.html", "Zendesk automated resolution cost", "Year-1 total with the seat add-on and the per-resolution cost."),
         ("pricing/stripe-billing-0-7-percent-recurring-tax-calculator/index.html", "Stripe Billing 0.7% Fee, Tax &amp; Chargeback Calculator", "Recurring revenue tax, Stripe Tax, and subscription chargebacks versus Whop and Paddle."),
         ("pricing/stripe-micro-subscription-fixed-fee-calculator/index.html", "Stripe fees on a $1 subscription", "Fixed card fee on a $1 to $10 monthly plan, versus yearly billing and ACH."),
+        ("pricing/stripe-uk-vs-square-card-fees-year-1-calculator/index.html", "Stripe UK vs Square Year-1 card fees", "Year-1 Stripe UK and Square UK card fees for online and in-person sales."),
         ("compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/index.html", "Gumroad vs. Whop vs. Lemon Squeezy Take-Rate &amp; Chargeback Calculator", "10%, 2.7%, and 5% take rates plus dispute fees."),
         ("exit/stripe-shopify-paddle-frozen-funds-alternatives/index.html", "Stripe, Shopify &amp; Paddle Frozen Funds &amp; Reserve Calculator", "25% rolling reserves, payout holds, and the chargeback rate that triggers a freeze."),
         ("chargeback-fee-and-recovery-calculator/index.html", "Stripe, Shopify &amp; Paddle Chargeback Cost Calculator", "Dispute fees, manual prep, and automated recovery."),
@@ -599,6 +601,12 @@ def render_related_links(rel_path, prefix):
             jotform_tier_rel,
             jotform_team_rel,
             sign_rel,
+        ]
+    elif rel_path == "pricing/stripe-uk-vs-square-card-fees-year-1-calculator/index.html":
+        preferred = [
+            "pricing/stripe-micro-subscription-fixed-fee-calculator/index.html",
+            "pricing/stripe-billing-0-7-percent-recurring-tax-calculator/index.html",
+            "pricing/hubspot-payments-vs-stripe-platform-fee-year-1-cost/index.html",
         ]
     elif rel_path == "pricing/stripe-micro-subscription-fixed-fee-calculator/index.html":
         preferred = [

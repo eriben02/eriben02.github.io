@@ -41,6 +41,7 @@
 - [Zendesk AI Outcome Pricing Calculator](https://saasbill.io/pricing/zendesk-ai-resolution-and-automated-outcome-cost/): Per-verified-resolution overage ($1.50/$2.00) vs. Freshdesk & Help Scout.
 - [Stripe Billing 0.7% Recurring Tax Calculator](https://saasbill.io/pricing/stripe-billing-0-7-percent-recurring-tax-calculator/): Stripe 2.9% + 0.7% Billing + 0.5% Tax vs. Whop & Paddle.
 - [Stripe fees on a $1 subscription](https://saasbill.io/pricing/stripe-micro-subscription-fixed-fee-calculator/): On a $1 domestic card charge, Stripe's 2.9% + $0.30 is $0.33 (33%). Billed yearly at $12 it is $0.65 (5.4%). Checked 1 Dec 2026.
+- [Stripe UK vs Square Year-1 fees](https://saasbill.io/pricing/stripe-uk-vs-square-card-fees-year-1-calculator/): On £10,000 a month online and £5,000 in person, Square is £4,041.00 and Stripe is £4,212.00. Checked 8 Dec 2026.
 - [Gumroad vs. Whop vs. Lemon Squeezy Net Payout Calculator](https://saasbill.io/compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/): Creator & SaaS take rates.
 - [Stripe, Shopify Payments & Paddle Payout Holds Matrix](https://saasbill.io/exit/stripe-shopify-paddle-frozen-funds-alternatives/): Rolling reserve simulator and MoR token lock-in audit.
 - [PayPal 180-Day Permanent Limitation Calculator](https://saasbill.io/exit/paypal-180-day-permanent-limitation-fund-recovery/): Frozen cashflow calculator & multi-PSP failover with Whop.
