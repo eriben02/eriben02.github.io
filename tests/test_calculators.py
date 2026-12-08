@@ -670,7 +670,8 @@ class TestSaaSBillCalculators(unittest.TestCase):
 
         with open(os.path.join(PUBLIC_DIR, "sitemap.xml"), encoding="utf-8") as f:
             sitemap = f.read()
-        self.assertEqual(sitemap.count("<url><loc>"), 51)
+        self.assertEqual(sitemap.count("<url><loc>"), 52)
+        self.assertIn("https://saasbill.io/pricing/stripe-uk-vs-square-card-fees-year-1-calculator/", sitemap)
         self.assertIn("https://saasbill.io/pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/", sitemap)
         self.assertIn("https://saasbill.io/pricing/jotform-multi-user-vs-enterprise-year-1-cost/", sitemap)
         self.assertIn("https://saasbill.io/pricing/pandadoc-vs-docusign-vs-jotform-sign-year-1-cost/", sitemap)
@@ -962,7 +963,7 @@ class TestSaaSBillCalculators(unittest.TestCase):
             self.assertNotIn("may earn a commission", html, rel)
             self.assertNotIn("calc-affiliate-disclosure", html, rel)
             self.assertNotIn("Paid Partnership", html, rel)
-            if loc.startswith("/ai-act") or loc.startswith("/compliance/okta-vs-workos-vs-1password-sso-tax-calculator") or loc.startswith("/compare/deel-vs-rippling-eor-hidden-fx-and-offboarding-fees") or loc.startswith("/compliance/ai-voice-and-transcription-hipaa-baa-matrix-2026") or loc.startswith("/pricing/chargeflow-vs-stripe-smart-disputes-year-1-cost") or loc.startswith("/pricing/hubspot-payments-vs-stripe-platform-fee-year-1-cost"):
+            if loc.startswith("/ai-act") or loc.startswith("/compliance/okta-vs-workos-vs-1password-sso-tax-calculator") or loc.startswith("/compare/deel-vs-rippling-eor-hidden-fx-and-offboarding-fees") or loc.startswith("/compliance/ai-voice-and-transcription-hipaa-baa-matrix-2026") or loc.startswith("/pricing/chargeflow-vs-stripe-smart-disputes-year-1-cost") or loc.startswith("/pricing/hubspot-payments-vs-stripe-platform-fee-year-1-cost") or loc.startswith("/pricing/stripe-uk-vs-square-card-fees-year-1-calculator"):
                 self.assertNotIn(footer, html, rel)
                 self.assertNotIn('class="footer-disclosure"', html, rel)
                 self.assertNotIn("/go/1password", html, rel)
