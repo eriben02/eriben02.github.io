@@ -433,11 +433,43 @@ def body(prefix):
     return html.replace("<script>\n", "<script>\n" + WORKBENCH_JS + "\n", 1)
 
 
+KEPT_URL = "https://saasbill.io/chargeback-fee-and-recovery-calculator/"
+OLD_REL = "pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/index.html"
+REDIRECT_HTML = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chargeback cost calculator</title>
+  <link rel="canonical" href="%s" />
+  <meta http-equiv="refresh" content="0; url=%s" />
+  <meta name="robots" content="noindex" />
+  <script>location.replace("%s");</script>
+</head>
+<body>
+  <p><a href="%s">Chargeback cost calculator</a></p>
+</body>
+</html>
+""" % (KEPT_URL, KEPT_URL, KEPT_URL, KEPT_URL)
+
+
 def copy_to_root(rel):
     src = os.path.join(PUBLIC_DIR, rel)
     dst = os.path.join(BASE_DIR, rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     shutil.copyfile(src, dst)
+
+
+def write_redirect():
+    if "\u2014" in REDIRECT_HTML or "&mdash;" in REDIRECT_HTML:
+        raise SystemExit("em dash in the chargeback redirect")
+    if "/go/" in REDIRECT_HTML:
+        raise SystemExit("do not add a /go/ link on the chargeback redirect")
+    for base in (PUBLIC_DIR, BASE_DIR):
+        path = os.path.join(base, OLD_REL)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(REDIRECT_HTML)
 
 
 def build():
@@ -451,25 +483,17 @@ def build():
         raise SystemExit("do not print 0.40% as a Chargeback Protection price")
     if blob.count("The 65% win rate is our planning assumption, not a Chargeflow figure. Adjust it to yours.") != 1:
         raise SystemExit("the 65% assumption sentence must appear once")
-    pages = (
-        ("chargeback-fee-and-recovery-calculator/index.html", "/chargeback-fee-and-recovery-calculator/", "../"),
-        (
-            "pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/index.html",
-            "/pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/",
-            "../../",
-        ),
+    render_page(
+        "chargeback-fee-and-recovery-calculator/index.html",
+        TITLE,
+        DESCRIPTION,
+        "/chargeback-fee-and-recovery-calculator/",
+        body("../"),
+        faqs=None,
+        published_date="2026-10-30",
     )
-    for rel, canonical, prefix in pages:
-        render_page(
-            rel,
-            TITLE,
-            DESCRIPTION,
-            canonical,
-            body(prefix),
-            faqs=None,
-            published_date="2026-10-30",
-        )
-        copy_to_root(rel)
+    copy_to_root("chargeback-fee-and-recovery-calculator/index.html")
+    write_redirect()
 
 
 if __name__ == "__main__":

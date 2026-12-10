@@ -40,6 +40,8 @@ function walkHtml(dir, out) {
       if (name === "preview" || name === "node_modules" || (name === "go" && dir === pub)) continue;
       walkHtml(full, out);
     } else if (name.endsWith(".html") && name !== "preview.html" && !/^google[0-9a-f]+\.html$/.test(name)) {
+      // Static redirect to the kept chargeback calculator. It has no dispatcher.
+      if (full.endsWith("pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/index.html")) continue;
       out.push(full);
     }
   }
@@ -291,7 +293,12 @@ function chargebackMath() {
   check(html.indexOf("0.4%") === -1 && html.indexOf("0.40%") === -1, "do not use 0.40% as a Chargeback Protection price");
   check(html.indexOf("Chargeback Protection is not listed") !== -1, "Chargeback Protection status note");
   const mirror = read("pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/index.html");
-  check(mirror.indexOf("0.4%") === -1 && mirror.indexOf("Chargeback Protection is not listed") !== -1, "mirror drops the 0.40% claim");
+  const kept = "https://saasbill.io/chargeback-fee-and-recovery-calculator/";
+  check(mirror.indexOf('rel="canonical" href="' + kept + '"') !== -1, "old chargeback URL canonical");
+  check(mirror.indexOf('content="0; url=' + kept + '"') !== -1, "old chargeback URL meta refresh");
+  check(mirror.indexOf('location.replace("' + kept + '")') !== -1, "old chargeback URL location.replace");
+  check(mirror.indexOf('content="noindex"') !== -1, "old chargeback URL noindex");
+  check(mirror.indexOf("function calcChargeback") === -1, "old chargeback URL is not a second calculator");
 }
 
 function namedPaymentFns() {

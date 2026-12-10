@@ -1,7 +1,8 @@
 """Builds /compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/ (published 2026-10-27).
-All prices and BAA rules verified 2026-10-27 against the sources listed in SOURCES.
-Unverifiable figures (Google Enterprise pricing, Microsoft month-to-month premium on the
-public US page) are labelled on the page instead of guessed."""
+Prices and BAA rules were checked on 2026-10-27 against the sources listed in SOURCES.
+Microsoft month-to-month Business Basic, Standard, and Premium prices were checked on
+the US plan pages on 2026-12-10. Google Enterprise pricing stays unpublished.
+A pre-renewal month-to-month price that is not on the current pages stays an estimate."""
 from layout import render_page, wrap_calculator_shell
 
 SLUG = "/compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/"
@@ -17,6 +18,11 @@ GW = {"starter": 7, "standard": 14, "plus": 22}
 GW_FLEX = {"starter": 8.40, "standard": 16.80, "plus": 26.40}
 MS_NEW = {"basic": 7, "standard": 14, "premium": 22}       # effective July 1, 2026
 MS_OLD = {"basic": 6, "standard": 12.50, "premium": 22}    # existing customers until renewal
+# Published US month-to-month prices, checked Dec 10, 2026. These match the new annual list plus 20%.
+MS_FLEX = {"basic": 8.40, "standard": 16.80, "premium": 26.40}
+MS_BASIC = "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-basic"
+MS_STANDARD = "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-standard"
+MS_PREMIUM = "https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-premium"
 EOA = 3
 
 SOURCES = [
@@ -30,6 +36,9 @@ SOURCES = [
  ("Microsoft Learn: HIPAA & HITECH offering (BAA included by default via the Data Protection Addendum; in-scope services incl. Exchange Online, Teams, SharePoint, OneDrive, Forms, Copilot)", "https://learn.microsoft.com/en-us/compliance/regulatory/offering-hipaa-hitech"),
  ("Microsoft Licensing: Microsoft 365 pricing and packaging updates effective July 1, 2026 (Business Basic $6 to $7, Business Standard $12.50 to $14, Business Premium $22 unchanged; existing customers keep current price until renewal)", "https://www.microsoft.com/en-us/licensing/news/2026-m365-packaging-pricing-updates"),
  ("Microsoft 365 business plan comparison (annual subscription auto-renews; 7-day prorated refund window; monthly vs annual commitment options)", MS_PRICING),
+ ("Microsoft 365 Business Basic US plan page ($7.00 per user per month paid yearly, or $8.40 per user per month with a monthly subscription)", MS_BASIC, "Dec 10, 2026"),
+ ("Microsoft 365 Business Standard US plan page ($14.00 per user per month paid yearly, or $16.80 per user per month with a monthly subscription)", MS_STANDARD, "Dec 10, 2026"),
+ ("Microsoft 365 Business Premium US plan page ($22.00 per user per month paid yearly, or $26.40 per user per month with a monthly subscription)", MS_PREMIUM, "Dec 10, 2026"),
  ("Microsoft Partner Center, March 2025 announcements (annual-term subscriptions billed monthly priced 5% higher than upfront billing from April 1, 2025)", "https://learn.microsoft.com/en-us/partner-center/announcements/2025-march"),
  ("Microsoft Learn: Exchange Online service description (Basic/Standard lack In-Place/Litigation Hold, manual retention policies and DLP; Business Premium includes them)", "https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description"),
  ("Microsoft Learn: Exchange Online Archiving service description (add-on for Business Basic and Standard; already included in Business Premium)", "https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description"),
@@ -39,7 +48,12 @@ SOURCES = [
 ]
 
 def rows_sources():
-    return "\n".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a> &middot; <em>verified Oct 27, 2026</em></li>' for t, u in SOURCES)
+    items = []
+    for entry in SOURCES:
+        text, url = entry[0], entry[1]
+        checked = entry[2] if len(entry) > 2 else "Oct 27, 2026"
+        items.append(f'<li><a href="{url}" target="_blank" rel="noopener">{text}</a> &middot; <em>verified {checked}</em></li>')
+    return "\n".join(items)
 
 f0 = lambda n: f"{n:,.0f}"
 S = 10  # example seats
@@ -165,11 +179,11 @@ body = f"""
   <h2 id="terms-heading">Billing terms, seat limits and auto-renewal</h2>
   <div class="table-wrap mobile-cards">
     <table>
-      <caption>Contract terms compared (verified Oct 27, 2026)</caption>
+      <caption>Contract terms compared (annual prices verified Oct 27, 2026; Microsoft month-to-month verified Dec 10, 2026)</caption>
       <thead><tr><th>Term</th><th>Google Workspace (Business)</th><th>Microsoft 365 (Business)</th></tr></thead>
       <tbody>
         <tr><td data-label="Term"><strong>Seat minimum / maximum</strong></td><td data-label="Google Workspace">From 1 user; Business plans capped at 300 users</td><td data-label="Microsoft 365">No minimum published; Business plans capped at 300 users</td></tr>
-        <tr><td data-label="Term"><strong>Month-to-month price</strong></td><td data-label="Google Workspace">Flexible Plan: $8.40 / $16.80 / $26.40</td><td data-label="Microsoft 365">Monthly commitment available; roughly 20% above annual per partner price guides (not printed on Microsoft's US page) <span class="badge badge-medium">estimate</span></td></tr>
+        <tr><td data-label="Term"><strong>Month-to-month price</strong></td><td data-label="Google Workspace">Flexible Plan: $8.40 / $16.80 / $26.40</td><td data-label="Microsoft 365">$8.40 / $16.80 / $26.40, printed on Microsoft's US plan pages</td></tr>
         <tr><td data-label="Term"><strong>Annual term paid monthly</strong></td><td data-label="Google Workspace">Same annual price ($7 / $14 / $22), billed monthly or annually by region</td><td data-label="Microsoft 365">5% above upfront annual billing since April 1, 2025</td></tr>
         <tr><td data-label="Term"><strong>Auto-renewal</strong></td><td data-label="Google Workspace">Annual plan renews for one year if you do nothing; reminders 30 and 3 days before</td><td data-label="Microsoft 365">Annual subscription auto-renews; recurring billing can be turned off in the admin center</td></tr>
         <tr><td data-label="Term"><strong>Reducing seats</strong></td><td data-label="Google Workspace">Annual licenses can only be reduced at renewal; Flexible any time</td><td data-label="Microsoft 365">Annual paid upfront: no refund after the 7-day window; annual paid monthly may incur early-cancel penalties</td></tr>
@@ -177,6 +191,7 @@ body = f"""
       </tbody>
     </table>
   </div>
+  <p class="src-cluster"><a class="src-link" href="{MS_BASIC}" target="_blank" rel="noopener">Microsoft 365 Business Basic</a>, <a class="src-link" href="{MS_STANDARD}" target="_blank" rel="noopener">Business Standard</a>, and <a class="src-link" href="{MS_PREMIUM}" target="_blank" rel="noopener">Business Premium</a> <span class="src-date">Accessed Dec 10, 2026</span></p>
 </section>
 
 <section aria-labelledby="forms-heading">
@@ -231,7 +246,7 @@ body = f"""
   <ul class="key-list">
     <li><strong>Apples to apples:</strong> each calculator row uses the same seat count and billing term on both suites, and pairs tiers by the HIPAA-relevant capability (entry, mid, retention). Remaining feature differences are written into the row itself.</li>
     <li><strong>Prices:</strong> US list prices in USD per user per month, before tax, reseller discounts or nonprofit pricing, checked on official vendor pages on Oct 27, 2026.</li>
-    <li><strong>Microsoft monthly commitment:</strong> modeled at 20% above the annual price based on partner price guides, because Microsoft's public US page does not print the month-to-month price. Rows using it are labelled as an estimate.</li>
+    <li><strong>Microsoft monthly commitment:</strong> Business Basic is $8.40, Business Standard is $16.80, and Business Premium is $26.40 per user per month. Microsoft prints these prices on its US plan pages. A pre-renewal Business Basic or Business Standard month-to-month price is not on those pages, so that row stays an estimate.</li>
     <li><strong>Exchange Online Archiving:</strong> $3 per user per month is the annual-commitment list price; for other terms we apply the same 5% or 20% term surcharge as the base plan (estimate).</li>
     <li><strong>Google intro offer:</strong> 50% off the first 20 users for 12 months, shown on Google's pricing page for new customers; applied only to annual terms when switched on.</li>
     <li><strong>Not modeled:</strong> Google Enterprise editions (no public price), Microsoft 365 E3/E5, Copilot add-ons, Teams Phone and Google Voice.</li>
@@ -250,6 +265,12 @@ script = """
 <script>
 const GW = {starter:{annual:7, flex:8.40}, standard:{annual:14, flex:16.80}, plus:{annual:22, flex:26.40}};
 const MS = {new:{basic:7, standard:14, premium:22}, old:{basic:6, standard:12.50, premium:22}};
+const MS_FLEX = {basic:8.40, standard:16.80, premium:26.40};
+const MS_PAGES = {
+  basic:'https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-basic',
+  standard:'https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-standard',
+  premium:'https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-premium'
+};
 const EOA = 3;
 const JF = {annual:99, monthly:129};
 const URLS = {gw:'https://workspace.google.com/pricing', ms:'https://www.microsoft.com/en-us/microsoft-365/business/compare-all-microsoft-365-business-products', jf:'/go/jotform'};
@@ -259,6 +280,11 @@ function msRate(base, term) {
   if (term === 'annual_monthly') return Math.round(base * 1.05 * 100) / 100;
   if (term === 'flex') return Math.round(base * 1.20 * 100) / 100;
   return base;
+}
+function msPlanRate(ed, term, list) {
+  if (term === 'flex' && list === 'new') return MS_FLEX[ed];
+  if (term === 'flex' && ed === 'premium') return MS_FLEX.premium;
+  return msRate(MS[list][ed], term);
 }
 function gwRate(ed, term) { return term === 'flex' ? GW[ed].flex : GW[ed].annual; }
 function updateGm() {
@@ -276,21 +302,23 @@ function updateGm() {
   const gRate = gwRate(gEd, term);
   const promoSeats = (promo && term !== 'flex') ? Math.min(seats, 20) : 0;
   const gYr = (seats * gRate - promoSeats * gRate * 0.5) * 12;
-  const mRate = msRate(MS[list][mEd], term);
+  const mRate = msPlanRate(mEd, term, list);
   const mYr = seats * mRate * 12;
   const jfYr = forms ? (term === 'flex' ? JF.monthly : JF.annual) * 12 : 0;
   const termLabel = {annual:'annual commitment paid upfront', annual_monthly:'annual commitment paid monthly', flex:'month-to-month'}[term];
   const scenarioLine = `Based on ${seats} user${seats===1?'':'s'}, ${termLabel}, ${tier === 'entry' ? 'entry' : (tier === 'mid' ? 'mid' : 'retention')} tier${forms ? ', plus Jotform Gold intake' : ''}`;
-  const msEst = term === 'flex' ? ' (estimate)' : '';
+  const publishedFlex = term === 'flex' && (list === 'new' || mEd === 'premium');
+  const msEst = (term === 'flex' && !publishedFlex) ? ' (estimate)' : '';
   const rows = [
     {id:'google-workspace', name:'Google Workspace ' + gName, baa:'Accept HIPAA amendment in Admin console', rate:gRate, rateText: fmt2(gRate) + (promoSeats ? ' (50% off ' + promoSeats + ' seats, yr 1)' : ''), addon:jfYr, addonText: forms ? fmt(jfYr) + ' Jotform Gold' : '$0', yr:gYr + jfYr, url:URLS.gw, cta:'View Google Workspace plans', diff: gEd === 'starter' ? '30 GB pooled storage/user; no Vault' : (gEd === 'standard' ? '2 TB pooled/user; no Vault' : 'Vault retention, holds, eDiscovery'), status:'Verified'},
-    {id:'microsoft-365', name:'Microsoft 365 ' + mName, baa:'Included by default via DPA', rate:mRate, rateText: fmt2(mRate) + msEst, addon:jfYr, addonText: forms ? fmt(jfYr) + ' Jotform Gold' : '$0', yr:mYr + jfYr, url:URLS.ms, cta:'View Microsoft 365 plans', diff: mEd === 'basic' ? '1 TB OneDrive/user; web apps; no holds' : (mEd === 'standard' ? 'Desktop apps; no holds' : 'Archiving, holds, retention, DLP'), status: term === 'flex' ? 'Estimated (Benchmark)' : 'Verified'}
+    {id:'microsoft-365', name:'Microsoft 365 ' + mName, baa:'Included by default via DPA', rate:mRate, rateText: fmt2(mRate) + msEst, addon:jfYr, addonText: forms ? fmt(jfYr) + ' Jotform Gold' : '$0', yr:mYr + jfYr, url:MS_PAGES[mEd], cta:'View Microsoft 365 plans', diff: mEd === 'basic' ? '1 TB OneDrive/user; web apps; no holds' : (mEd === 'standard' ? 'Desktop apps; no holds' : 'Archiving, holds, retention, DLP'), status: (term === 'flex' && !publishedFlex) ? 'Estimated (Benchmark)' : 'Verified'}
   ];
   if (tier === 'retention') {
     const eoaRate = msRate(EOA, term);
-    const bRate = msRate(MS[list].basic, term);
+    const bRate = msPlanRate('basic', term, list);
     const bYr = seats * (bRate + eoaRate) * 12;
-    rows.push({id:'microsoft-365', name:'Microsoft 365 Business Basic + Exchange Online Archiving', baa:'Included by default via DPA', rate:bRate + eoaRate, rateText: fmt2(bRate) + ' + ' + fmt2(eoaRate) + (term !== 'annual' ? ' (estimate)' : ''), addon:jfYr, addonText: forms ? fmt(jfYr) + ' Jotform Gold' : '$0', yr:bYr + jfYr, url:URLS.ms, cta:'View Microsoft 365 plans', diff:'Holds and archive only; no retention policies or DLP', status: term !== 'annual' ? 'Estimated (Benchmark)' : 'Verified'});
+    const eoaNote = term === 'annual' ? '' : (term === 'flex' && list === 'new' ? ' (archiving estimate)' : ' (estimate)');
+    rows.push({id:'microsoft-365', name:'Microsoft 365 Business Basic + Exchange Online Archiving', baa:'Included by default via DPA', rate:bRate + eoaRate, rateText: fmt2(bRate) + ' + ' + fmt2(eoaRate) + eoaNote, addon:jfYr, addonText: forms ? fmt(jfYr) + ' Jotform Gold' : '$0', yr:bYr + jfYr, url:MS_PAGES.basic, cta:'View Microsoft 365 plans', diff:'Holds and archive only; no retention policies or DLP', status: eoaNote ? 'Estimated (Benchmark)' : 'Verified'});
   }
   rows.sort((a, b) => a.yr - b.yr);
   const low = rows[0];
@@ -360,7 +388,8 @@ function updateGm() {
       <td data-label="Next step"><div class="cta-stack"><a class="btn-secondary" href="${r.url}" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="${r.id}" data-cta-location="table-row">${r.cta} &rarr;</a></div></td>
     </tr>`).join('');
   let note = 'Assumptions: US list prices, same seats and billing term on both suites, no taxes or reseller discounts.';
-  if (term === 'flex') note += ' Microsoft month-to-month modeled at +20% over annual (partner price guides; not printed on Microsoft\\'s US page).';
+  if (term === 'flex' && list === 'new') note += ' Microsoft month-to-month prices are the published US prices: $8.40, $16.80, and $26.40.';
+  if (term === 'flex' && list === 'old') note += ' Current US pages print Microsoft month-to-month at $8.40, $16.80, and $26.40. Pre-renewal Business Basic and Business Standard month-to-month prices are not on those pages, so those rows stay an estimate.';
   if (promo && term === 'flex') note += ' Google intro offer not applied to month-to-month terms.';
   if (forms) note += ' Jotform Gold is a single-user account at a flat price; multi-user Jotform needs an Enterprise quote.';
   document.getElementById('gm-note').textContent = note;
@@ -388,6 +417,6 @@ faqs = [
 extra = {"@type": "Dataset", "name": "Google Workspace & Microsoft 365 HIPAA BAA edition and price data (verified 2026-10-27)",
          "description": "BAA acceptance rules, covered services, per-user list prices by billing term, archiving add-ons, renewal terms and HIPAA form intake prices.",
          "creator": {"@type": "Organization", "name": "SaaSBill Editorial"}, "dateModified": "2026-10-27",
-         "isBasedOn": [u for _, u in SOURCES], "license": "https://creativecommons.org/licenses/by/4.0/"}
+         "isBasedOn": [entry[1] for entry in SOURCES], "license": "https://creativecommons.org/licenses/by/4.0/"}
 
 render_page(REL, TITLE, DESC, SLUG, wrap_calculator_shell(body) + script, faqs=faqs, extra_schema=extra, published_date="2026-10-27")
