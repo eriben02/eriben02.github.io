@@ -47,7 +47,6 @@ def generate_meta_files(extra_urls=None):
         "/guides/jotform-wix-app-setup-and-pricing-guide/",
         "/pricing/jotform-pricing-tier-calculator/",
         "/chargeback-fee-and-recovery-calculator/",
-        "/pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/",
         "/exit/shopify-payments-chargeback-threshold-and-reserve-appeal/",
         "/ai-act/",
         "/ai-act/article-50-deployer-checklist/",

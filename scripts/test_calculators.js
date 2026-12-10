@@ -13,6 +13,7 @@ const rel = "public/chargeback-fee-and-recovery-calculator/index.html";
 const mirrorRel = "public/pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/index.html";
 const html = fs.readFileSync(path.join(root, rel), "utf8");
 const mirror = fs.readFileSync(path.join(root, mirrorRel), "utf8");
+const keptUrl = "https://saasbill.io/chargeback-fee-and-recovery-calculator/";
 
 function fail(msg) {
   console.error("FAIL:", msg);
@@ -45,8 +46,13 @@ const required = [
 ];
 for (const token of required) {
   if (!html.includes(token)) fail("missing " + token);
-  if (!mirror.includes(token)) fail("mirror missing " + token);
 }
+if (!mirror.includes('rel="canonical" href="' + keptUrl + '"')) fail("redirect canonical");
+if (!mirror.includes('content="0; url=' + keptUrl + '"')) fail("redirect refresh");
+if (!mirror.includes('location.replace("' + keptUrl + '")')) fail("redirect replace");
+if (!mirror.includes('content="noindex"')) fail("redirect noindex");
+if (!mirror.includes('href="' + keptUrl + '">Chargeback cost calculator</a>')) fail("redirect link");
+if (mirror.includes("function calcChargeback") || mirror.includes("/go/")) fail("redirect must stay a short page");
 
 const match = html.match(/function calcChargeback\(input\) \{[\s\S]*?\n\}\n\nfunction renderChargeback/);
 if (!match) fail("could not extract calcChargeback");
@@ -77,7 +83,7 @@ assert.strictEqual(c.cfLoss, 11934);
 assert.strictEqual(c.savings, 11934);
 assert.ok(c.cfLoss < c.manualLoss);
 assert.ok(!html.includes("0.40%") && !html.includes("0.4%"), "do not print 0.40% as a Chargeback Protection price");
-assert.ok(!mirror.includes("0.40%") && !mirror.includes("0.4%"), "mirror must not print 0.40%");
+assert.ok(!mirror.includes("0.40%") && !mirror.includes("0.4%"), "redirect must not print 0.40%");
 
 const severe = sandbox.calcChargeback({ orders: 2000, aov: 120, rate: 0.02, fee: 15, counterFee: 15 });
 assert.ok(severe.cfLoss < severe.manualLoss, "at a 2% dispute rate pay-on-performance should still cost less than manual handling");

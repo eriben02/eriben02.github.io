@@ -90,11 +90,16 @@ class TestChargebackCalculator(unittest.TestCase):
 
         with open(os.path.join(PUBLIC_DIR, MIRROR), encoding="utf-8") as f:
             mirror = f.read()
-        self.assertIn('href="https://saasbill.io/pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/"', mirror)
-        self.assertIn("function calcChargeback", mirror)
+        kept = "https://saasbill.io/chargeback-fee-and-recovery-calculator/"
+        self.assertIn('rel="canonical" href="%s"' % kept, mirror)
+        self.assertIn('http-equiv="refresh" content="0; url=%s"' % kept, mirror)
+        self.assertIn('location.replace("%s")' % kept, mirror)
+        self.assertIn('name="robots" content="noindex"', mirror)
+        self.assertIn('href="%s">Chargeback cost calculator</a>' % kept, mirror)
+        self.assertNotIn("function calcChargeback", mirror)
+        self.assertNotIn("/go/", mirror)
         self.assertNotIn("0.40%", mirror)
         self.assertNotIn("0.4%", mirror)
-        self.assertIn("Chargeback Protection is not listed", mirror)
 
         with open(os.path.join(PUBLIC_DIR, "index.html"), encoding="utf-8") as f:
             home = f.read()
@@ -136,7 +141,6 @@ class TestChargebackCalculator(unittest.TestCase):
 
         for rel in (
             "chargeback-fee-and-recovery-calculator/index.html",
-            "pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/index.html",
         ):
             with open(os.path.join(PUBLIC_DIR, rel), encoding="utf-8") as f:
                 page = f.read()
@@ -201,7 +205,6 @@ class TestSharedWorkbenchShell(unittest.TestCase):
     def test_chargeback_result_line_uses_the_shared_copy(self):
         for rel in (
             "chargeback-fee-and-recovery-calculator/index.html",
-            "pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/index.html",
         ):
             with open(os.path.join(PUBLIC_DIR, rel), encoding="utf-8") as f:
                 html = f.read()

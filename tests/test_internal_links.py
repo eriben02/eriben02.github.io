@@ -75,7 +75,7 @@ def _sitemap_urls():
 class TestInternalLinks(unittest.TestCase):
     def test_every_sitemap_url_has_a_static_inbound_link(self):
         locs = _sitemap_urls()
-        self.assertEqual(len(locs), 52)
+        self.assertEqual(len(locs), 51)
         inbound = defaultdict(set)
         graph = defaultdict(set)
         home_directory = set()
@@ -129,7 +129,7 @@ class TestInternalLinks(unittest.TestCase):
 
     def test_related_block_has_three_to_five_links(self):
         for path in _published_pages():
-            if _page_url(path) == "/":
+            if _page_url(path) in ("/", "/pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/"):
                 continue
             with open(path, encoding="utf-8") as handle:
                 html = handle.read()
@@ -139,6 +139,27 @@ class TestInternalLinks(unittest.TestCase):
             count = block.count("<a ")
             self.assertGreaterEqual(count, 3, path)
             self.assertLessEqual(count, 5, path)
+
+    def test_old_chargeback_url_is_a_redirect_and_unlinked(self):
+        old = "/pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/"
+        kept = "https://saasbill.io/chargeback-fee-and-recovery-calculator/"
+        self.assertNotIn(old, _sitemap_urls())
+        path = os.path.join(ROOT, old.strip("/"), "index.html")
+        with open(path, encoding="utf-8") as handle:
+            html = handle.read()
+        self.assertIn('rel="canonical" href="%s"' % kept, html)
+        self.assertIn('http-equiv="refresh" content="0; url=%s"' % kept, html)
+        self.assertIn('location.replace("%s")' % kept, html)
+        self.assertIn('name="robots" content="noindex"', html)
+        self.assertIn('href="%s"' % kept, html)
+        slug = "stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator"
+        for page in _published_pages():
+            with open(page, encoding="utf-8") as handle:
+                body = handle.read()
+            self.assertNotIn(slug, body, page)
+        for name in ("llms.txt", "llms-full.txt", "sitemap.xml"):
+            with open(os.path.join(ROOT, name), encoding="utf-8") as handle:
+                self.assertNotIn(slug, handle.read(), name)
 
 
 if __name__ == "__main__":

@@ -316,7 +316,6 @@ class TestSaaSBillCalculators(unittest.TestCase):
             "exit/paypal-180-day-permanent-limitation-fund-recovery/index.html",
             "exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/index.html",
             "chargeback-fee-and-recovery-calculator/index.html",
-            "pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/index.html",
             "compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/index.html",
             "faq/does-hubspot-charge-onboarding-fees-2026/index.html",
             "faq/intercom-fin-ai-cost-calculator/index.html",
@@ -344,7 +343,6 @@ class TestSaaSBillCalculators(unittest.TestCase):
             "exit/paypal-180-day-permanent-limitation-fund-recovery/index.html": "pp-summary",
             "exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/index.html": "zi-summary",
             "chargeback-fee-and-recovery-calculator/index.html": "cb-summary",
-            "pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/index.html": "cb-summary",
             "compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/index.html": "gm-summary",
             "faq/does-hubspot-charge-onboarding-fees-2026/index.html": "faq-hs-summary",
             "faq/intercom-fin-ai-cost-calculator/index.html": "faq-ic-summary",
@@ -603,7 +601,6 @@ class TestSaaSBillCalculators(unittest.TestCase):
             "exit/paypal-180-day-permanent-limitation-fund-recovery/index.html",
             "exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/index.html",
             "chargeback-fee-and-recovery-calculator/index.html",
-            "pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/index.html",
             "compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/index.html",
             "faq/does-hubspot-charge-onboarding-fees-2026/index.html",
             "faq/intercom-fin-ai-cost-calculator/index.html",
@@ -670,7 +667,7 @@ class TestSaaSBillCalculators(unittest.TestCase):
 
         with open(os.path.join(PUBLIC_DIR, "sitemap.xml"), encoding="utf-8") as f:
             sitemap = f.read()
-        self.assertEqual(sitemap.count("<url><loc>"), 52)
+        self.assertEqual(sitemap.count("<url><loc>"), 51)
         self.assertIn("https://saasbill.io/pricing/stripe-uk-vs-square-card-fees-year-1-calculator/", sitemap)
         self.assertIn("https://saasbill.io/pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/", sitemap)
         self.assertIn("https://saasbill.io/pricing/jotform-multi-user-vs-enterprise-year-1-cost/", sitemap)
@@ -689,7 +686,7 @@ class TestSaaSBillCalculators(unittest.TestCase):
         self.assertIn("https://saasbill.io/exit/intercom-to-freshdesk-ticket-and-help-center-migration/", sitemap)
         self.assertIn("https://saasbill.io/exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/", sitemap)
         self.assertIn("https://saasbill.io/chargeback-fee-and-recovery-calculator/", sitemap)
-        self.assertIn("https://saasbill.io/pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/", sitemap)
+        self.assertNotIn("https://saasbill.io/pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/", sitemap)
         for loc in (
             "https://saasbill.io/zendesk-ai-cost-calculator/",
             "https://saasbill.io/zendesk-vs-freshdesk-cost-comparison/",
@@ -919,7 +916,6 @@ class TestSaaSBillCalculators(unittest.TestCase):
             "exit/paypal-180-day-permanent-limitation-fund-recovery/index.html",
             "exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/index.html",
             "chargeback-fee-and-recovery-calculator/index.html",
-            "pricing/stripe-shopify-chargeback-fee-and-chargeflow-roi-calculator/index.html",
             "compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/index.html",
             "faq/does-hubspot-charge-onboarding-fees-2026/index.html",
             "faq/intercom-fin-ai-cost-calculator/index.html",
@@ -1431,6 +1427,37 @@ class TestSaaSBillCalculators(unittest.TestCase):
         )
         self.assertEqual(res.returncode, 0, (res.stdout or "") + (res.stderr or ""))
         self.assertIn("ok calculator scenarios", res.stdout)
+
+    def test_microsoft_month_to_month_prices_are_published(self):
+        rel = "compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/index.html"
+        for base in (BASE_DIR, PUBLIC_DIR):
+            with open(os.path.join(base, rel), encoding="utf-8") as handle:
+                html = handle.read()
+            self.assertIn("$8.40 / $16.80 / $26.40, printed on Microsoft's US plan pages", html)
+            self.assertIn(
+                "Business Basic is $8.40, Business Standard is $16.80, and Business Premium is $26.40 per user per month.",
+                html,
+            )
+            self.assertIn(
+                "Microsoft month-to-month prices are the published US prices: $8.40, $16.80, and $26.40.",
+                html,
+            )
+            self.assertIn("https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-basic", html)
+            self.assertIn("https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-standard", html)
+            self.assertIn("https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-premium", html)
+            self.assertIn("Accessed Dec 10, 2026", html)
+            for banned in ("partner price guides", "not printed", "modeled at", "—", "&mdash;"):
+                self.assertNotIn(banned, html, banned)
+        with open(os.path.join(BASE_DIR, "scripts", "build_workspace_m365_hipaa_page.py"), encoding="utf-8") as handle:
+            source = handle.read()
+        self.assertNotIn("partner price guides", source)
+        self.assertNotIn("not printed on Microsoft", source)
+        self.assertIn("MS_FLEX = {", source)
+        for name in ("llms.txt", "llms-full.txt"):
+            with open(os.path.join(BASE_DIR, name), encoding="utf-8") as handle:
+                llms = handle.read()
+            self.assertNotIn("partner price guides", llms, name)
+            self.assertNotIn("not printed on Microsoft", llms, name)
 
 
 if __name__ == "__main__":
