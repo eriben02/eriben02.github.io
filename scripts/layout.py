@@ -334,6 +334,7 @@ CRAWL_DIRECTORY = [
         ("pricing/stripe-uk-vs-square-card-fees-year-1-calculator/index.html", "Stripe UK vs Square Year-1 card fees"),
         ("faq/stripe-vs-paddle-true-cost/index.html", "Stripe vs Paddle vs Whop true cost"),
         ("compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/index.html", "Gumroad vs Whop vs Lemon Squeezy take rate"),
+        ("exit/lemon-squeezy-shutdown-migration-year-1-cost/index.html", "Lemon Squeezy shutdown Year-1 cost"),
         ("exit/stripe-shopify-paddle-frozen-funds-alternatives/index.html", "Stripe, Shopify and Paddle frozen funds"),
         ("chargeback-fee-and-recovery-calculator/index.html", "Stripe, Shopify and Paddle chargeback cost"),
         ("pricing/chargeflow-vs-stripe-smart-disputes-year-1-cost/index.html", "Chargeflow vs Stripe Smart Disputes"),
@@ -436,6 +437,7 @@ def render_related_links(rel_path, prefix):
         ("pricing/stripe-micro-subscription-fixed-fee-calculator/index.html", "Stripe fees on a $1 subscription", "Fixed card fee on a $1 to $10 monthly plan, versus yearly billing and ACH."),
         ("pricing/stripe-uk-vs-square-card-fees-year-1-calculator/index.html", "Stripe UK vs Square Year-1 card fees", "Year-1 Stripe UK and Square UK card fees for online and in-person sales."),
         ("compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/index.html", "Gumroad vs. Whop vs. Lemon Squeezy Take-Rate &amp; Chargeback Calculator", "10%, 2.7%, and 5% take rates plus dispute fees."),
+        ("exit/lemon-squeezy-shutdown-migration-year-1-cost/index.html", "Lemon Squeezy shutdown Year-1 cost", "Fees through 31 Mar 2027, then Stripe Managed Payments, Paddle, Polar, Creem, or Whop."),
         ("exit/stripe-shopify-paddle-frozen-funds-alternatives/index.html", "Stripe, Shopify &amp; Paddle Frozen Funds &amp; Reserve Calculator", "25% rolling reserves, payout holds, and the chargeback rate that triggers a freeze."),
         ("chargeback-fee-and-recovery-calculator/index.html", "Stripe, Shopify &amp; Paddle Chargeback Cost Calculator", "Dispute fees, manual prep, and automated recovery."),
         ("exit/paypal-180-day-permanent-limitation-fund-recovery/index.html", "PayPal 180-Day Hold &amp; Reserve Cost Calculator", "Held cashflow, dispute fees, and a failover rail."),
@@ -609,6 +611,12 @@ def render_related_links(rel_path, prefix):
         preferred = [
             "faq/stripe-vs-paddle-true-cost/index.html",
             "compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/index.html",
+            "pricing/stripe-billing-0-7-percent-recurring-tax-calculator/index.html",
+        ]
+    elif rel_path == "exit/lemon-squeezy-shutdown-migration-year-1-cost/index.html":
+        preferred = [
+            "compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/index.html",
+            "faq/stripe-vs-paddle-true-cost/index.html",
             "pricing/stripe-billing-0-7-percent-recurring-tax-calculator/index.html",
         ]
     elif rel_path == radar_rel:

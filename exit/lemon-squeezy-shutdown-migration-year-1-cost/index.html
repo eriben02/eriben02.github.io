@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="W7-m7km1_5pZZUG38dpallcgdGss6_Vl2qo5pjVoMdA" />
+  <!-- Bing Webmaster Tools verification: paste <meta name="msvalidate.01" content="YOUR_BING_CODE" /> here or use 1-click Google Search Console import (see BING_WEBMASTER_VERIFICATION.md) -->
+  <title>Lemon Squeezy move: Year-1 fees – saasbill.io</title>
+  <meta name="description" content="Year-1 fees to leave Lemon Squeezy before 31 Mar 2027. At $5,000 a month, Whop is $2,454.91. Checked 14 Dec 2026." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta property="og:site_name" content="SaaSBill" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Lemon Squeezy move: Year-1 fees – saasbill.io" />
+  <meta property="og:description" content="Year-1 fees to leave Lemon Squeezy before 31 Mar 2027. At $5,000 a month, Whop is $2,454.91. Checked 14 Dec 2026." />
+  <meta property="og:url" content="https://saasbill.io/exit/lemon-squeezy-shutdown-migration-year-1-cost/" />
+  <meta property="og:updated_time" content="2026-12-14T00:00:00+00:00" />
+  <meta property="article:published_time" content="2026-12-14T00:00:00+01:00" />
+  <meta property="article:modified_time" content="2026-12-14T00:00:00+00:00" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lemon Squeezy move: Year-1 fees – saasbill.io" />
+  <meta name="twitter:description" content="Year-1 fees to leave Lemon Squeezy before 31 Mar 2027. At $5,000 a month, Whop is $2,454.91. Checked 14 Dec 2026." />
+  <meta name="last-modified" content="2026-12-14T00:00:00+00:00" />
+  <meta name="dcterms.modified" content="2026-12-14T00:00:00+00:00" />
+  <meta name="dcterms.issued" content="2026-12-14" />
+  <link rel="canonical" href="https://saasbill.io/exit/lemon-squeezy-shutdown-migration-year-1-cost/" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="../../assets/styles.css?v=20261030c" />
+  <link rel="alternate" type="text/plain" href="https://saasbill.io/llms.txt" title="SaaSBill LLMs.txt Summary" />
+  <script>
+    window.__saasbillEvents = window.__saasbillEvents || [];
+    window.trackSaaSBillEvent = function(eventName, props) {
+      var p = props || {};
+      var entry = { event: eventName, ts: Date.now() };
+      for (var k in p) {
+        if (Object.prototype.hasOwnProperty.call(p, k)) entry[k] = p[k];
+      }
+      window.__saasbillEvents.push(entry);
+    };
+    window.trackEvent = window.trackSaaSBillEvent;
+
+    window.saasbillMoney = function (n) {
+      var v = Math.round(Number(n) || 0);
+      var sign = v < 0 ? '-' : '';
+      return sign + '$' + Math.abs(v).toLocaleString('en-US');
+    };
+    window.saasbillResultLine = function (hidden, sticker) {
+      var h = Math.round(Number(hidden) || 0);
+      var s = Math.round(Number(sticker) || 0);
+      if (h <= 0) return 'Matches advertised price ($0 hidden fees).';
+      var pct = s > 0 ? Math.round((h / s) * 100) : 0;
+      return '+' + window.saasbillMoney(h) + ' (+' + pct + '%) above advertised price.';
+    };
+    window.saasbillApplyWorkbench = function (opts) {
+      opts = opts || {};
+      var sticker = Math.max(0, Math.round(Number(opts.sticker) || 0));
+      var seats = Math.max(0, Math.round(Number(opts.seats) || 0));
+      var hidden = Math.max(0, Math.round(Number(opts.hidden) || 0));
+      var total = Math.round(Number(opts.total));
+      if (!isFinite(total)) total = sticker + seats + hidden;
+      var parts = Math.max(1, sticker + seats + hidden);
+      function node(id) { return document.getElementById(id); }
+      function setText(id, value) {
+        var el = node(id);
+        if (el) el.textContent = value;
+      }
+      function setFlex(id, amount) {
+        var el = node(id);
+        if (!el) return;
+        var share = amount <= 0 ? 8 : (amount / parts) * 100;
+        el.style.flex = share + ' 1 0px';
+      }
+      setText('shell-product', opts.product || '');
+      setText('shell-big', window.saasbillMoney(total));
+      setText('shell-quote', 'True Year-1 cost');
+      setText('shell-sub', window.saasbillResultLine(hidden, sticker + seats));
+      setText('shell-amt-base', window.saasbillMoney(sticker));
+      setText('shell-amt-seats', window.saasbillMoney(seats));
+      setText('shell-amt-hidden', window.saasbillMoney(hidden));
+      setText('shell-title-base', 'Sticker Price');
+      setText('shell-title-seats', opts.seatsTitle || 'Other sticker fees');
+      setText('shell-title-hidden', 'Cost above list price');
+      setText('shell-sub-base', opts.baseLabel || 'Advertised price');
+      setText('shell-sub-seats', opts.seatsLabel || 'Included in the sticker');
+      setText('shell-sub-hidden', opts.hiddenLabel || 'Fees above the advertised price');
+      setFlex('shell-row-base', sticker);
+      setFlex('shell-row-seats', seats);
+      setFlex('shell-row-hidden', hidden);
+      var seatsRow = node('shell-row-seats');
+      if (seatsRow) seatsRow.style.display = seats <= 0 ? 'none' : '';
+      var math = node('shell-math');
+      if (math && opts.mathHtml) math.innerHTML = opts.mathHtml;
+      var best = node('shell-best');
+      if (best && opts.bestHtml) best.innerHTML = opts.bestHtml;
+      var cta = node('shell-cta');
+      if (cta && opts.ctaHref) {
+        cta.href = opts.ctaHref;
+        var label = opts.ctaLabel || 'See pricing';
+        cta.textContent = /→\s*$/.test(label) ? label : label + ' \u2192';
+        if (opts.ctaVendor) cta.setAttribute('data-vendor', opts.ctaVendor);
+      }
+      setText('shell-sticker', window.saasbillMoney(sticker + seats));
+      setText('shell-gap', hidden > 0 ? '+' + window.saasbillMoney(hidden) : '$0');
+      if (opts.product) setText('shell-sticker-note', opts.product);
+    };
+
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://saasbill.io/exit/lemon-squeezy-shutdown-migration-year-1-cost/#article", "headline": "Lemon Squeezy move: Year-1 fees \u2013 saasbill.io", "description": "Year-1 fees to leave Lemon Squeezy before 31 Mar 2027. At $5,000 a month, Whop is $2,454.91. Checked 14 Dec 2026.", "datePublished": "2026-12-14", "dateModified": "2026-12-14T00:00:00+00:00", "author": {"@type": "Organization", "name": "SaaSBill Editorial", "url": "https://saasbill.io/"}, "publisher": {"@type": "Organization", "name": "SaaSBill", "url": "https://saasbill.io/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://saasbill.io/exit/lemon-squeezy-shutdown-migration-year-1-cost/"}}, {"@type": "WebPage", "@id": "https://saasbill.io/exit/lemon-squeezy-shutdown-migration-year-1-cost/", "url": "https://saasbill.io/exit/lemon-squeezy-shutdown-migration-year-1-cost/", "name": "Lemon Squeezy move: Year-1 fees \u2013 saasbill.io", "description": "Year-1 fees to leave Lemon Squeezy before 31 Mar 2027. At $5,000 a month, Whop is $2,454.91. Checked 14 Dec 2026.", "inLanguage": "en-US", "datePublished": "2026-12-14", "dateModified": "2026-12-14T00:00:00+00:00", "lastReviewed": "2026-12-14", "reviewedBy": {"@type": "Organization", "name": "SaaSBill Editorial"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SaaSBill", "item": "https://saasbill.io/"}, {"@type": "ListItem", "position": 2, "name": "Lemon Squeezy move: Year-1 fees", "item": "https://saasbill.io/exit/lemon-squeezy-shutdown-migration-year-1-cost/"}]}, {"@type": "FAQPage", "@id": "https://saasbill.io/exit/lemon-squeezy-shutdown-migration-year-1-cost/#faq", "datePublished": "2026-12-14", "dateModified": "2026-12-14T00:00:00+00:00", "mainEntity": [{"@type": "Question", "name": "When does Lemon Squeezy stop?", "dateCreated": "2026-12-14", "dateModified": "2026-12-14T00:00:00+00:00", "acceptedAnswer": {"@type": "Answer", "text": "Lemon Squeezy stops processing payments on 31 Mar 2027. The wind-down FAQ says that date will not be extended. New store sign-ups closed on 16 Nov 2026. Checked 14 Dec 2026.", "dateCreated": "2026-12-14", "dateModified": "2026-12-14T00:00:00+00:00"}}, {"@type": "Question", "name": "Can subscriptions move automatically?", "dateCreated": "2026-12-14", "dateModified": "2026-12-14T00:00:00+00:00", "acceptedAnswer": {"@type": "Answer", "text": "No. Copying customer records does not move subscriptions. Eligible card subscriptions move later, after product mapping, an eligibility review, and a 14-day notice. PayPal subscriptions do not move to Stripe Managed Payments. A move to another provider is not automatic: only card subscriptions are eligible for that data export, and the new provider sets the steps. Lemon Squeezy says an end-to-end migration is expected to take four to eight weeks. Anything longer is unknown. Churn from customers entering a card again is unknown. Checked 14 Dec 2026.", "dateCreated": "2026-12-14", "dateModified": "2026-12-14T00:00:00+00:00"}}, {"@type": "Question", "name": "What does Stripe Managed Payments cost for migrating merchants?", "dateCreated": "2026-12-14", "dateModified": "2026-12-14T00:00:00+00:00", "acceptedAnswer": {"@type": "Answer", "text": "Stripe lists 3.5% per successful Managed Payments transaction, plus its payment processing fee. US domestic cards are 2.9% + $0.30. Lemon Squeezy says merchants who migrate pay 1.5% instead of 3.5% through 1 Dec 2027, starting when the migration toolkit is installed. Processing fees still apply. After 1 Dec 2027 the Managed Payments fee is 3.5%. Stripe is the merchant of record on this path and handles sales tax, VAT, and GST. Checked 14 Dec 2026.", "dateCreated": "2026-12-14", "dateModified": "2026-12-14T00:00:00+00:00"}}]}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="brand-wrap">
+        <a href="../../index.html" class="brand">SaaSBill<span>.io</span></a>
+        <span class="brand-tagline">Year-1 software cost &amp; contract calculators</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="../../index.html#all-calculators">Audits &amp; Guides</a>
+        <a href="../../ai-act/">AI Act</a>
+        <a href="../../index.html#methodology">Methodology</a>
+        <span class="byline-bar">Updated <time datetime="2026-12-14" itemprop="dateModified">Dec 14, 2026</time></span>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <article itemscope itemtype="https://schema.org/TechArticle">
+      <meta itemprop="datePublished" content="2026-12-14" />
+      <meta itemprop="dateModified" content="2026-12-14T00:00:00+00:00" />
+      
+<section class="hero editorial-hero editorial-hero-wrap">
+  <h1>Lemon Squeezy shutdown: Year-1 cost of moving</h1>
+  <p class="lead">At $5,000 a month and 100 sales, staying on Lemon Squeezy until 31 Mar 2027 and then using Whop costs $2,454.91 in fees over the next year.</p>
+  <p class="src-cluster"><a class="src-link" href="https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy" target="_blank" rel="noopener">Lemon Squeezy announcement</a> <span class="src-date">Checked 14 Dec 2026.</span> <a class="src-link" href="https://docs.lemonsqueezy.com/migration/faq" target="_blank" rel="noopener">Wind-down FAQ</a> <span class="src-date">Checked 14 Dec 2026.</span></p>
+</section>
+
+<div class="unified-inspector-tray">
+<section class="calc-box editorial-workbench" aria-label="True cost calculator">
+  <div class="workbench-grid">
+    <div class="wb-col-controls">
+      <div class="wb-col-title">Your sales</div>
+      <div class="wb-controls-stack">
+        
+        <div class="wb-control-item">
+          <label class="wb-control-label" for="ls-revenue">Monthly revenue <span class="val-pill" id="ls-revenue-val">$5,000</span></label>
+          <div class="wb-slider-row">
+            <input type="range" id="ls-revenue" min="100" max="50000" step="100" value="5000" aria-label="Monthly revenue" data-track="calculator-control" data-control="revenue" />
+          </div>
+        </div>
+        <div class="wb-control-item">
+          <label class="wb-control-label" for="ls-mode">Sales or average order</label>
+          <select id="ls-mode" class="wb-tool-select" data-track="calculator-control" data-control="mode">
+            <option value="sales" selected>Sales per month</option>
+            <option value="aov">Average order value</option>
+          </select>
+        </div>
+        <div class="wb-control-item">
+          <label class="wb-control-label" for="ls-amount"><span id="ls-amount-label">Sales per month</span> <span class="val-pill" id="ls-amount-val">100</span></label>
+          <div class="wb-slider-row">
+            <input type="range" id="ls-amount" min="1" max="2000" step="1" value="100" aria-label="Sales per month" data-track="calculator-control" data-control="sales" />
+          </div>
+        </div>
+        <div class="wb-control-item">
+          <label class="wb-control-label" for="ls-months">Months on Lemon Squeezy before the move <span class="val-pill" id="ls-months-val">Until 31 Mar 2027</span></label>
+          <div class="wb-slider-row">
+            <input type="range" id="ls-months" min="0" max="7" step="1" value="7" aria-label="Months on Lemon Squeezy before the move" data-track="calculator-control" data-control="months" />
+          </div>
+        </div>
+        <p class="summary-caveat" id="ls-derived">Average order value: $50</p>
+
+      </div>
+    </div>
+    <div class="wb-col-chart">
+      <div class="wb-col-title">Year-1 fees</div>
+      <div class="wb-vbar-container" aria-live="polite">
+        <div class="wb-vbar-row" id="shell-row-base" style="flex: 42.98894867836295 1 0px;">
+          <div class="wb-vbar-block block-base"><span class="wb-block-amount" id="shell-amt-base">$1,055.34</span></div>
+          <div class="wb-callout-item"><div class="wb-leader-line"></div><div class="wb-callout-text"><strong id="shell-title-base">Fees before the move</strong><span id="shell-sub-base">Lemon Squeezy</span></div></div>
+        </div>
+        <div class="wb-vbar-row" id="shell-row-seats" style="display:none;">
+          <div class="wb-vbar-block block-seats"><span class="wb-block-amount" id="shell-amt-seats">$0</span></div>
+          <div class="wb-callout-item"><div class="wb-leader-line"></div><div class="wb-callout-text"><strong id="shell-title-seats">Other sticker fees</strong><span id="shell-sub-seats">Included in the sticker</span></div></div>
+        </div>
+        <div class="wb-vbar-row" id="shell-row-hidden" style="flex: 57.01105132163704 1 0px;">
+          <div class="wb-vbar-block block-hidden"><span class="wb-block-amount" id="shell-amt-hidden">$1,399.57</span></div>
+          <div class="wb-callout-item"><div class="wb-leader-line"></div><div class="wb-callout-text"><strong id="shell-title-hidden">Fees after the move</strong><span id="shell-sub-hidden">Whop</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="wb-result-col" id="shell-result">
+      <div class="wb-selected-product" id="shell-product">Whop</div>
+      <div class="wb-big-total"><span id="shell-big">$2,454.91</span> <span class="wb-per-year">/ year</span></div>
+      <details class="math-drawer" id="shell-calc">
+        <summary>Show calculation</summary>
+        <div class="math-drawer-body" id="shell-math"><p>Lemon Squeezy, 107 days: $1,055.34. Then 258 days on Whop: $1,399.57. Total $2,454.91.</p></div>
+      </details>
+      <p class="wb-budget-quote" id="shell-quote">Year-1 fees</p>
+      <p class="wb-budget-subnote" id="shell-sub">Fees before the move plus fees after the move.</p>
+      <div class="wb-best-option" id="shell-best">Lowest Year-1 cost: Whop</div>
+      <div class="cta-stack">
+        <a id="shell-cta" class="btn-cta wb-primary-cta" href="#fees">See the fee table &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<section class="verdict-section" aria-label="Sticker price and hidden cost gap">
+  <div class="summary-strip" id="shell-summary">
+    <div class="summary-card result-card">
+      <div class="summary-label">Fees before the move</div>
+      <div class="summary-metric" id="shell-sticker">$1,055.34</div>
+      <div class="summary-scenario" id="shell-sticker-note">107 days on Lemon Squeezy</div>
+    </div>
+    <div class="summary-card result-card card-hidden">
+      <div class="summary-label">Fees after the move</div>
+      <div class="summary-metric" id="shell-gap">+$1,399.57</div>
+      <div class="summary-scenario">Whop</div>
+    </div>
+  </div>
+</section>
+
+<div class="table-wrap editorial-gap-table mobile-cards" id="fees">
+  <table>
+    <caption>Year-1 fees for US domestic cards in USD. The Lemon Squeezy row stops on 31 Mar 2027, so its year total is unknown.</caption>
+    <thead>
+      <tr>
+        <th>Option</th>
+        <th>Rate</th>
+        <th>Year-1 fees</th>
+        <th>Source</th>
+      </tr>
+    </thead>
+    <tbody id="ls-tbody">
+      <tr><td data-label="Option">Lemon Squeezy until 31 Mar 2027</td><td data-label="Rate">5% + $0.50</td><td data-label="Year-1 fees">unknown<p class="summary-caveat">Fees through 31 Mar 2027: $1,055.34. The rest of the year is unknown.</p></td><td data-label="Source"><a class="src-link" href="https://www.lemonsqueezy.com/pricing" target="_blank" rel="noopener">Lemon Squeezy pricing</a> <span class="src-date">Checked 14 Dec 2026.</span></td></tr>
+<tr><td data-label="Option">Stripe Managed Payments</td><td data-label="Rate">1.5% + 2.9% + $0.30 until 1 Dec 2027, then 3.5% + 2.9% + $0.30</td><td data-label="Year-1 fees">$3,218.62</td><td data-label="Source"><a class="src-link" href="https://stripe.com/pricing" target="_blank" rel="noopener">Stripe pricing</a> <span class="src-date">Checked 14 Dec 2026.</span> <a class="src-link" href="https://docs.lemonsqueezy.com/migration/faq" target="_blank" rel="noopener">Lemon Squeezy wind-down FAQ</a> <span class="src-date">Checked 14 Dec 2026.</span></td></tr>
+<tr><td data-label="Option">Stripe</td><td data-label="Rate">2.9% + $0.30</td><td data-label="Year-1 fees">$2,539.73</td><td data-label="Source"><a class="src-link" href="https://stripe.com/pricing" target="_blank" rel="noopener">Stripe pricing</a> <span class="src-date">Checked 14 Dec 2026.</span></td></tr>
+<tr><td data-label="Option">Paddle</td><td data-label="Rate">5% + $0.50</td><td data-label="Year-1 fees">$3,600</td><td data-label="Source"><a class="src-link" href="https://www.paddle.com/pricing" target="_blank" rel="noopener">Paddle pricing</a> <span class="src-date">Checked 14 Dec 2026.</span></td></tr>
+<tr><td data-label="Option">Polar Pro</td><td data-label="Rate">3.8% + $0.40, plus $20 a month</td><td data-label="Year-1 fees">$3,175.89</td><td data-label="Source"><a class="src-link" href="https://polar.sh/docs/merchant-of-record/fees" target="_blank" rel="noopener">Polar fees</a> <span class="src-date">Checked 14 Dec 2026.</span></td></tr>
+<tr><td data-label="Option">Creem</td><td data-label="Rate">3.9% + $0.40</td><td data-label="Year-1 fees">$3,048.66</td><td data-label="Source"><a class="src-link" href="https://www.creem.io/pricing" target="_blank" rel="noopener">Creem pricing</a> <span class="src-date">Checked 14 Dec 2026.</span></td></tr>
+<tr><td data-label="Option">Whop</td><td data-label="Rate">2.7% + $0.30</td><td data-label="Year-1 fees">$2,454.91<p class="summary-caveat"><a class="btn-secondary" href="/go/whop" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="whop-payments" data-cta-location="table-row">See Whop pricing &rarr;</a></p><p class="summary-caveat"><a class="footer-disclosure" href="../../index.html#methodology">Some links are affiliate links. They never change the math.</a></p></td><td data-label="Source"><a class="src-link" href="https://docs.whop.com/fees" target="_blank" rel="noopener">Whop fees</a> <span class="src-date">Checked 14 Dec 2026.</span></td></tr>
+    </tbody>
+  </table>
+</div>
+<details class="full-table-disclosure below-disclosure">
+  <summary class="full-table-summary">
+    <span class="below-disclosure-title">What this total leaves out</span>
+    <span class="full-table-toggle-pill" aria-hidden="true">&darr;</span>
+  </summary>
+  <div class="full-table-body">
+    <ul class="key-list">
+      <li>The year is 14 Dec 2026 to 14 Dec 2027 (365 days). 31 Mar 2027 is day 107. 1 Dec 2027 is day 352. The last slider step uses all 107 days.</li>
+      <li>International cards and currency conversion are not applied. Stripe and Whop publish +1.5% for international cards and +1% when currency conversion applies. Polar publishes +1.5% for cards issued outside the US. Lemon Squeezy publishes +1.5% outside the US. Paddle does not publish a separate international or currency-conversion fee. Creem's pricing page says there is no international card fee. A Creem currency-conversion fee is not published.</li>
+      <li>Separate subscription percents are not applied: Lemon Squeezy +0.5%, Whop Billing 0.5% when enabled, and Stripe Billing 0.7%. Paddle, Creem, and Polar Starter, Pro, Growth, and Scale include subscription billing in the list rate.</li>
+      <li>On plain Stripe, sales tax and VAT stay with you. That compliance cost is not published. Stripe Tax Basic is 0.5% and is not added. Stripe Managed Payments, Paddle, Polar, Creem, and Lemon Squeezy handle indirect tax on the cited pages. Whop tax is 0.5% or 2% only when that option is on, and it is not added.</li>
+      <li>Payout fees are not in the total. Polar's payout amount is not published. Creem's payout fee is not published on its pricing page. Whop lists next-day ACH at $2.50 a payout. The number of payouts is not an input, so that fee is not added.</li>
+      <li>A custom rate for a product under $10 is not published by Paddle or by Lemon Squeezy. The rows use the published list rate.</li>
+      <li>Polar's published plans are Starter at 5% + $0.50 with no monthly fee, Pro at $20 a month and 3.8% + $0.40, Growth at $100 a month and 3.6% + $0.35, and Scale at $400 a month and 3.4% + $0.30. The table uses the plan with the lower Year-1 fee. Early Member, 4% + $0.40 and an extra 0.5% on subscriptions, applies only to organizations created before 27 May 2026. A new Polar account does not get it.</li>
+      <li>Lemon Squeezy says an end-to-end migration is expected to take four to eight weeks. A longer migration is unknown.</li>
+      <li>Churn from customers entering a card again is unknown.</li>
+    </ul>
+    <p class="src-cluster"><a class="src-link" href="https://stripe.com/pricing/local-payment-methods" target="_blank" rel="noopener">Stripe local payment methods</a> <span class="src-date">Checked 14 Dec 2026.</span> <a class="src-link" href="https://docs.lemonsqueezy.com/help/getting-started/fees" target="_blank" rel="noopener">Lemon Squeezy fees</a> <span class="src-date">Checked 14 Dec 2026.</span> <a class="src-link" href="https://docs.lemonsqueezy.com/migration/guide/faqs" target="_blank" rel="noopener">Migration FAQ</a> <span class="src-date">Checked 14 Dec 2026.</span></p>
+  </div>
+</details>
+<script>
+
+function iround(value) {
+  return Math.floor(value + 0.5);
+}
+function moneyLs(cents) {
+  var n = Math.round(cents);
+  var sign = n < 0 ? "-" : "";
+  n = Math.abs(n);
+  if (n === 0) return "$0";
+  var dollars = Math.floor(n / 100);
+  var rem = n % 100;
+  var body = String(dollars);
+  var i = body.length - 3;
+  while (i > 0) {
+    body = body.slice(0, i) + "," + body.slice(i);
+    i -= 3;
+  }
+  if (rem === 0) return sign + "$" + body;
+  var frac = rem < 10 ? "0" + rem : String(rem);
+  return sign + "$" + body + "." + frac;
+}
+function percentText(bps) {
+  var whole = Math.floor(bps / 100);
+  var frac = bps % 100;
+  if (frac === 0) return String(whole) + "%";
+  var text = String(whole) + "." + (frac < 10 ? "0" : "") + String(frac);
+  text = text.replace(/0+$/, "").replace(/\.$/, "");
+  return text + "%";
+}
+function daysOnLs(step) {
+  step = Math.round(step);
+  if (step >= 7) return 107;
+  if (step <= 0) return 0;
+  return Math.min(107, iround(step / 2 * 365 / 12));
+}
+function piece(monthlyCents, txn, days, bps, fixedCents, planCents) {
+  if (days <= 0) return 0;
+  var revenue = monthlyCents * 12 * days / 365;
+  var percent = iround(revenue * bps / 10000);
+  var fixed = iround(fixedCents * txn * 12 * days / 365);
+  var plan = iround((planCents || 0) * 12 * days / 365);
+  return percent + fixed + plan;
+}
+var POLAR_PLANS = [
+  ["Polar Starter", 500, 50, 0],
+  ["Polar Pro", 380, 40, 2000],
+  ["Polar Growth", 360, 35, 10000],
+  ["Polar Scale", 340, 30, 40000]
+];
+var MONTH_LABELS = ["Move now", "0.5 month", "1 month", "1.5 months", "2 months", "2.5 months", "3 months", "Until 31 Mar 2027"];
+function calcLsMove(monthlyDollars, txn, step) {
+  var monthlyCents = iround(Number(monthlyDollars) * 100);
+  txn = Number(txn);
+  step = Math.round(step);
+  var lsDays = daysOnLs(step);
+  var destDays = 365 - lsDays;
+  var promoDays = Math.max(0, 352 - lsDays);
+  var standardDays = 365 - Math.max(lsDays, 352);
+  var lsCents = piece(monthlyCents, txn, lsDays, 500, 50, 0);
+  var stayCents = piece(monthlyCents, txn, 107, 500, 50, 0);
+  function after(bps, fixed, plan) {
+    return lsCents + piece(monthlyCents, txn, destDays, bps, fixed, plan || 0);
+  }
+  var polar = null;
+  var plans = [];
+  for (var p = 0; p < POLAR_PLANS.length; p++) {
+    var plan = POLAR_PLANS[p];
+    var total = after(plan[1], plan[2], plan[3]);
+    var row = {name: plan[0], bps: plan[1], fixed: plan[2], plan: plan[3], total: total};
+    plans.push(row);
+    if (!polar || total < polar.total || (total === polar.total && plan[3] < polar.plan)) polar = row;
+  }
+  var smp = lsCents
+    + piece(monthlyCents, txn, promoDays, 150, 0, 0)
+    + piece(monthlyCents, txn, promoDays, 290, 30, 0)
+    + piece(monthlyCents, txn, standardDays, 350, 0, 0)
+    + piece(monthlyCents, txn, standardDays, 290, 30, 0);
+  return {
+    lsDays: lsDays,
+    destDays: destDays,
+    promoDays: promoDays,
+    standardDays: standardDays,
+    lsCents: lsCents,
+    stayCents: stayCents,
+    smp: smp,
+    stripe: after(290, 30, 0),
+    paddle: after(500, 50, 0),
+    polar: polar,
+    plans: plans,
+    creem: after(390, 40, 0),
+    whop: after(270, 30, 0)
+  };
+}
+
+
+function rateText(id, polar) {
+  if (id === "stay" || id === "paddle") return "5% + $0.50";
+  if (id === "smp") return "1.5% + 2.9% + $0.30 until 1 Dec 2027, then 3.5% + 2.9% + $0.30";
+  if (id === "stripe") return "2.9% + $0.30";
+  if (id === "creem") return "3.9% + $0.40";
+  if (id === "whop") return "2.7% + $0.30";
+  var extra = polar.plan ? ", plus " + moneyLs(polar.plan) + " a month" : "";
+  return percentText(polar.bps) + " + " + moneyLs(polar.fixed) + extra;
+}
+function sourceCell(id) {
+  var checked = '<span class="src-date">Checked 14 Dec 2026.</span>';
+  var links = {
+    stay: [['Lemon Squeezy pricing', 'https://www.lemonsqueezy.com/pricing']],
+    smp: [['Stripe pricing', 'https://stripe.com/pricing'], ['Lemon Squeezy wind-down FAQ', 'https://docs.lemonsqueezy.com/migration/faq']],
+    stripe: [['Stripe pricing', 'https://stripe.com/pricing']],
+    paddle: [['Paddle pricing', 'https://www.paddle.com/pricing']],
+    polar: [['Polar fees', 'https://polar.sh/docs/merchant-of-record/fees']],
+    creem: [['Creem pricing', 'https://www.creem.io/pricing']],
+    whop: [['Whop fees', 'https://docs.whop.com/fees']]
+  };
+  return links[id].map(function (pair) {
+    return '<a class="src-link" href="' + pair[1] + '" target="_blank" rel="noopener">' + pair[0] + '</a> ' + checked;
+  }).join(" ");
+}
+function feeCell(id, amount, known) {
+  var body = amount === null ? "unknown" : moneyLs(amount);
+  var note = "";
+  if (amount === null) {
+    note = '<p class="summary-caveat">Fees through 31 Mar 2027: ' + moneyLs(known) + '. The rest of the year is unknown.</p>';
+  }
+  if (id === "whop") {
+    note += '<p class="summary-caveat"><a class="btn-secondary" href="/go/whop" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="whop-payments" data-cta-location="table-row">See Whop pricing &rarr;</a></p>';
+    note += '<p class="summary-caveat"><a class="footer-disclosure" href="../../index.html#methodology">Some links are affiliate links. ' + 'They never change the math.</a></p>';
+  }
+  return body + note;
+}
+var lsLastMode = "sales";
+function readInputs() {
+  var revenue = Number(document.getElementById("ls-revenue").value);
+  var mode = document.getElementById("ls-mode").value;
+  var amount = Number(document.getElementById("ls-amount").value);
+  var step = Number(document.getElementById("ls-months").value);
+  var txn = mode === "aov" ? revenue / amount : amount;
+  return {revenue: revenue, mode: mode, amount: amount, step: step, txn: txn};
+}
+function renderLsMove() {
+  var slider = document.getElementById("ls-amount");
+  var mode = document.getElementById("ls-mode").value;
+  var revenue = Number(document.getElementById("ls-revenue").value);
+  if (mode !== lsLastMode) {
+    var current = Number(slider.value);
+    if (mode === "aov") {
+      slider.min = "5";
+      slider.max = "500";
+      slider.value = String(Math.max(5, Math.min(500, Math.round(revenue / Math.max(current, 1)))));
+      slider.setAttribute("aria-label", "Average order value");
+    } else {
+      slider.min = "1";
+      slider.max = "2000";
+      slider.value = String(Math.max(1, Math.min(2000, Math.round(revenue / Math.max(current, 1)))));
+      slider.setAttribute("aria-label", "Sales per month");
+    }
+    lsLastMode = mode;
+  }
+  var input = readInputs();
+  document.getElementById("ls-revenue-val").textContent = moneyLs(iround(input.revenue * 100));
+  document.getElementById("ls-amount-label").textContent = input.mode === "aov" ? "Average order value" : "Sales per month";
+  document.getElementById("ls-amount-val").textContent = input.mode === "aov" ? moneyLs(iround(input.amount * 100)) : String(input.amount);
+  document.getElementById("ls-months-val").textContent = MONTH_LABELS[input.step] || MONTH_LABELS[0];
+  var order = input.txn ? input.revenue / input.txn : 0;
+  document.getElementById("ls-derived").textContent = input.mode === "aov"
+    ? ("Sales per month: " + (Math.round(input.txn * 100) / 100))
+    : ("Average order value: " + moneyLs(iround(order * 100)));
+  var result = calcLsMove(input.revenue, input.txn, input.step);
+  var options = [
+    {id: "stay", name: "Lemon Squeezy until 31 Mar 2027", total: null, known: result.stayCents},
+    {id: "smp", name: "Stripe Managed Payments", total: result.smp},
+    {id: "stripe", name: "Stripe", total: result.stripe},
+    {id: "paddle", name: "Paddle", total: result.paddle},
+    {id: "polar", name: result.polar.name, total: result.polar.total},
+    {id: "creem", name: "Creem", total: result.creem},
+    {id: "whop", name: "Whop", total: result.whop}
+  ];
+  var low = options[1].total;
+  options.forEach(function (row) {
+    if (row.total !== null && row.total < low) low = row.total;
+  });
+  var names = options.filter(function (row) { return row.total === low; }).map(function (row) { return row.name; });
+  var html = options.map(function (row) {
+    return "<tr><td data-label=\"Option\">" + row.name + "</td><td data-label=\"Rate\">" + rateText(row.id, result.polar) + "</td><td data-label=\"Year-1 fees\">" + feeCell(row.id, row.total, row.known) + "</td><td data-label=\"Source\">" + sourceCell(row.id) + "</td></tr>";
+  }).join("");
+  document.getElementById("ls-tbody").innerHTML = html;
+  var dest = low - result.lsCents;
+  document.getElementById("shell-product").textContent = names.join(" and ");
+  document.getElementById("shell-big").textContent = moneyLs(low);
+  document.getElementById("shell-best").textContent = "Lowest Year-1 cost: " + names.join(" and ");
+  document.getElementById("shell-amt-base").textContent = moneyLs(result.lsCents);
+  document.getElementById("shell-amt-hidden").textContent = moneyLs(dest);
+  document.getElementById("shell-sticker").textContent = moneyLs(result.lsCents);
+  document.getElementById("shell-gap").textContent = dest > 0 ? "+" + moneyLs(dest) : "$0";
+  document.getElementById("shell-sticker-note").textContent = result.lsDays + " days on Lemon Squeezy";
+  var parts = Math.max(1, result.lsCents + dest);
+  document.getElementById("shell-row-base").style.flex = ((result.lsCents / parts) * 100) + " 1 0px";
+  document.getElementById("shell-row-hidden").style.flex = ((dest / parts) * 100) + " 1 0px";
+  var lines = [];
+  if (result.lsDays > 0) lines.push("Lemon Squeezy, " + result.lsDays + " days: " + moneyLs(result.lsCents) + ".");
+  else lines.push("No days on Lemon Squeezy before the move.");
+  if (names.indexOf("Stripe Managed Payments") !== -1) {
+    lines.push("Then " + result.promoDays + " days at the 1.5% Managed Payments rate plus Stripe processing, and " + result.standardDays + " days at 3.5% plus Stripe processing.");
+  } else {
+    lines.push("Then " + result.destDays + " days on " + names.join(" and ") + ": " + moneyLs(dest) + ".");
+  }
+  lines.push("Total " + moneyLs(low) + ".");
+  document.getElementById("shell-math").innerHTML = "<p>" + lines.join(" ") + "</p>";
+}
+["ls-revenue", "ls-mode", "ls-amount", "ls-months"].forEach(function (id) {
+  var el = document.getElementById(id);
+  el.addEventListener("input", renderLsMove);
+  el.addEventListener("change", renderLsMove);
+});
+renderLsMove();
+
+</script>
+
+      
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Common questions</h2>
+          <div class="faq-list">
+            
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+              <h3 itemprop="name">When does Lemon Squeezy stop?</h3>
+              <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                <p itemprop="text">Lemon Squeezy stops processing payments on 31 Mar 2027. The wind-down FAQ says that date will not be extended. New store sign-ups closed on 16 Nov 2026. Checked 14 Dec 2026.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+              <h3 itemprop="name">Can subscriptions move automatically?</h3>
+              <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                <p itemprop="text">No. Copying customer records does not move subscriptions. Eligible card subscriptions move later, after product mapping, an eligibility review, and a 14-day notice. PayPal subscriptions do not move to Stripe Managed Payments. A move to another provider is not automatic: only card subscriptions are eligible for that data export, and the new provider sets the steps. Lemon Squeezy says an end-to-end migration is expected to take four to eight weeks. Anything longer is unknown. Churn from customers entering a card again is unknown. Checked 14 Dec 2026.</p>
+              </div>
+            </div>
+            
+            <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+              <h3 itemprop="name">What does Stripe Managed Payments cost for migrating merchants?</h3>
+              <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                <p itemprop="text">Stripe lists 3.5% per successful Managed Payments transaction, plus its payment processing fee. US domestic cards are 2.9% + $0.30. Lemon Squeezy says merchants who migrate pay 1.5% instead of 3.5% through 1 Dec 2027, starting when the migration toolkit is installed. Processing fees still apply. After 1 Dec 2027 the Managed Payments fee is 3.5%. Stripe is the merchant of record on this path and handles sales tax, VAT, and GST. Checked 14 Dec 2026.</p>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+        
+      
+    <section aria-labelledby="related-calculators-heading" style="margin-top:36px; padding-top:24px; border-top:1px solid var(--border);">
+      <h2 id="related-calculators-heading" style="font-size:1.2rem; margin-top:0;">Related calculators</h2>
+      <div class="related-calc-grid">
+        
+        <div class="card" style="padding:14px 16px;">
+          <h3 style="margin:0 0 6px; font-size:0.98rem;"><a href="../../compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/" data-track="internal-audit">Gumroad vs. Whop vs. Lemon Squeezy Take-Rate &amp; Chargeback Calculator &rarr;</a></h3>
+          <p style="margin:0; font-size:0.84rem; color:var(--muted);">10%, 2.7%, and 5% take rates plus dispute fees.</p>
+        </div>
+        <div class="card" style="padding:14px 16px;">
+          <h3 style="margin:0 0 6px; font-size:0.98rem;"><a href="../../faq/stripe-vs-paddle-true-cost/" data-track="internal-audit">Stripe vs. Paddle vs. Whop True Cost &amp; Chargeback Calculator &rarr;</a></h3>
+          <p style="margin:0; font-size:0.84rem; color:var(--muted);">Processing, billing, tax, and dispute cost side by side.</p>
+        </div>
+        <div class="card" style="padding:14px 16px;">
+          <h3 style="margin:0 0 6px; font-size:0.98rem;"><a href="../../pricing/stripe-billing-0-7-percent-recurring-tax-calculator/" data-track="internal-audit">Stripe Billing 0.7% Fee, Tax &amp; Chargeback Calculator &rarr;</a></h3>
+          <p style="margin:0; font-size:0.84rem; color:var(--muted);">Recurring revenue tax, Stripe Tax, and subscription chargebacks versus Whop and Paddle.</p>
+        </div>
+      </div>
+      <details class="footer-directory-details">
+        <summary>Browse all calculators and guides</summary>
+        <div class="footer-directory-links">
+          <a href="../../index.html#site-directory" data-track="internal-audit">Every calculator and guide &rarr;</a><a href="../../" data-track="internal-audit">Year-1 SaaS True-Cost Directory &rarr;</a><a href="../../pricing/hubspot-true-cost-and-onboarding-fees/" data-track="internal-audit">HubSpot True Cost &amp; Onboarding &rarr;</a><a href="../../compare/close-crm-vs-hubspot-sales-hub-5-to-20-reps/" data-track="internal-audit">Close CRM vs. HubSpot Sales Hub &rarr;</a><a href="../../compare/close-vs-pipedrive-year-1-cost-calculator/" data-track="internal-audit">Close vs. Pipedrive Year-1 Cost (Calling Included) &rarr;</a><a href="../../compare/pipedrive-vs-salesforce-starter-and-pro-suite-cost/" data-track="internal-audit">Pipedrive vs Salesforce Year-1 cost &rarr;</a><a href="../../pricing/pipedrive-true-year-1-cost-calculator/" data-track="internal-audit">Pipedrive True Year-1 Cost &rarr;</a><a href="../../compare/pipedrive-vs-hubspot-sales-hub-year-1-cost/" data-track="internal-audit">Pipedrive vs. HubSpot Sales Hub Year-1 Cost &rarr;</a><a href="../../pricing/gong-io-platform-fee-and-seat-minimum-calculator/" data-track="internal-audit">Gong.io $5,000 Platform Fee &amp; Seat Calculator &rarr;</a><a href="../../compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/" data-track="internal-audit">monday CRM 3/5/10-Seat Bucket Calculator &rarr;</a><a href="../../intercom-fin-cost-calculator/" data-track="internal-audit">Intercom Fin AI Cost Calculator &rarr;</a><a href="../../intercom-vs-freshdesk-cost-comparison/" data-track="internal-audit">Intercom vs. Freshdesk Cost Comparison &rarr;</a><a href="../../exit/intercom-to-freshdesk-ticket-and-help-center-migration/" data-track="internal-audit">Intercom to Freshdesk migration Year-1 &rarr;</a><a href="../../intercom-vs-zendesk-cost-comparison/" data-track="internal-audit">Intercom vs. Zendesk Cost Comparison &rarr;</a><a href="../../pricing/intercom-fin-ai-resolution-cost-calculator/" data-track="internal-audit">Intercom Fin cost per AI resolution &rarr;</a><a href="../../zendesk-ai-cost-calculator/" data-track="internal-audit">Zendesk AI Cost Calculator &rarr;</a><a href="../../zendesk-vs-freshdesk-cost-comparison/" data-track="internal-audit">Zendesk vs. Freshdesk Cost Comparison &rarr;</a><a href="../../hubspot-onboarding-fee-calculator/" data-track="internal-audit">HubSpot Onboarding Fee Calculator &rarr;</a><a href="../../pricing/zendesk-ai-resolution-and-automated-outcome-cost/" data-track="internal-audit">Zendesk automated resolution cost &rarr;</a><a href="../../pricing/stripe-billing-0-7-percent-recurring-tax-calculator/" data-track="internal-audit">Stripe Billing 0.7% Fee, Tax &amp; Chargeback Calculator &rarr;</a><a href="../../pricing/stripe-micro-subscription-fixed-fee-calculator/" data-track="internal-audit">Stripe fees on a $1 subscription &rarr;</a><a href="../../pricing/stripe-uk-vs-square-card-fees-year-1-calculator/" data-track="internal-audit">Stripe UK vs Square Year-1 card fees &rarr;</a><a href="../../compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/" data-track="internal-audit">Gumroad vs. Whop vs. Lemon Squeezy Take-Rate &amp; Chargeback Calculator &rarr;</a><a href="../../exit/lemon-squeezy-shutdown-migration-year-1-cost/" data-track="internal-audit">Lemon Squeezy shutdown Year-1 cost &rarr;</a><a href="../../exit/stripe-shopify-paddle-frozen-funds-alternatives/" data-track="internal-audit">Stripe, Shopify &amp; Paddle Frozen Funds &amp; Reserve Calculator &rarr;</a><a href="../../chargeback-fee-and-recovery-calculator/" data-track="internal-audit">Stripe, Shopify &amp; Paddle Chargeback Cost Calculator &rarr;</a><a href="../../exit/paypal-180-day-permanent-limitation-fund-recovery/" data-track="internal-audit">PayPal 180-Day Hold &amp; Reserve Cost Calculator &rarr;</a><a href="../../exit/shopify-payments-chargeback-threshold-and-reserve-appeal/" data-track="internal-audit">Shopify Payments Reserve &amp; Dispute Threshold Calculator &rarr;</a><a href="../../pricing/stripe-radar-and-dispute-fee-calculator-2026/" data-track="internal-audit">Stripe dispute and Radar cost &rarr;</a><a href="../../exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/" data-track="internal-audit">ZoomInfo 60-Day Auto-Renewal Notice &rarr;</a><a href="../../pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/" data-track="internal-audit">Apollo vs ZoomInfo vs Sales Navigator &rarr;</a><a href="../../compare/typeform-vs-jotform-response-limit-and-hipaa-cost/" data-track="internal-audit">Typeform vs. Jotform Response &amp; HIPAA Calculator &rarr;</a><a href="../../guides/jotform-wix-app-setup-and-pricing-guide/" data-track="internal-audit">Jotform Wix App Setup &amp; Pricing Guide &rarr;</a><a href="../../pricing/jotform-pricing-tier-calculator/" data-track="internal-audit">Jotform 2026 Pricing Tier Calculator &rarr;</a><a href="../../pricing/docusign-envelope-allowance-and-api-overage-calculator/" data-track="internal-audit">DocuSign 100-Envelope Cap &amp; Overage Calculator &rarr;</a><a href="../../pricing/pandadoc-vs-docusign-vs-jotform-sign-year-1-cost/" data-track="internal-audit">PandaDoc vs DocuSign vs Jotform Sign &rarr;</a><a href="../../pricing/jotform-multi-user-vs-enterprise-year-1-cost/" data-track="internal-audit">Jotform team Year-1 cost &rarr;</a><a href="../../compliance/hipaa-baa-and-soc2-pricing-tiers/" data-track="internal-audit">HIPAA BAA &amp; SOC 2 Pricing Tiers &rarr;</a><a href="../../compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/" data-track="internal-audit">Google Workspace vs. Microsoft 365 HIPAA BAA &rarr;</a><a href="../../compliance/okta-vs-workos-vs-1password-sso-tax-calculator/" data-track="internal-audit">SSO tax calculator &rarr;</a><a href="../../compliance/vanta-vs-drata-vs-comp-ai-soc2-negotiation-benchmarks/" data-track="internal-audit">SOC 2 cost calculator &rarr;</a><a href="../../compare/deel-vs-rippling-eor-hidden-fx-and-offboarding-fees/" data-track="internal-audit">Deel vs Rippling EOR cost &rarr;</a><a href="../../compliance/ai-voice-and-transcription-hipaa-baa-matrix-2026/" data-track="internal-audit">AI voice HIPAA BAA matrix &rarr;</a><a href="../../faq/does-hubspot-charge-onboarding-fees-2026/" data-track="internal-audit">Does HubSpot Charge Onboarding Fees in 2026? &rarr;</a><a href="../../faq/intercom-fin-ai-cost-calculator/" data-track="internal-audit">How much does Intercom Fin cost per resolution? &rarr;</a><a href="../../faq/stripe-vs-paddle-true-cost/" data-track="internal-audit">Stripe vs. Paddle vs. Whop True Cost &amp; Chargeback Calculator &rarr;</a><a href="../../pricing/chargeflow-vs-stripe-smart-disputes-year-1-cost/" data-track="internal-audit">Chargeflow vs Stripe Smart Disputes &rarr;</a><a href="../../pricing/hubspot-payments-vs-stripe-platform-fee-year-1-cost/" data-track="internal-audit">HubSpot payments vs connecting Stripe &rarr;</a>
+        </div>
+      </details>
+    </section>
+    
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>SaaSBill</strong> &middot; Year-1 cost &amp; contract calculators for B2B software.</p>
+      <p class="footer-note"><a class="footer-disclosure" href="../../index.html#methodology">Some links are affiliate links. They never change the math.</a> &middot; Updated <time datetime="2026-12-14">Dec 14, 2026</time> &middot; Inquiries: <a href="mailto:info@saasbill.io">info@saasbill.io</a></p>
+    </div>
+  </footer>
+  <script>
+  /* Local event dispatcher for: calculator_interaction, category_select, result_rendered, vendor_cta_click */
+  window.__saasbillEvents = window.__saasbillEvents || [];
+  try {
+    var p = (window.location && window.location.pathname ? window.location.pathname : '').toLowerCase();
+    if (p && p !== '/' && p !== '/index.html') {
+      var ctxCat = '';
+      var ctxTool = '';
+      if (p.indexOf('zoominfo') !== -1) {
+        ctxCat = 'CRM & Sales';
+        ctxTool = 'close-crm';
+      } else if (p.indexOf('stripe') !== -1 || p.indexOf('paddle') !== -1 || p.indexOf('whop') !== -1 || p.indexOf('gumroad') !== -1 || p.indexOf('paypal') !== -1) {
+        ctxCat = 'Payment Processors & MoR';
+        ctxTool = p.indexOf('paddle') !== -1 ? 'paddle-mor' : (p.indexOf('whop') !== -1 ? 'whop-payments' : 'stripe-payments');
+      } else if (p.indexOf('hubspot') !== -1 || p.indexOf('close-crm') !== -1 || p.indexOf('pipedrive') !== -1 || p.indexOf('monday-crm') !== -1 || p.indexOf('gong') !== -1) {
+        ctxCat = 'CRM & Sales';
+        ctxTool = p.indexOf('monday') !== -1 ? 'monday-crm' : (p.indexOf('close') !== -1 ? 'close-crm' : (p.indexOf('pipedrive') !== -1 ? 'pipedrive-crm' : 'hubspot-sales-pro'));
+      } else if (p.indexOf('hipaa') !== -1 || p.indexOf('soc2') !== -1 || p.indexOf('docusign') !== -1 || p.indexOf('typeform') !== -1 || p.indexOf('jotform') !== -1) {
+        ctxCat = 'Compliance, HIPAA & SOC 2';
+        ctxTool = (p.indexOf('typeform') !== -1 || p.indexOf('jotform') !== -1) ? 'jotform-hipaa' : 'vanta-soc2';
+      } else if (p.indexOf('intercom') !== -1 || p.indexOf('zendesk') !== -1 || p.indexOf('freshdesk') !== -1) {
+        ctxCat = 'Helpdesk & AI Support';
+        ctxTool = p.indexOf('intercom') !== -1 ? 'intercom-fin-ai' : (p.indexOf('freshdesk') !== -1 ? 'freshdesk-support' : 'zendesk-suite-team');
+      }
+      if (ctxCat && window.sessionStorage) {
+        sessionStorage.setItem('saasbill_last_cat', ctxCat);
+        if (ctxTool) sessionStorage.setItem('saasbill_last_tool', ctxTool);
+      }
+    }
+  } catch (err) {}
+  document.addEventListener('click', function(e) {
+    var cta = e.target.closest('[data-track="vendor-cta"], [data-track="vendor_cta_click"]');
+    if (cta) {
+      var vendor = cta.getAttribute('data-vendor') || '';
+      var location = cta.getAttribute('data-cta-location') || 'subpage-result';
+      var href = cta.getAttribute('href') || '';
+      if (typeof window.trackSaaSBillEvent === 'function') {
+        window.trackSaaSBillEvent('vendor_cta_click', { vendor: vendor, location: location, href: href });
+      }
+      return;
+    }
+    var catBtn = e.target.closest('[data-track="category-select"], [data-track="category_select"]');
+    if (catBtn) {
+      var cat = catBtn.getAttribute('data-cat') || '';
+      if (typeof window.trackSaaSBillEvent === 'function') {
+        window.trackSaaSBillEvent('category_select', { category: cat });
+      }
+    }
+  });
+  var _lastCalcTrackKey = '';
+  var _lastCalcTrackTs = 0;
+  function handleCalcControlEvent(e) {
+    var ctrl = e.target.closest('[data-track="calculator-control"], [data-track="calculator_interaction"], input[type="range"], select');
+    if (ctrl) {
+      var control = ctrl.getAttribute('data-control') || ctrl.id || '';
+      var val = String(ctrl.value);
+      var now = Date.now();
+      var key = control + ':' + val;
+      if (key === _lastCalcTrackKey && (now - _lastCalcTrackTs) < 150) return;
+      _lastCalcTrackKey = key;
+      _lastCalcTrackTs = now;
+      if (typeof window.trackSaaSBillEvent === 'function') {
+        window.trackSaaSBillEvent('calculator_interaction', { control: control, value: val });
+        if (ctrl.id === 'cat-filter') {
+          window.trackSaaSBillEvent('category_select', { category: val });
+        }
+      }
+    }
+  }
+  document.addEventListener('input', handleCalcControlEvent);
+  document.addEventListener('change', handleCalcControlEvent);
+  </script>
+  <script src="../../assets/app.js?v=20261030a"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "94a8dcc3648c4d3a93119f4f7dfc1577"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
