@@ -29,6 +29,7 @@ def generate_meta_files(extra_urls=None):
         "/compliance/hipaa-baa-and-soc2-pricing-tiers/",
         "/pricing/zendesk-ai-resolution-and-automated-outcome-cost/",
         "/compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/",
+        "/exit/lemon-squeezy-shutdown-migration-year-1-cost/",
         "/compare/typeform-vs-jotform-response-limit-and-hipaa-cost/",
         "/compare/close-crm-vs-hubspot-sales-hub-5-to-20-reps/",
         "/compare/close-vs-pipedrive-year-1-cost-calculator/",
@@ -202,6 +203,7 @@ Sitemap: {SITE_ORIGIN}/sitemap.xml
 - [Stripe Billing 0.7% Recurring Tax Calculator]({SITE_ORIGIN}/pricing/stripe-billing-0-7-percent-recurring-tax-calculator/): Stripe 2.9% + 0.7% Billing + 0.5% Tax vs. Whop & Paddle.
 - [Stripe fees on a $1 subscription]({SITE_ORIGIN}/pricing/stripe-micro-subscription-fixed-fee-calculator/): On a $1 domestic card charge, Stripe's 2.9% + $0.30 is $0.33 (33%). Billed yearly at $12 it is $0.65 (5.4%). Checked 1 Dec 2026.
 - [Gumroad vs. Whop vs. Lemon Squeezy Net Payout Calculator]({SITE_ORIGIN}/compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/): Creator & SaaS take rates.
+- [Lemon Squeezy shutdown Year-1 cost]({SITE_ORIGIN}/exit/lemon-squeezy-shutdown-migration-year-1-cost/): Lemon Squeezy stops processing on 31 Mar 2027. Year-1 fees cover the months still on Lemon Squeezy, then Stripe Managed Payments, Stripe, Paddle, Polar, Creem, or Whop. Checked 14 Dec 2026.
 - [Stripe, Shopify Payments & Paddle Payout Holds Matrix]({SITE_ORIGIN}/exit/stripe-shopify-paddle-frozen-funds-alternatives/): Rolling reserve simulator and MoR token lock-in audit.
 - [PayPal 180-Day Permanent Limitation Calculator]({SITE_ORIGIN}/exit/paypal-180-day-permanent-limitation-fund-recovery/): Frozen cashflow calculator & multi-PSP failover with Whop.
 - [Stripe and Shopify Chargeback Cost Calculator]({SITE_ORIGIN}/chargeback-fee-and-recovery-calculator/): Dispute fees plus lost order value versus Chargeflow Automation at 25% of recovered disputes. Stripe Chargeback Protection is not listed, and its current price is unknown. Checked 2026-11-28.

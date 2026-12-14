@@ -21,6 +21,7 @@ HERO_AFFILIATE_NOTE = {
     "compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/index.html",
     "compare/close-vs-pipedrive-year-1-cost-calculator/index.html",
     "pricing/stripe-micro-subscription-fixed-fee-calculator/index.html",
+    "exit/lemon-squeezy-shutdown-migration-year-1-cost/index.html",
 }
 
 
@@ -667,7 +668,8 @@ class TestSaaSBillCalculators(unittest.TestCase):
 
         with open(os.path.join(PUBLIC_DIR, "sitemap.xml"), encoding="utf-8") as f:
             sitemap = f.read()
-        self.assertEqual(sitemap.count("<url><loc>"), 51)
+        self.assertEqual(sitemap.count("<url><loc>"), 52)
+        self.assertIn("https://saasbill.io/exit/lemon-squeezy-shutdown-migration-year-1-cost/", sitemap)
         self.assertIn("https://saasbill.io/pricing/stripe-uk-vs-square-card-fees-year-1-calculator/", sitemap)
         self.assertIn("https://saasbill.io/pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/", sitemap)
         self.assertIn("https://saasbill.io/pricing/jotform-multi-user-vs-enterprise-year-1-cost/", sitemap)
