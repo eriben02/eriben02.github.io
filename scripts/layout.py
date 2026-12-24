@@ -71,6 +71,38 @@ WORKBENCH_JS = r"""
         el.style.flex = share + ' 1 0px';
       }
       setText('shell-product', opts.product || '');
+      if (opts.unknownPrice) {
+        var unknownLabel = opts.unknownLabel || 'unknown';
+        setText('shell-big', unknownLabel);
+        setText('shell-quote', 'True Year-1 cost');
+        setText('shell-sub', opts.unknownNote || 'Price is unknown.');
+        setText('shell-amt-base', unknownLabel);
+        setText('shell-amt-seats', unknownLabel);
+        setText('shell-amt-hidden', unknownLabel);
+        setText('shell-title-base', 'Sticker Price');
+        setText('shell-title-seats', opts.seatsTitle || 'Other sticker fees');
+        setText('shell-title-hidden', 'Cost above list price');
+        setText('shell-sub-base', opts.baseLabel || 'Advertised price');
+        setText('shell-sub-seats', opts.seatsLabel || 'Included in the sticker');
+        setText('shell-sub-hidden', opts.hiddenLabel || 'Fees above the advertised price');
+        var mathUnknown = node('shell-math');
+        if (mathUnknown && opts.mathHtml) mathUnknown.innerHTML = opts.mathHtml;
+        var bestUnknown = node('shell-best');
+        if (bestUnknown && opts.bestHtml) bestUnknown.innerHTML = opts.bestHtml;
+        var ctaUnknown = node('shell-cta');
+        if (ctaUnknown && opts.ctaHref) {
+          ctaUnknown.href = opts.ctaHref;
+          var unknownCtaLabel = opts.ctaLabel || 'See pricing';
+          ctaUnknown.textContent = /→\s*$/.test(unknownCtaLabel) ? unknownCtaLabel : unknownCtaLabel + ' \u2192';
+          if (opts.ctaVendor) ctaUnknown.setAttribute('data-vendor', opts.ctaVendor);
+        }
+        setText('shell-sticker', unknownLabel);
+        setText('shell-gap', unknownLabel);
+        if (opts.product) setText('shell-sticker-note', opts.product);
+        var perUnknown = node('shell-per');
+        if (perUnknown && opts.perLabel) perUnknown.textContent = opts.perLabel;
+        return;
+      }
       setText('shell-big', window.saasbillMoney(total));
       setText('shell-quote', 'True Year-1 cost');
       setText('shell-sub', window.saasbillResultLine(hidden, sticker + seats));
@@ -102,6 +134,8 @@ WORKBENCH_JS = r"""
       setText('shell-sticker', window.saasbillMoney(sticker + seats));
       setText('shell-gap', hidden > 0 ? '+' + window.saasbillMoney(hidden) : '$0');
       if (opts.product) setText('shell-sticker-note', opts.product);
+      var per = node('shell-per');
+      if (per && opts.perLabel) per.textContent = opts.perLabel;
     };
 """
 
@@ -142,7 +176,7 @@ def render_workbench(controls_html, controls_title="Your numbers", chart_title="
     </div>
     <div class="wb-result-col" id="shell-result">
       <div class="wb-selected-product" id="shell-product">Year-1 total</div>
-      <div class="wb-big-total"><span id="shell-big">$0</span> <span class="wb-per-year">/ year</span></div>
+      <div class="wb-big-total"><span id="shell-big">$0</span> <span class="wb-per-year" id="shell-per">/ year</span></div>
       <details class="math-drawer" id="shell-calc">
         <summary>Show calculation</summary>
         <div class="math-drawer-body" id="shell-math"></div>
@@ -198,7 +232,7 @@ def _match_tag(html, start, open_token, close_token):
 _SHELL_RESULT = """
     <div class="wb-result-col" id="shell-result">
       <div class="wb-selected-product" id="shell-product">Year-1 total</div>
-      <div class="wb-big-total"><span id="shell-big">$0</span> <span class="wb-per-year">/ year</span></div>
+      <div class="wb-big-total"><span id="shell-big">$0</span> <span class="wb-per-year" id="shell-per">/ year</span></div>
       <details class="math-drawer" id="shell-calc">
         <summary>Show calculation</summary>
         <div class="math-drawer-body" id="shell-math"></div>
@@ -444,7 +478,7 @@ def render_related_links(rel_path, prefix):
         ("exit/shopify-payments-chargeback-threshold-and-reserve-appeal/index.html", "Shopify Payments Reserve &amp; Dispute Threshold Calculator", "US card rate, $15 dispute fee, and the published reserve and network thresholds."),
         ("pricing/stripe-radar-and-dispute-fee-calculator-2026/index.html", "Stripe dispute and Radar cost", "Dispute fees, lost order value, Smart Disputes, and Radar starting prices."),
         ("exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/index.html", "ZoomInfo 60-Day Auto-Renewal Notice", "The 60-day window and what the extension costs."),
-        ("pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/index.html", "Apollo vs ZoomInfo vs Sales Navigator", "Year-1 seats, email and phone credits, and a labeled ZoomInfo estimate."),
+        ("pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/index.html", "Apollo vs ZoomInfo vs Sales Navigator", "Year-1 seats, email and phone credits, and ZoomInfo package pricing."),
         ("compare/typeform-vs-jotform-response-limit-and-hipaa-cost/index.html", "Typeform vs. Jotform Response &amp; HIPAA Calculator", "Response caps and which plan can sign a HIPAA BAA."),
         ("guides/jotform-wix-app-setup-and-pricing-guide/index.html", "Jotform Wix App Setup &amp; Pricing Guide", "How to embed a B2B quote form on Wix, plus tier pricing."),
         ("pricing/jotform-pricing-tier-calculator/index.html", "Jotform 2026 Pricing Tier Calculator", "Starter, Bronze, Silver, and Gold Year-1 cost."),

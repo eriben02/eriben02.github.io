@@ -788,7 +788,11 @@ class TestSaaSBillCalculators(unittest.TestCase):
                             r["year1Total"],
                             f"calcSteps sum ({step_sum}) != year1Total ({r['year1Total']}) for {r['tool']['id']} at seats={seats}, ai={ai_vol}, mode={mode}",
                         )
-                        self.assertEqual(r["year2Total"], r["annualSeatsCost"] + r["aiAnnual"])
+                        if r["tool"]["id"] == "freshdesk-support":
+                            year2_packs = (ai_vol * 12 + 99) // 100
+                            self.assertEqual(r["year2Total"], r["annualSeatsCost"] + year2_packs * 49)
+                        else:
+                            self.assertEqual(r["year2Total"], r["annualSeatsCost"] + r["aiAnnual"])
 
         with open(os.path.join(PUBLIC_DIR, "index.html"), encoding="utf-8") as f:
             index_html = f.read()

@@ -434,7 +434,7 @@ def build_body(payload):
     replacements = [
         ('id="shell-product">Year-1 total<', 'id="shell-product">Stripe fee per charge<'),
         ('id="shell-big">$0<', 'id="shell-big">%s<' % shell["big"]),
-        ('<span class="wb-per-year">/ year</span>', '<span class="wb-per-year">per charge</span>'),
+        ('<span class="wb-per-year" id="shell-per">/ year</span>', '<span class="wb-per-year" id="shell-per">per charge</span>'),
         ('id="shell-sub">Matches advertised price ($0 hidden fees).</p>', 'id="shell-sub">%s</p>' % shell["sub"]),
         ('id="shell-best"></div>', 'id="shell-best">%s</div>' % shell["best"]),
         ('id="shell-sticker">$0<', 'id="shell-sticker">%s<' % shell["sticker"]),
@@ -590,11 +590,18 @@ def patch_site(payload):
         path = os.path.join(BASE_DIR, name)
         with open(path, encoding="utf-8") as handle:
             html = handle.read()
-        if "stripe-micro-subscription-fixed-fee-calculator" not in html:
-            if billing_card not in html or billing_li not in html:
+        changed = False
+        if '<h3><a href="./pricing/stripe-micro-subscription-fixed-fee-calculator/">' not in html:
+            if billing_card not in html:
                 raise SystemExit("homepage anchors missing in " + name)
             html = html.replace(billing_card, billing_card + card, 1)
+            changed = True
+        if directory not in html:
+            if billing_li not in html:
+                raise SystemExit("homepage anchors missing in " + name)
             html = html.replace(billing_li, billing_li + directory, 1)
+            changed = True
+        if changed:
             with open(path, "w", encoding="utf-8") as handle:
                 handle.write(html)
     for name in ("sitemap.xml", os.path.join("public", "sitemap.xml")):

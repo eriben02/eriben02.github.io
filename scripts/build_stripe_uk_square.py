@@ -666,11 +666,18 @@ def patch_site(payload):
         path = os.path.join(BASE_DIR, name)
         with open(path, encoding="utf-8") as handle:
             html = handle.read()
-        if "stripe-uk-vs-square-card-fees-year-1-calculator" not in html:
-            if micro_card not in html or micro_li not in html:
+        changed = False
+        if '<h3><a href="./pricing/stripe-uk-vs-square-card-fees-year-1-calculator/">' not in html:
+            if micro_card not in html:
                 raise SystemExit("homepage anchors missing in " + name)
             html = html.replace(micro_card, micro_card + card, 1)
+            changed = True
+        if directory not in html:
+            if micro_li not in html:
+                raise SystemExit("homepage anchors missing in " + name)
             html = html.replace(micro_li, micro_li + directory, 1)
+            changed = True
+        if changed:
             with open(path, "w", encoding="utf-8") as handle:
                 handle.write(html)
     for name in ("sitemap.xml", os.path.join("public", "sitemap.xml")):

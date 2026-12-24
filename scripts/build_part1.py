@@ -290,7 +290,7 @@ home_body = f"""
     <div class="card" data-cat="crm">
       <span class="badge badge-high">CRM</span>
       <h3><a href="./pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/">Apollo vs ZoomInfo vs Sales Navigator</a></h3>
-      <p>Year-1 seats, email and phone credits, and a labeled ZoomInfo estimate.</p>
+      <p>Year-1 seats, email and phone credits, and ZoomInfo package pricing.</p>
     </div>
     <div class="card" data-cat="crm">
       <span class="badge badge-high">CRM</span>
@@ -488,7 +488,7 @@ home_body = f"""
     </div>
     <div class="methodology-item">
       <strong>SOC 2 Platform vs. External CPA Fees</strong>
-      Vanta and Drata do not publish a price on their own sites. The AWS Marketplace lists used here are Vanta Essentials at $14,000 and Drata Foundation at $15,000, for 12 months at 1 to 20 employees. Vanta cites a typical SOC 2 audit fee of $10,000 to $50,000, billed separately.
+      Vanta and Drata do not publish a price on their own sites. The AWS Marketplace lists used here are Vanta Essentials at $14,000 for 12 months at 1 to 20 employees and Drata Foundation at $15,000 for 12 months at 1 to 50 FTE. Vanta cites a typical SOC 2 audit fee of $10,000 to $50,000, billed separately.
     </div>
   </div>
   </div>
@@ -575,7 +575,7 @@ function calcToolYear1(t, seats, aiVol, mode) {{
     monthlySoftware = flatAnnual / 12;
     calcSteps.push({{
       key: 'base_plan',
-      label: 'AWS Marketplace 12-month list (1 to 20 employees)',
+      label: t.id === 'drata-soc2' ? 'AWS Marketplace 12-month list (1 to 50 FTE)' : 'AWS Marketplace 12-month list (1 to 20 employees)',
       formula: t.aws_list_note || 'Vendor site price is not published',
       amount: flatAnnual
     }});
@@ -632,6 +632,8 @@ function calcToolYear1(t, seats, aiVol, mode) {{
     aiAnnual = packs * 49;
     aiNote = `500 1x free sessions, then $49/100 sessions (${{packs}} packs/yr)`;
     aiFormula = `ceil(max(0, ${{aiVol.toLocaleString()}}×12 - 500 free) / 100) = ${{packs}} packs × $49`;
+    var year2Packs = Math.ceil(annualSessions / 100);
+    var aiAnnualYear2 = year2Packs * 49;
   }} else {{
     const aiMonthly = (t.ai_per_resolution_usd || 0) * aiVol;
     aiAnnual = Math.round(aiMonthly * 12);
@@ -655,7 +657,8 @@ function calcToolYear1(t, seats, aiVol, mode) {{
     amount: aiAnnual
   }});
   const year1Total = annualSeatsCost + onboarding + aiAnnual;
-  const year2Total = annualSeatsCost + aiAnnual;
+  const year2Ai = (typeof aiAnnualYear2 === 'number') ? aiAnnualYear2 : aiAnnual;
+  const year2Total = annualSeatsCost + year2Ai;
   const hiddenFees = onboarding + aiAnnual + seatPaddingAnnual;
   return {{
     tool: t,
@@ -1532,7 +1535,7 @@ function renderDirectory() {{
       totalText = `<div class="gap-figure">$${{r.year1Total.toLocaleString()}}</div><div class="gap-sub-detail">${{r.effSeats}} billed seat${{r.effSeats === 1 ? '' : 's'}}</div>`;
     }} else {{
       stickerDisplay = t.aws_list_annual_usd
-        ? `<div class="gap-figure">$${{t.aws_list_annual_usd.toLocaleString()}}</div><div class="gap-sub-detail">AWS Marketplace list, 12 months, 1 to 20 employees. Vendor price: not published.</div>`
+        ? `<div class="gap-figure">$${{t.aws_list_annual_usd.toLocaleString()}}</div><div class="gap-sub-detail">AWS Marketplace list, 12 months, ${{t.id === 'drata-soc2' ? '1 to 50 FTE' : '1 to 20 employees'}}. Vendor price: not published.</div>`
         : `<div class="gap-figure">$${{stickerAnnual.toLocaleString()}}</div><div class="gap-sub-detail">$${{fmtRate(r.unitRate)}}/seat/mo</div>`;
       totalText = t.aws_list_annual_usd
         ? `<div class="gap-figure">$${{r.year1Total.toLocaleString()}}</div><div class="gap-sub-detail">AWS Marketplace list. CPA audit ($10,000 to $50,000) is separate.</div>`

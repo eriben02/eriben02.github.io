@@ -70,6 +70,38 @@
         el.style.flex = share + ' 1 0px';
       }
       setText('shell-product', opts.product || '');
+      if (opts.unknownPrice) {
+        var unknownLabel = opts.unknownLabel || 'unknown';
+        setText('shell-big', unknownLabel);
+        setText('shell-quote', 'True Year-1 cost');
+        setText('shell-sub', opts.unknownNote || 'Price is unknown.');
+        setText('shell-amt-base', unknownLabel);
+        setText('shell-amt-seats', unknownLabel);
+        setText('shell-amt-hidden', unknownLabel);
+        setText('shell-title-base', 'Sticker Price');
+        setText('shell-title-seats', opts.seatsTitle || 'Other sticker fees');
+        setText('shell-title-hidden', 'Cost above list price');
+        setText('shell-sub-base', opts.baseLabel || 'Advertised price');
+        setText('shell-sub-seats', opts.seatsLabel || 'Included in the sticker');
+        setText('shell-sub-hidden', opts.hiddenLabel || 'Fees above the advertised price');
+        var mathUnknown = node('shell-math');
+        if (mathUnknown && opts.mathHtml) mathUnknown.innerHTML = opts.mathHtml;
+        var bestUnknown = node('shell-best');
+        if (bestUnknown && opts.bestHtml) bestUnknown.innerHTML = opts.bestHtml;
+        var ctaUnknown = node('shell-cta');
+        if (ctaUnknown && opts.ctaHref) {
+          ctaUnknown.href = opts.ctaHref;
+          var unknownCtaLabel = opts.ctaLabel || 'See pricing';
+          ctaUnknown.textContent = /→\s*$/.test(unknownCtaLabel) ? unknownCtaLabel : unknownCtaLabel + ' \u2192';
+          if (opts.ctaVendor) ctaUnknown.setAttribute('data-vendor', opts.ctaVendor);
+        }
+        setText('shell-sticker', unknownLabel);
+        setText('shell-gap', unknownLabel);
+        if (opts.product) setText('shell-sticker-note', opts.product);
+        var perUnknown = node('shell-per');
+        if (perUnknown && opts.perLabel) perUnknown.textContent = opts.perLabel;
+        return;
+      }
       setText('shell-big', window.saasbillMoney(total));
       setText('shell-quote', 'True Year-1 cost');
       setText('shell-sub', window.saasbillResultLine(hidden, sticker + seats));
@@ -101,6 +133,8 @@
       setText('shell-sticker', window.saasbillMoney(sticker + seats));
       setText('shell-gap', hidden > 0 ? '+' + window.saasbillMoney(hidden) : '$0');
       if (opts.product) setText('shell-sticker-note', opts.product);
+      var per = node('shell-per');
+      if (per && opts.perLabel) per.textContent = opts.perLabel;
     };
 
   </script>
@@ -187,7 +221,7 @@
     </div>
     <div class="wb-result-col" id="shell-result">
       <div class="wb-selected-product" id="shell-product">Whop</div>
-      <div class="wb-big-total"><span id="shell-big">$2,454.91</span> <span class="wb-per-year">/ year</span></div>
+      <div class="wb-big-total"><span id="shell-big">$2,454.91</span> <span class="wb-per-year" id="shell-per">/ year</span></div>
       <details class="math-drawer" id="shell-calc">
         <summary>Show calculation</summary>
         <div class="math-drawer-body" id="shell-math"><p>Lemon Squeezy, 107 days: $1,055.34. Then 258 days on Whop: $1,399.57. Total $2,454.91.</p></div>
@@ -449,6 +483,7 @@ function renderLsMove() {
   document.getElementById("ls-tbody").innerHTML = html;
   var dest = low - result.lsCents;
   document.getElementById("shell-product").textContent = names.join(" and ");
+  document.getElementById("shell-quote").textContent = "True Year-1 cost";
   document.getElementById("shell-big").textContent = moneyLs(low);
   document.getElementById("shell-best").textContent = "Lowest Year-1 cost: " + names.join(" and ");
   document.getElementById("shell-amt-base").textContent = moneyLs(result.lsCents);

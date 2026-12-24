@@ -26,7 +26,7 @@ from layout import BASE_DIR, PUBLIC_DIR, render_page, render_workbench, wrap_cal
 
 TITLE = "Apollo vs ZoomInfo Year-1 – saasbill.io"
 DESCRIPTION = (
-    "Year-1 Apollo seat and credit cost beside Sales Navigator and a labeled ZoomInfo estimate. Checked 14 Nov 2026."
+    "Year-1 Apollo seat and credit cost beside Sales Navigator and ZoomInfo. Checked 14 Nov 2026."
 )
 CANONICAL = "/pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/"
 REL = "pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/index.html"
@@ -85,7 +85,7 @@ CONTROLS = r"""
         <div class="wb-control-item">
           <label class="wb-control-label" for="ap-zi-platform">ZoomInfo package price per year</label>
           <input id="ap-zi-platform" class="wb-tool-select" type="number" min="0" step="1" value="3000" aria-label="ZoomInfo package price per year" data-track="calculator-control" data-control="zoominfo-platform" />
-          <p class="wb-budget-subnote">Teams starts at $3,000 a year. Enterprise is talk to sales. A per-seat rate is not published.</p>
+          <p class="wb-budget-subnote">Starter starts at $3,000 a year. Enterprise is talk to sales. A per-seat rate is not published.</p>
         </div>
         <div class="wb-control-item">
           <label class="wb-control-label" for="ap-zi-seat">ZoomInfo per-seat fee per year</label>
@@ -127,7 +127,7 @@ REST = r"""
           <td data-label="Credits" id="ap-cell-sn-credits">No email or phone credits</td>
         </tr>
         <tr>
-          <td data-label="Path">ZoomInfo estimate</td>
+          <td data-label="Path">ZoomInfo</td>
           <td data-label="Year 1" id="ap-cell-zi-year">$3,000</td>
           <td data-label="Seat cost" id="ap-cell-zi-seat">unknown</td>
           <td data-label="Credits" id="ap-cell-zi-credits">19,800 export credits</td>
