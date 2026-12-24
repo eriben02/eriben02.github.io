@@ -70,6 +70,38 @@
         el.style.flex = share + ' 1 0px';
       }
       setText('shell-product', opts.product || '');
+      if (opts.unknownPrice) {
+        var unknownLabel = opts.unknownLabel || 'unknown';
+        setText('shell-big', unknownLabel);
+        setText('shell-quote', 'True Year-1 cost');
+        setText('shell-sub', opts.unknownNote || 'Price is unknown.');
+        setText('shell-amt-base', unknownLabel);
+        setText('shell-amt-seats', unknownLabel);
+        setText('shell-amt-hidden', unknownLabel);
+        setText('shell-title-base', 'Sticker Price');
+        setText('shell-title-seats', opts.seatsTitle || 'Other sticker fees');
+        setText('shell-title-hidden', 'Cost above list price');
+        setText('shell-sub-base', opts.baseLabel || 'Advertised price');
+        setText('shell-sub-seats', opts.seatsLabel || 'Included in the sticker');
+        setText('shell-sub-hidden', opts.hiddenLabel || 'Fees above the advertised price');
+        var mathUnknown = node('shell-math');
+        if (mathUnknown && opts.mathHtml) mathUnknown.innerHTML = opts.mathHtml;
+        var bestUnknown = node('shell-best');
+        if (bestUnknown && opts.bestHtml) bestUnknown.innerHTML = opts.bestHtml;
+        var ctaUnknown = node('shell-cta');
+        if (ctaUnknown && opts.ctaHref) {
+          ctaUnknown.href = opts.ctaHref;
+          var unknownCtaLabel = opts.ctaLabel || 'See pricing';
+          ctaUnknown.textContent = /→\s*$/.test(unknownCtaLabel) ? unknownCtaLabel : unknownCtaLabel + ' \u2192';
+          if (opts.ctaVendor) ctaUnknown.setAttribute('data-vendor', opts.ctaVendor);
+        }
+        setText('shell-sticker', unknownLabel);
+        setText('shell-gap', unknownLabel);
+        if (opts.product) setText('shell-sticker-note', opts.product);
+        var perUnknown = node('shell-per');
+        if (perUnknown && opts.perLabel) perUnknown.textContent = opts.perLabel;
+        return;
+      }
       setText('shell-big', window.saasbillMoney(total));
       setText('shell-quote', 'True Year-1 cost');
       setText('shell-sub', window.saasbillResultLine(hidden, sticker + seats));
@@ -101,6 +133,8 @@
       setText('shell-sticker', window.saasbillMoney(sticker + seats));
       setText('shell-gap', hidden > 0 ? '+' + window.saasbillMoney(hidden) : '$0');
       if (opts.product) setText('shell-sticker-note', opts.product);
+      var per = node('shell-per');
+      if (per && opts.perLabel) per.textContent = opts.perLabel;
     };
 
   </script>
@@ -182,7 +216,7 @@
     </div>
     <div class="wb-result-col" id="shell-result">
       <div class="wb-selected-product" id="shell-product">Year-1 total</div>
-      <div class="wb-big-total"><span id="shell-big">$0</span> <span class="wb-per-year">/ year</span></div>
+      <div class="wb-big-total"><span id="shell-big">$0</span> <span class="wb-per-year" id="shell-per">/ year</span></div>
       <details class="math-drawer" id="shell-calc">
         <summary>Show calculation</summary>
         <div class="math-drawer-body" id="shell-math"></div>
@@ -215,7 +249,7 @@
 <section aria-label="Comparison">
   <div class="summary-strip" id="faq-sp-summary"></div>
   
-  
+  <p class="summary-interpretation"><a href="/pricing/stripe-micro-subscription-fixed-fee-calculator/" data-track="internal-audit">Stripe fees on a $1 subscription</a></p>
   <div class="table-wrap editorial-gap-table mobile-cards">
     <table>
       <thead>
@@ -281,6 +315,38 @@ function calcProcessorDisputes(gmv, tx, disputePct, fee) {
         el.style.flex = share + ' 1 0px';
       }
       setText('shell-product', opts.product || '');
+      if (opts.unknownPrice) {
+        var unknownLabel = opts.unknownLabel || 'unknown';
+        setText('shell-big', unknownLabel);
+        setText('shell-quote', 'True Year-1 cost');
+        setText('shell-sub', opts.unknownNote || 'Price is unknown.');
+        setText('shell-amt-base', unknownLabel);
+        setText('shell-amt-seats', unknownLabel);
+        setText('shell-amt-hidden', unknownLabel);
+        setText('shell-title-base', 'Sticker Price');
+        setText('shell-title-seats', opts.seatsTitle || 'Other sticker fees');
+        setText('shell-title-hidden', 'Cost above list price');
+        setText('shell-sub-base', opts.baseLabel || 'Advertised price');
+        setText('shell-sub-seats', opts.seatsLabel || 'Included in the sticker');
+        setText('shell-sub-hidden', opts.hiddenLabel || 'Fees above the advertised price');
+        var mathUnknown = node('shell-math');
+        if (mathUnknown && opts.mathHtml) mathUnknown.innerHTML = opts.mathHtml;
+        var bestUnknown = node('shell-best');
+        if (bestUnknown && opts.bestHtml) bestUnknown.innerHTML = opts.bestHtml;
+        var ctaUnknown = node('shell-cta');
+        if (ctaUnknown && opts.ctaHref) {
+          ctaUnknown.href = opts.ctaHref;
+          var unknownCtaLabel = opts.ctaLabel || 'See pricing';
+          ctaUnknown.textContent = /→\s*$/.test(unknownCtaLabel) ? unknownCtaLabel : unknownCtaLabel + ' \u2192';
+          if (opts.ctaVendor) ctaUnknown.setAttribute('data-vendor', opts.ctaVendor);
+        }
+        setText('shell-sticker', unknownLabel);
+        setText('shell-gap', unknownLabel);
+        if (opts.product) setText('shell-sticker-note', opts.product);
+        var perUnknown = node('shell-per');
+        if (perUnknown && opts.perLabel) perUnknown.textContent = opts.perLabel;
+        return;
+      }
       setText('shell-big', window.saasbillMoney(total));
       setText('shell-quote', 'True Year-1 cost');
       setText('shell-sub', window.saasbillResultLine(hidden, sticker + seats));
@@ -312,6 +378,8 @@ function calcProcessorDisputes(gmv, tx, disputePct, fee) {
       setText('shell-sticker', window.saasbillMoney(sticker + seats));
       setText('shell-gap', hidden > 0 ? '+' + window.saasbillMoney(hidden) : '$0');
       if (opts.product) setText('shell-sticker-note', opts.product);
+      var per = node('shell-per');
+      if (per && opts.perLabel) per.textContent = opts.perLabel;
     };
 
 function runPageCalc() {
@@ -348,13 +416,14 @@ function runPageCalc() {
           + '<div class="summary-card result-card card-highest"><div class="summary-label">Stripe / Paddle hidden cost breakdown</div><div class="summary-metric">$' + stripeYr.toLocaleString('en-US') + ' / yr Stripe</div><div class="summary-scenario">Based on $' + gmv.toLocaleString('en-US') + '/mo GMV and a ' + disputePct.toFixed(2) + '% dispute rate</div><div class="summary-breakdown">Stripe chargeback line $' + stripeCb.drain.toLocaleString('en-US') + '/yr ($15/dispute + 80% unrecovered). Paddle chargeback line $' + paddleCb.drain.toLocaleString('en-US') + '/yr ($20/dispute + 80% unrecovered). Paddle all-in $' + paddleYr.toLocaleString('en-US') + '/yr.</div><p class="summary-caveat">Dispute fees sit on top of the processing rate, and 80% of disputed sales stay lost at a 20% manual win rate.</p><details class="math-drawer"><summary>Show calculation</summary><div class="math-drawer-body">' + spMathText + '</div></details></div>'
           + '<div class="summary-card result-card card-lowest"><div class="summary-label">Dispute recovery: Chargeflow pay-on-performance</div><div class="summary-metric">$' + stripeCb.net.toLocaleString('en-US') + ' net / yr</div><div class="summary-scenario">25% success fee, $0/mo fixed</div><div class="summary-breakdown">Gross recovered $' + stripeCb.recovered.toLocaleString('en-US') + ' minus a $' + stripeCb.successFee.toLocaleString('en-US') + ' success fee.</div><details class="math-drawer"><summary>Show calculation</summary><div class="math-drawer-body">65% of $' + stripeCb.disputed.toLocaleString('en-US') + ' = $' + stripeCb.recovered.toLocaleString('en-US') + '. Success fee 25% = $' + stripeCb.successFee.toLocaleString('en-US') + '. Net recovered = $' + stripeCb.net.toLocaleString('en-US') + '. </div></details><div class="summary-actions"><a id="sp-cf-cta" class="btn-secondary" href="https://www.chargeflow.io/" target="_blank" rel="nofollow noopener" data-track="vendor-cta" data-vendor="chargeflow" data-cta-location="summary-card">Recover $' + stripeCb.net.toLocaleString('en-US') + '/yr net with Chargeflow &rarr;</a><a class="summary-audit-link" href="../../chargeback-fee-and-recovery-calculator/">Open the full chargeback calculator &rarr;</a></div></div>';
         
+  var lowestPick = (typeof lowestRow !== 'undefined' && lowestRow) ? lowestRow : rows[0];
   document.getElementById('faq-sp-summary').innerHTML = (typeof customSummaryHtml === 'string' && customSummaryHtml) ? customSummaryHtml : `
     <div class="summary-card result-card card-lowest">
       <div class="summary-label">Lowest modeled cost</div>
-      <div class="summary-metric">${rows[0].total}</div>
-      <div class="summary-scenario"><strong>${rows[0].name}</strong> &middot; Based on ${document.getElementById('p-slider-val').textContent}</div>
+      <div class="summary-metric">${lowestPick.total}</div>
+      <div class="summary-scenario"><strong>${lowestPick.name}</strong> &middot; Based on ${document.getElementById('p-slider-val').textContent}</div>
       <div class="summary-actions">
-        <a href="/go/whop" target="_blank" rel="noopener" class="btn-cta" data-track="vendor-cta" data-vendor="whop-payments" data-cta-location="subpage-summary">View Whop Payments pricing &rarr;</a>
+        <a href="${lowestPick.url}" target="_blank" rel="noopener" class="btn-cta" data-track="vendor-cta" data-vendor="${lowestPick.vendor}" data-cta-location="subpage-summary">${lowestPick.cta} &rarr;</a>
       </div>
     </div>
   `;
@@ -399,6 +468,7 @@ function runPageCalc() {
         focus = r;
       }
     });
+    var unknownFocus = !/\$[0-9]/.test(String(focus.total || '')) && /unknown|not published|custom/i.test(String(focus.total || '') + ' ' + String(focus.plan || ''));
     var sticker = firstMoney(focus.base);
     var total = firstMoney(focus.total);
     var hidden = Math.max(Math.max(0, total - sticker), firstMoney(focus.hidden));
@@ -412,13 +482,16 @@ function runPageCalc() {
         sticker: sticker,
         hidden: hidden,
         total: shown,
+        unknownPrice: unknownFocus,
+        unknownLabel: 'unknown',
+        unknownNote: String(focus.name || 'This plan') + ' price is unknown.',
         baseLabel: String(focus.plan || ''),
         hiddenLabel: String(focus.hidden || '').replace(/<[^>]+>/g, ''),
         mathHtml: math,
-        bestHtml: '<strong>Lowest Year-1 cost:</strong> ' + rows[0].name + ' at ' + rows[0].total + '.',
-        ctaHref: rows[0].url,
-        ctaLabel: rows[0].cta,
-        ctaVendor: rows[0].vendor
+        bestHtml: '<strong>Lowest Year-1 cost:</strong> ' + lowestPick.name + ' at ' + lowestPick.total + '.',
+        ctaHref: lowestPick.url,
+        ctaLabel: lowestPick.cta,
+        ctaVendor: lowestPick.vendor
       });
     }
   })();
@@ -434,10 +507,7 @@ runPageCalc();
 </script>
 
       
-        <p class="summary-interpretation"><a href="/pricing/stripe-micro-subscription-fixed-fee-calculator/" data-track="internal-audit">Stripe fees on a $1 subscription</a></p>
-<p class="summary-interpretation"><a href="/pricing/stripe-uk-vs-square-card-fees-year-1-calculator/" data-track="internal-audit">Stripe UK vs Square Year-1 card fees</a></p>
-<p class="summary-interpretation"><a href="/exit/lemon-squeezy-shutdown-migration-year-1-cost/" data-track="internal-audit">Lemon Squeezy shutdown Year-1 cost</a></p>
-<section aria-labelledby="faq-heading">
+        <section aria-labelledby="faq-heading">
           <h2 id="faq-heading">Common questions</h2>
           <div class="faq-list">
             
@@ -479,7 +549,7 @@ runPageCalc();
       <details class="footer-directory-details">
         <summary>Browse all calculators and guides</summary>
         <div class="footer-directory-links">
-          <a href="../../index.html#site-directory" data-track="internal-audit">Every calculator and guide &rarr;</a><a href="../../" data-track="internal-audit">Year-1 SaaS True-Cost Directory &rarr;</a><a href="../../pricing/hubspot-true-cost-and-onboarding-fees/" data-track="internal-audit">HubSpot True Cost &amp; Onboarding &rarr;</a><a href="../../compare/close-crm-vs-hubspot-sales-hub-5-to-20-reps/" data-track="internal-audit">Close CRM vs. HubSpot Sales Hub &rarr;</a><a href="../../compare/close-vs-pipedrive-year-1-cost-calculator/" data-track="internal-audit">Close vs. Pipedrive Year-1 Cost (Calling Included) &rarr;</a><a href="../../compare/pipedrive-vs-salesforce-starter-and-pro-suite-cost/" data-track="internal-audit">Pipedrive vs Salesforce Year-1 cost &rarr;</a><a href="../../pricing/pipedrive-true-year-1-cost-calculator/" data-track="internal-audit">Pipedrive True Year-1 Cost &rarr;</a><a href="../../compare/pipedrive-vs-hubspot-sales-hub-year-1-cost/" data-track="internal-audit">Pipedrive vs. HubSpot Sales Hub Year-1 Cost &rarr;</a><a href="../../pricing/gong-io-platform-fee-and-seat-minimum-calculator/" data-track="internal-audit">Gong.io $5,000 Platform Fee &amp; Seat Calculator &rarr;</a><a href="../../compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/" data-track="internal-audit">monday CRM 3/5/10-Seat Bucket Calculator &rarr;</a><a href="../../intercom-fin-cost-calculator/" data-track="internal-audit">Intercom Fin AI Cost Calculator &rarr;</a><a href="../../intercom-vs-freshdesk-cost-comparison/" data-track="internal-audit">Intercom vs. Freshdesk Cost Comparison &rarr;</a><a href="../../exit/intercom-to-freshdesk-ticket-and-help-center-migration/" data-track="internal-audit">Intercom to Freshdesk migration Year-1 &rarr;</a><a href="../../intercom-vs-zendesk-cost-comparison/" data-track="internal-audit">Intercom vs. Zendesk Cost Comparison &rarr;</a><a href="../../pricing/intercom-fin-ai-resolution-cost-calculator/" data-track="internal-audit">Intercom Fin cost per AI resolution &rarr;</a><a href="../../zendesk-ai-cost-calculator/" data-track="internal-audit">Zendesk AI Cost Calculator &rarr;</a><a href="../../zendesk-vs-freshdesk-cost-comparison/" data-track="internal-audit">Zendesk vs. Freshdesk Cost Comparison &rarr;</a><a href="../../hubspot-onboarding-fee-calculator/" data-track="internal-audit">HubSpot Onboarding Fee Calculator &rarr;</a><a href="../../pricing/zendesk-ai-resolution-and-automated-outcome-cost/" data-track="internal-audit">Zendesk automated resolution cost &rarr;</a><a href="../../pricing/stripe-billing-0-7-percent-recurring-tax-calculator/" data-track="internal-audit">Stripe Billing 0.7% Fee, Tax &amp; Chargeback Calculator &rarr;</a><a href="../../compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/" data-track="internal-audit">Gumroad vs. Whop vs. Lemon Squeezy Take-Rate &amp; Chargeback Calculator &rarr;</a><a href="../../exit/stripe-shopify-paddle-frozen-funds-alternatives/" data-track="internal-audit">Stripe, Shopify &amp; Paddle Frozen Funds &amp; Reserve Calculator &rarr;</a><a href="../../chargeback-fee-and-recovery-calculator/" data-track="internal-audit">Stripe, Shopify &amp; Paddle Chargeback Cost Calculator &rarr;</a><a href="../../exit/paypal-180-day-permanent-limitation-fund-recovery/" data-track="internal-audit">PayPal 180-Day Hold &amp; Reserve Cost Calculator &rarr;</a><a href="../../exit/shopify-payments-chargeback-threshold-and-reserve-appeal/" data-track="internal-audit">Shopify Payments Reserve &amp; Dispute Threshold Calculator &rarr;</a><a href="../../pricing/stripe-radar-and-dispute-fee-calculator-2026/" data-track="internal-audit">Stripe dispute and Radar cost &rarr;</a><a href="../../exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/" data-track="internal-audit">ZoomInfo 60-Day Auto-Renewal Notice &rarr;</a><a href="../../pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/" data-track="internal-audit">Apollo vs ZoomInfo vs Sales Navigator &rarr;</a><a href="../../compare/typeform-vs-jotform-response-limit-and-hipaa-cost/" data-track="internal-audit">Typeform vs. Jotform Response &amp; HIPAA Calculator &rarr;</a><a href="../../guides/jotform-wix-app-setup-and-pricing-guide/" data-track="internal-audit">Jotform Wix App Setup &amp; Pricing Guide &rarr;</a><a href="../../pricing/jotform-pricing-tier-calculator/" data-track="internal-audit">Jotform 2026 Pricing Tier Calculator &rarr;</a><a href="../../pricing/docusign-envelope-allowance-and-api-overage-calculator/" data-track="internal-audit">DocuSign 100-Envelope Cap &amp; Overage Calculator &rarr;</a><a href="../../pricing/pandadoc-vs-docusign-vs-jotform-sign-year-1-cost/" data-track="internal-audit">PandaDoc vs DocuSign vs Jotform Sign &rarr;</a><a href="../../pricing/jotform-multi-user-vs-enterprise-year-1-cost/" data-track="internal-audit">Jotform team Year-1 cost &rarr;</a><a href="../../compliance/hipaa-baa-and-soc2-pricing-tiers/" data-track="internal-audit">HIPAA BAA &amp; SOC 2 Pricing Tiers &rarr;</a><a href="../../compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/" data-track="internal-audit">Google Workspace vs. Microsoft 365 HIPAA BAA &rarr;</a><a href="../../compliance/okta-vs-workos-vs-1password-sso-tax-calculator/" data-track="internal-audit">SSO tax calculator &rarr;</a><a href="../../compliance/vanta-vs-drata-vs-comp-ai-soc2-negotiation-benchmarks/" data-track="internal-audit">SOC 2 cost calculator &rarr;</a><a href="../../compare/deel-vs-rippling-eor-hidden-fx-and-offboarding-fees/" data-track="internal-audit">Deel vs Rippling EOR cost &rarr;</a><a href="../../compliance/ai-voice-and-transcription-hipaa-baa-matrix-2026/" data-track="internal-audit">AI voice HIPAA BAA matrix &rarr;</a><a href="../../faq/does-hubspot-charge-onboarding-fees-2026/" data-track="internal-audit">Does HubSpot Charge Onboarding Fees in 2026? &rarr;</a><a href="../../faq/intercom-fin-ai-cost-calculator/" data-track="internal-audit">How much does Intercom Fin cost per resolution? &rarr;</a><a href="../../faq/stripe-vs-paddle-true-cost/" data-track="internal-audit">Stripe vs. Paddle vs. Whop True Cost &amp; Chargeback Calculator &rarr;</a><a href="../../pricing/chargeflow-vs-stripe-smart-disputes-year-1-cost/" data-track="internal-audit">Chargeflow vs Stripe Smart Disputes &rarr;</a><a href="../../pricing/hubspot-payments-vs-stripe-platform-fee-year-1-cost/" data-track="internal-audit">HubSpot payments vs connecting Stripe &rarr;</a>
+          <a href="../../index.html#site-directory" data-track="internal-audit">Every calculator and guide &rarr;</a><a href="../../" data-track="internal-audit">Year-1 SaaS True-Cost Directory &rarr;</a><a href="../../pricing/hubspot-true-cost-and-onboarding-fees/" data-track="internal-audit">HubSpot True Cost &amp; Onboarding &rarr;</a><a href="../../compare/close-crm-vs-hubspot-sales-hub-5-to-20-reps/" data-track="internal-audit">Close CRM vs. HubSpot Sales Hub &rarr;</a><a href="../../compare/close-vs-pipedrive-year-1-cost-calculator/" data-track="internal-audit">Close vs. Pipedrive Year-1 Cost (Calling Included) &rarr;</a><a href="../../compare/pipedrive-vs-salesforce-starter-and-pro-suite-cost/" data-track="internal-audit">Pipedrive vs Salesforce Year-1 cost &rarr;</a><a href="../../pricing/pipedrive-true-year-1-cost-calculator/" data-track="internal-audit">Pipedrive True Year-1 Cost &rarr;</a><a href="../../compare/pipedrive-vs-hubspot-sales-hub-year-1-cost/" data-track="internal-audit">Pipedrive vs. HubSpot Sales Hub Year-1 Cost &rarr;</a><a href="../../pricing/gong-io-platform-fee-and-seat-minimum-calculator/" data-track="internal-audit">Gong.io $5,000 Platform Fee &amp; Seat Calculator &rarr;</a><a href="../../compare/monday-crm-vs-pipedrive-vs-hubspot-seat-minimums/" data-track="internal-audit">monday CRM 3/5/10-Seat Bucket Calculator &rarr;</a><a href="../../intercom-fin-cost-calculator/" data-track="internal-audit">Intercom Fin AI Cost Calculator &rarr;</a><a href="../../intercom-vs-freshdesk-cost-comparison/" data-track="internal-audit">Intercom vs. Freshdesk Cost Comparison &rarr;</a><a href="../../exit/intercom-to-freshdesk-ticket-and-help-center-migration/" data-track="internal-audit">Intercom to Freshdesk migration Year-1 &rarr;</a><a href="../../intercom-vs-zendesk-cost-comparison/" data-track="internal-audit">Intercom vs. Zendesk Cost Comparison &rarr;</a><a href="../../pricing/intercom-fin-ai-resolution-cost-calculator/" data-track="internal-audit">Intercom Fin cost per AI resolution &rarr;</a><a href="../../zendesk-ai-cost-calculator/" data-track="internal-audit">Zendesk AI Cost Calculator &rarr;</a><a href="../../zendesk-vs-freshdesk-cost-comparison/" data-track="internal-audit">Zendesk vs. Freshdesk Cost Comparison &rarr;</a><a href="../../hubspot-onboarding-fee-calculator/" data-track="internal-audit">HubSpot Onboarding Fee Calculator &rarr;</a><a href="../../pricing/zendesk-ai-resolution-and-automated-outcome-cost/" data-track="internal-audit">Zendesk automated resolution cost &rarr;</a><a href="../../pricing/stripe-billing-0-7-percent-recurring-tax-calculator/" data-track="internal-audit">Stripe Billing 0.7% Fee, Tax &amp; Chargeback Calculator &rarr;</a><a href="../../pricing/stripe-micro-subscription-fixed-fee-calculator/" data-track="internal-audit">Stripe fees on a $1 subscription &rarr;</a><a href="../../pricing/stripe-uk-vs-square-card-fees-year-1-calculator/" data-track="internal-audit">Stripe UK vs Square Year-1 card fees &rarr;</a><a href="../../compare/gumroad-vs-whop-vs-lemon-squeezy-take-rate-calculator/" data-track="internal-audit">Gumroad vs. Whop vs. Lemon Squeezy Take-Rate &amp; Chargeback Calculator &rarr;</a><a href="../../exit/lemon-squeezy-shutdown-migration-year-1-cost/" data-track="internal-audit">Lemon Squeezy shutdown Year-1 cost &rarr;</a><a href="../../exit/stripe-shopify-paddle-frozen-funds-alternatives/" data-track="internal-audit">Stripe, Shopify &amp; Paddle Frozen Funds &amp; Reserve Calculator &rarr;</a><a href="../../chargeback-fee-and-recovery-calculator/" data-track="internal-audit">Stripe, Shopify &amp; Paddle Chargeback Cost Calculator &rarr;</a><a href="../../exit/paypal-180-day-permanent-limitation-fund-recovery/" data-track="internal-audit">PayPal 180-Day Hold &amp; Reserve Cost Calculator &rarr;</a><a href="../../exit/shopify-payments-chargeback-threshold-and-reserve-appeal/" data-track="internal-audit">Shopify Payments Reserve &amp; Dispute Threshold Calculator &rarr;</a><a href="../../pricing/stripe-radar-and-dispute-fee-calculator-2026/" data-track="internal-audit">Stripe dispute and Radar cost &rarr;</a><a href="../../exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/" data-track="internal-audit">ZoomInfo 60-Day Auto-Renewal Notice &rarr;</a><a href="../../pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/" data-track="internal-audit">Apollo vs ZoomInfo vs Sales Navigator &rarr;</a><a href="../../compare/typeform-vs-jotform-response-limit-and-hipaa-cost/" data-track="internal-audit">Typeform vs. Jotform Response &amp; HIPAA Calculator &rarr;</a><a href="../../guides/jotform-wix-app-setup-and-pricing-guide/" data-track="internal-audit">Jotform Wix App Setup &amp; Pricing Guide &rarr;</a><a href="../../pricing/jotform-pricing-tier-calculator/" data-track="internal-audit">Jotform 2026 Pricing Tier Calculator &rarr;</a><a href="../../pricing/docusign-envelope-allowance-and-api-overage-calculator/" data-track="internal-audit">DocuSign 100-Envelope Cap &amp; Overage Calculator &rarr;</a><a href="../../pricing/pandadoc-vs-docusign-vs-jotform-sign-year-1-cost/" data-track="internal-audit">PandaDoc vs DocuSign vs Jotform Sign &rarr;</a><a href="../../pricing/jotform-multi-user-vs-enterprise-year-1-cost/" data-track="internal-audit">Jotform team Year-1 cost &rarr;</a><a href="../../compliance/hipaa-baa-and-soc2-pricing-tiers/" data-track="internal-audit">HIPAA BAA &amp; SOC 2 Pricing Tiers &rarr;</a><a href="../../compliance/google-workspace-vs-microsoft-365-hipaa-baa-tiers/" data-track="internal-audit">Google Workspace vs. Microsoft 365 HIPAA BAA &rarr;</a><a href="../../compliance/okta-vs-workos-vs-1password-sso-tax-calculator/" data-track="internal-audit">SSO tax calculator &rarr;</a><a href="../../compliance/vanta-vs-drata-vs-comp-ai-soc2-negotiation-benchmarks/" data-track="internal-audit">SOC 2 cost calculator &rarr;</a><a href="../../compare/deel-vs-rippling-eor-hidden-fx-and-offboarding-fees/" data-track="internal-audit">Deel vs Rippling EOR cost &rarr;</a><a href="../../compliance/ai-voice-and-transcription-hipaa-baa-matrix-2026/" data-track="internal-audit">AI voice HIPAA BAA matrix &rarr;</a><a href="../../faq/does-hubspot-charge-onboarding-fees-2026/" data-track="internal-audit">Does HubSpot Charge Onboarding Fees in 2026? &rarr;</a><a href="../../faq/intercom-fin-ai-cost-calculator/" data-track="internal-audit">How much does Intercom Fin cost per resolution? &rarr;</a><a href="../../faq/stripe-vs-paddle-true-cost/" data-track="internal-audit">Stripe vs. Paddle vs. Whop True Cost &amp; Chargeback Calculator &rarr;</a><a href="../../pricing/chargeflow-vs-stripe-smart-disputes-year-1-cost/" data-track="internal-audit">Chargeflow vs Stripe Smart Disputes &rarr;</a><a href="../../pricing/hubspot-payments-vs-stripe-platform-fee-year-1-cost/" data-track="internal-audit">HubSpot payments vs connecting Stripe &rarr;</a>
         </div>
       </details>
     </section>

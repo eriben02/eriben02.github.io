@@ -30,7 +30,7 @@ p3_body = """
     </div>
     <div class="control-group">
       <label for="gm-cap">Capital loan repayment deduction: <span class="val-pill" id="gm-cap-val">15</span>%</label>
-      <input class="wb-range" type="range" id="gm-cap" min="0" max="30" step="2" value="15" />
+      <input class="wb-range" type="range" id="gm-cap" min="0" max="30" step="1" value="15" />
     </div>
     <div class="control-group">
       <label for="res-dispute-rate">Dispute / chargeback rate: <span class="val-pill" id="res-dispute-rate-val">0.65</span>%</label>
@@ -513,7 +513,7 @@ p5_body = """
   <h1>Which software plans can sign a HIPAA BAA (and what SOC 2 really costs).</h1>
   <p class="lead">Most vendors lock HIPAA Business Associate Agreements and SAML SSO behind $20,000+ Enterprise contracts. A handful offer HIPAA features or SAML SSO on self-serve plans, and Vanta or Drata quotes rarely include your CPA auditor bill.</p>
   <div class="geo-direct-answer">
-    <p><strong>The short version:</strong> HIPAA features are on <strong>Jotform Gold ($99/mo billed annually, $129/mo monthly, 1-user account)</strong>. Eligible customers with HIPAA features enabled can sign a BAA with Jotform. A self-serve HIPAA BAA is available on <strong>1Password Business ($8.99/user/mo billed annually [$107.88/yr], which also includes SAML SSO with no Enterprise markup)</strong>. HubSpot ($150/seat + $3,500 onboarding, last verified 25 Oct 2026), Zendesk ($115/agent Suite Pro), and Intercom ($132/seat Expert) require upper-tier plans. Vanta and Drata do not publish prices on their own sites. AWS Marketplace lists Vanta Essentials at $14,000 and Drata Foundation at $15,000 for 12 months at 1 to 20 employees. Vanta cites a typical SOC 2 audit fee of $10,000 to $50,000, billed separately. Comp AI's price is not published.</p>
+    <p><strong>The short version:</strong> HIPAA features are on <strong>Jotform Gold ($99/mo billed annually, $129/mo monthly, 1-user account)</strong>. Eligible customers with HIPAA features enabled can sign a BAA with Jotform. A self-serve HIPAA BAA is available on <strong>1Password Business ($8.99/user/mo billed annually [$107.88/yr], which also includes SAML SSO with no Enterprise markup)</strong>. HubSpot ($150/seat + $3,500 onboarding, last verified 25 Oct 2026), Zendesk ($115/agent Suite Pro), and Intercom ($132/seat Expert) require upper-tier plans. Vanta and Drata do not publish prices on their own sites. AWS Marketplace lists Vanta Essentials at $14,000 for 12 months at 1 to 20 employees and Drata Foundation at $15,000 for 12 months at 1 to 50 FTE. Vanta cites a typical SOC 2 audit fee of $10,000 to $50,000, billed separately. Comp AI's price is not published.</p>
   </div>
 </section>
 
@@ -648,14 +648,16 @@ function updateSocCalc() {
   const disc = parseInt(document.getElementById('soc-disc').value, 10) / 100;
   document.getElementById('soc-emp-val').textContent = emp;
   document.getElementById('soc-disc-val').textContent = Math.round(disc * 100);
-  const inBand = emp <= 20;
+  const vantaInBand = emp <= 20;
+  const drataInBand = emp <= 50;
   const vantaList = 14000;
   const drataList = 15000;
-  const platformText = inBand ? '' : ' Above 20 employees the platform price is not published.';
+  const platformText = (vantaInBand && drataInBand) ? '' : (!vantaInBand && drataInBand ? ' Vanta Essentials is not published above 20 employees. Drata Foundation stays listed through 50 FTE.' : ' Above 50 FTE the platform prices used here are not published.');
   const fwSelect = document.getElementById('soc-fw');
   const fwLabel = fwSelect.options[fwSelect.selectedIndex].text;
-  const scenarioLine = 'Based on ' + emp + ' employees, ' + fwLabel + '. AWS Marketplace list is for 1 to 20 employees.' + platformText + ' A negotiated discount is not published, so the ' + Math.round(disc * 100) + '% slider is not applied.';
-  const listCell = inBand ? (n => '$' + n.toLocaleString() + '/yr') : (() => 'not published');
+  const scenarioLine = 'Based on ' + emp + ' employees, ' + fwLabel + '. Vanta Essentials is listed for 1 to 20 employees. Drata Foundation is listed for 1 to 50 FTE.' + platformText + ' A negotiated discount is not published, so the ' + Math.round(disc * 100) + '% slider is not applied.';
+  const vantaCell = vantaInBand ? ('$' + vantaList.toLocaleString() + '/yr') : 'not published';
+  const drataCell = drataInBand ? ('$' + drataList.toLocaleString() + '/yr') : 'not published';
 
   const socSummary = document.getElementById('soc2-summary');
   if (socSummary) {
@@ -675,9 +677,9 @@ function updateSocCalc() {
       </div>
       <div class="summary-card card-lowest">
         <div class="summary-label">Vanta vs. Drata Benchmark</div>
-        <div class="summary-metric">${inBand ? '$14,000 and $15,000' : 'not published'}</div>
+        <div class="summary-metric">${vantaInBand && drataInBand ? '$14,000 and $15,000' : (drataInBand ? 'not published and $15,000' : 'not published')}</div>
         <div class="summary-scenario">${scenarioLine}</div>
-        <div class="summary-breakdown">${inBand ? 'Vanta Essentials $14,000. Drata Foundation $15,000. Both are AWS Marketplace list prices for 1 to 20 employees.' : 'Vendor sites do not publish a price, and the AWS lists used here stop at 20 employees.'}</div>
+        <div class="summary-breakdown">${vantaInBand && drataInBand ? 'Vanta Essentials $14,000 for 1 to 20 employees. Drata Foundation $15,000 for 1 to 50 FTE.' : (drataInBand ? 'Vanta Essentials is not published above 20 employees. Drata Foundation $15,000 for 1 to 50 FTE.' : 'Vendor sites do not publish a price, and the AWS lists used here stop at 20 employees for Vanta and 50 FTE for Drata.')}</div>
         <div class="summary-caveat">These are AWS Marketplace listings, not prices printed on vanta.com or drata.com. Comp AI is not published.</div>
         <div class="summary-actions">
           <div class="cta-stack">
@@ -704,18 +706,18 @@ function updateSocCalc() {
   document.getElementById('soc-tbody').innerHTML = `
     <tr>
       <td data-label="Compliance Platform"><strong>Vanta</strong> <span class="status-pill status-estimated">Estimated (Benchmark)</span><div class="source-inline">Source: <a href="https://www.vanta.com/pricing" target="_blank" rel="noopener">Vanta packages &nearr;</a></div></td>
-      <td data-label="Est. List Quote" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">${listCell(vantaList)}</td>
+      <td data-label="Est. List Quote" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">${vantaCell}</td>
       <td data-label="Negotiated Platform Cost">not published</td>
       <td data-label="Est. CPA Auditor Fee">$10,000 to $50,000</td>
-      <td data-label="Total Year-1 SOC 2 Cost" class="price-highlight">${inBand ? '$14,000 platform list' : 'not published'}<div class="cell-scenario">${scenarioLine}</div></td>
+      <td data-label="Total Year-1 SOC 2 Cost" class="price-highlight">${vantaInBand ? '$14,000 platform list' : 'not published'}<div class="cell-scenario">${scenarioLine}</div></td>
       <td data-label="Next Step"><div class="cta-stack"><a class="btn-secondary" href="/go/vanta" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="vanta-soc2" data-cta-location="table-row">View Vanta pricing &rarr;</a></div></td>
     </tr>
     <tr>
       <td data-label="Compliance Platform"><strong>Drata</strong> <span class="status-pill status-estimated">Estimated (Benchmark)</span><div class="source-inline">Verified source: <a href="https://drata.com/" target="_blank" rel="noopener">Drata plans &nearr;</a></div></td>
-      <td data-label="Est. List Quote" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">${listCell(drataList)}</td>
+      <td data-label="Est. List Quote" style="font-family:var(--sans); font-variant-numeric:tabular-nums;">${drataCell}</td>
       <td data-label="Negotiated Platform Cost">not published</td>
       <td data-label="Est. CPA Auditor Fee">$10,000 to $50,000</td>
-      <td data-label="Total Year-1 SOC 2 Cost" class="price-highlight">${inBand ? '$15,000 platform list' : 'not published'}<div class="cell-scenario">${scenarioLine}</div></td>
+      <td data-label="Total Year-1 SOC 2 Cost" class="price-highlight">${drataInBand ? '$15,000 platform list' : 'not published'}<div class="cell-scenario">${scenarioLine}</div></td>
       <td data-label="Next Step"><div class="cta-stack"><a class="btn-secondary" href="/go/drata" target="_blank" rel="sponsored nofollow noopener" data-track="vendor-cta" data-vendor="drata-soc2" data-cta-location="table-row">Explore Drata platform &rarr;</a></div></td>
     </tr>
     <tr>
@@ -730,12 +732,19 @@ function updateSocCalc() {
   if (typeof window.saasbillApplyWorkbench === 'function') {
     window.saasbillApplyWorkbench({
       product: 'Vanta Essentials, AWS Marketplace',
-      sticker: inBand ? 14000 : 0,
+      sticker: vantaInBand ? 14000 : 0,
       hidden: 0,
-      total: inBand ? 14000 : 0,
-      baseLabel: inBand ? 'AWS Marketplace list, 1 to 20 employees' : 'Platform price not published above 20 employees',
+      total: vantaInBand ? 14000 : 0,
+      unknownPrice: !vantaInBand,
+      unknownLabel: 'not published',
+      unknownNote: 'Vanta Essentials is not published above 20 employees.',
+      baseLabel: vantaInBand ? 'AWS Marketplace list, 1 to 20 employees' : 'Platform price not published above 20 employees',
       hiddenLabel: 'CPA audit is $10,000 to $50,000 and is not in this total',
-      bestHtml: '<strong>AWS Marketplace:</strong> Vanta Essentials $14,000, Drata Foundation $15,000, for 1 to 20 employees. The audit range is separate.',
+      bestHtml: vantaInBand
+        ? '<strong>AWS Marketplace:</strong> Vanta Essentials $14,000 for 1 to 20 employees. Drata Foundation $15,000 for 1 to 50 FTE. The audit range is separate.'
+        : (drataInBand
+          ? '<strong>AWS Marketplace:</strong> Vanta Essentials is not published above 20 employees. Drata Foundation $15,000 for 1 to 50 FTE. The audit range is separate.'
+          : '<strong>AWS Marketplace:</strong> Vanta Essentials and Drata Foundation are not published at this headcount. The audit range is separate.'),
       ctaHref: '/go/vanta',
       ctaLabel: 'View Vanta pricing',
       ctaVendor: 'vanta-soc2'
@@ -750,7 +759,7 @@ updateSocCalc();
 
 p5_faqs = [
     ("Which Jotform plan has HIPAA features?", "HIPAA features are on the self-serve Gold plan ($99/month billed annually, $129/month billed monthly, 1-user account) and the Enterprise plan (multi-user)."),
-    ("Does Vanta or Drata pricing include the SOC 2 CPA auditor fee?", "No. Their own sites do not publish a platform price. AWS Marketplace lists Vanta Essentials at $14,000 and Drata Foundation at $15,000 for 12 months at 1 to 20 employees. Vanta cites a typical audit fee of $10,000 to $50,000, billed separately."),
+    ("Does Vanta or Drata pricing include the SOC 2 CPA auditor fee?", "No. Their own sites do not publish a platform price. AWS Marketplace lists Vanta Essentials at $14,000 for 12 months at 1 to 20 employees and Drata Foundation at $15,000 for 12 months at 1 to 50 FTE. Vanta cites a typical audit fee of $10,000 to $50,000, billed separately."),
     ("Do Vanta or Drata publish a price?", "Not on vanta.com or drata.com. The figures on this page for those two platforms are AWS Marketplace list prices, not a negotiated quote. Comp AI's price is not published.")
 ]
 

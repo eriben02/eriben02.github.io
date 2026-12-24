@@ -419,6 +419,7 @@ function renderLsMove() {
   document.getElementById("ls-tbody").innerHTML = html;
   var dest = low - result.lsCents;
   document.getElementById("shell-product").textContent = names.join(" and ");
+  document.getElementById("shell-quote").textContent = "True Year-1 cost";
   document.getElementById("shell-big").textContent = moneyLs(low);
   document.getElementById("shell-best").textContent = "Lowest Year-1 cost: " + names.join(" and ");
   document.getElementById("shell-amt-base").textContent = moneyLs(result.lsCents);
@@ -640,11 +641,18 @@ def patch_site():
         path = os.path.join(BASE_DIR, name)
         with open(path, encoding="utf-8") as handle:
             html = handle.read()
-        if SLUG.strip("/") not in html:
-            if gumroad_card_end not in html or gumroad_li not in html:
+        changed = False
+        if '<h3><a href="./exit/lemon-squeezy-shutdown-migration-year-1-cost/">' not in html:
+            if gumroad_card_end not in html:
                 raise SystemExit("homepage anchors missing in " + name)
             html = html.replace(gumroad_card_end, gumroad_card_end + card, 1)
+            changed = True
+        if directory not in html:
+            if gumroad_li not in html:
+                raise SystemExit("homepage anchors missing in " + name)
             html = html.replace(gumroad_li, gumroad_li + directory, 1)
+            changed = True
+        if changed:
             with open(path, "w", encoding="utf-8") as handle:
                 handle.write(html)
     for name in ("sitemap.xml", os.path.join("public", "sitemap.xml")):

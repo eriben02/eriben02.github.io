@@ -2,7 +2,7 @@
 
 Prices and clauses below were read on Oct 28, 2026, except the package
 starting price, which was read on zoominfo.com/pricing on Dec 8, 2026.
-Teams packages start at $3,000 per year. Enterprise is talk to sales.
+Starter packages start at $3,000 per year. Enterprise is talk to sales.
 The dollar amounts in the calculator are the visitor's order-form
 fee. The +10% and 60-day figures apply only to the License Terms dated March 6, 2024.
 """
@@ -265,7 +265,7 @@ body = """
       </thead>
       <tbody>
         <tr>
-          <td data-label="Package"><strong>Teams</strong><div class="source-inline">Verified source: <a href="https://www.zoominfo.com/pricing" target="_blank" rel="noopener">ZoomInfo pricing</a></div></td>
+          <td data-label="Package"><strong>Starter</strong><div class="source-inline">Verified source: <a href="https://www.zoominfo.com/pricing" target="_blank" rel="noopener">ZoomInfo pricing</a></div></td>
           <td data-label="Published price">Starting at $3,000 per year.</td>
           <td data-label="Credits or limits">Unlimited seats are included. The page does not print a per-seat rate. It describes paying once per record for 12 months, or an unmetered option, and it does not print a credit total.</td>
           <td data-label="Status"><span class="status-pill status-verified">Verified</span></td>
@@ -273,7 +273,7 @@ body = """
         <tr>
           <td data-label="Package"><strong>Enterprise</strong><div class="source-inline">Verified source: <a href="https://www.zoominfo.com/pricing" target="_blank" rel="noopener">ZoomInfo pricing</a></div></td>
           <td data-label="Published price">Not published. Talk to sales.</td>
-          <td data-label="Credits or limits">Everything in Teams, plus the extras on the card. Unlimited seats are included. No dollar price is printed.</td>
+          <td data-label="Credits or limits">Everything in Starter, plus the extras on the card. Unlimited seats are included. No dollar price is printed.</td>
           <td data-label="Status"><span class="status-pill status-verified">Price not published</span></td>
         </tr>
       </tbody>
@@ -464,7 +464,9 @@ function renderZoomInfo() {
     : (daysLeft === 0 ? 'today' : (Math.abs(daysLeft) + ' day' + (Math.abs(daysLeft) === 1 ? '' : 's') + ' ago'));
   document.getElementById('zi-deadline').textContent = ziFormatLong(deadline);
   var versionNote = version === '2024'
-    ? ' This 60-day count is the March 6, 2024 Extension Date. Change the slider if your order form prints a different window.'
+    ? (notice === 60
+      ? ' This 60-day count is the March 6, 2024 Extension Date. Change the slider if your order form prints a different window.'
+      : ' This ' + notice + '-day count is the window you entered. The March 6, 2024 Extension Date is 60 days. Change the slider if your order form prints a different window.')
     : ' The May 1, 2025 terms do not state a window. This date uses the ' + notice + ' days you entered.';
   document.getElementById('zi-deadline-note').textContent = 'Based on a contract ending ' + ziFormatLong(end) + ' and ' + notice + ' days of written notice (' + when + '). Send notice on or before this date.' + versionNote;
 
@@ -555,6 +557,7 @@ function renderZoomInfo() {
       baseLabel: 'Order-form annual fee',
       hiddenLabel: version === '2024' ? '10% uplift plus the discount added back' : 'Uplift you entered',
       bestHtml: '<strong>Negotiated renewal:</strong> ' + ziMoney(calc.negotiatedTotal) + ' over ' + termLabel + '.',
+      perLabel: calc.extensionYears === 1 ? '/ year' : ('/ ' + calc.extensionYears + ' years'),
       ctaHref: 'https://www.zoominfo.com/pricing',
       ctaLabel: 'View ZoomInfo pricing',
       ctaVendor: 'zoominfo'
@@ -603,7 +606,7 @@ faqs = [
     ),
     (
         "How much does ZoomInfo cost in 2026, and what is the seat minimum?",
-        "Teams starts at $3,000 per year. Enterprise is talk to sales, and that price is not published. The pricing page does not print a per-seat rate. Unlimited seats are included on both packages.",
+        "Starter starts at $3,000 per year. Enterprise is talk to sales, and that price is not published. The pricing page does not print a per-seat rate. Unlimited seats are included on both packages.",
     ),
     (
         "Is Close CRM a lower-cost replacement for ZoomInfo?",

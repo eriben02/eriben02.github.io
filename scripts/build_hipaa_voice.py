@@ -259,7 +259,7 @@ def build():
     for old, new in (
         ('class="wb-vbar-container"', 'class="wb-vbar-container wb-vbar-separate"'),
         ('id="shell-product">Year-1 total<', 'id="shell-product">Published seat list prices<'),
-        ('id="shell-big">$0</span> <span class="wb-per-year">/ year</span>', 'id="shell-big">Not a ranking</span> <span class="wb-per-year"></span>'),
+        ('id="shell-big">$0</span> <span class="wb-per-year" id="shell-per">/ year</span>', 'id="shell-big">Not a ranking</span> <span class="wb-per-year" id="shell-per"></span>'),
         ('id="shell-quote">True Year-1 cost<', 'id="shell-quote">Published seat list prices, not a full cost<'),
         ('id="shell-sub">Matches advertised price ($0 hidden fees).</p>', 'id="shell-sub">Missing prices stay unknown.</p>'),
         ('id="shell-title-base">Sticker Price<', 'id="shell-title-base">Zoom Pro<'),

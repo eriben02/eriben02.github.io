@@ -206,6 +206,10 @@ function helpdeskMath(engine) {
   const nZd = engine.calc(zd, 10, 1500, "annual");
   check(nIc.year1Total === 20100, "Intercom normal should be $20,100, got " + nIc.year1Total);
   check(nFd.year1Total === 10855, "Freshdesk normal should be $10,855, got " + nFd.year1Total);
+  check(nFd.year2Total === 11100, "Freshdesk Year 2 should not reuse the one-time 500 free sessions, got " + nFd.year2Total);
+  const oneFd = engine.calc(fd, 1, 100, "annual");
+  check(oneFd.year1Total === 571, "Freshdesk 1 seat and 100 AI/mo Year 1 should be $571, got " + oneFd.year1Total);
+  check(oneFd.year2Total === 816, "Freshdesk 1 seat and 100 AI/mo Year 2 should be $816, got " + oneFd.year2Total);
   check(nZd.year1Total === 32700, "Zendesk normal should be $32,700, got " + nZd.year1Total);
   check(nIc.annualSeatsCost + nIc.aiAnnual + nIc.onboarding === nIc.year1Total, "Intercom base + hidden identity");
   check(nFd.hiddenFees === nFd.aiAnnual && nZd.hiddenFees === nZd.aiAnnual, "Freshdesk and Zendesk hidden cost is the AI meter at this volume");
@@ -1074,11 +1078,116 @@ function apolloYear() {
   const ziSmall = box.fn(Object.assign({}, base, { seats: 1 }));
   check(ziSmall.ziSeats === 1 && ziSmall.ziYear === 1649500, "zoominfo per-seat quote uses the seats you set");
   const teams = box.fn(Object.assign({}, base, { ziPlatform: 3000, ziSeat: "" }));
-  check(teams.ziYear === 300000 && teams.ziSeat === null, "blank seat uses the Teams starting price");
+  check(teams.ziYear === 300000 && teams.ziSeat === null, "blank seat uses the Starter starting price");
   const monthly = box.fn(Object.assign({}, base, { billing: "monthly" }));
   check(monthly.apolloYear === 594000 && monthly.snYear === 719940, "monthly rates are not the annual rates");
   const free = box.fn(Object.assign({}, base, { plan: "free", emails: 0, phones: 0 }));
   check(free.apolloYear === 0 && free.included === 4500, "free is a published zero");
+}
+
+function factCheckFixes() {
+  const ds = runPage("pricing/docusign-envelope-allowance-and-api-overage-calculator/index.html", "runPageCalc", [
+    { "p-slider": 120, "p-select": "5_users" },
+    { "p-slider": 120, "p-select": "2_users" }
+  ]);
+  check(ds[0] && ds[0].indexOf("$7,852") !== -1, "DocuSign Business Pro default should use $5.80 and total $7,852, got " + ds[0]);
+  check(ds[0] && ds[0].indexOf("$5,784") === -1, "DocuSign Business Pro should not use the Standard $3.60 rate");
+  check(ds[0] && ds[0].indexOf("PandaDoc") !== -1 && ds[0].indexOf("$2,940") !== -1, "5 senders lowest valid option should be PandaDoc Business at $2,940");
+  check(ds[1] && ds[1].indexOf("$1,176") !== -1, "2 senders lowest should be PandaDoc Business at $1,176, got " + ds[1]);
+  check(ds[1] && ds[1].indexOf("Jotform Sign (Gold, 1 user) at $1,188") === -1, "2 senders should not call 1-user Jotform Gold the lowest");
+
+  const close = runPage("compare/close-crm-vs-hubspot-sales-hub-5-to-20-reps/index.html", "runPageCalc", [
+    { "p-slider": 5, "p-select": "growth" },
+    { "p-slider": 8, "p-select": "growth" },
+    { "p-slider": 20, "p-select": "growth" }
+  ], "ch-summary");
+  check(close[0] && close[0].indexOf("Pipedrive") !== -1 && close[0].indexOf("$3,540") !== -1, "5 Growth reps lowest should be Pipedrive $3,540, got " + close[0]);
+  check(close[1] && close[1].indexOf("Pipedrive") !== -1 && close[1].indexOf("$5,664") !== -1, "8 Growth reps lowest should be Pipedrive $5,664, got " + close[1]);
+  check(close[2] && close[2].indexOf("Pipedrive") !== -1 && close[2].indexOf("$14,160") !== -1, "20 Growth reps lowest should be Pipedrive $14,160, got " + close[2]);
+
+  const tfHtml = read("compare/typeform-vs-jotform-response-limit-and-hipaa-cost/index.html");
+  check(tfHtml.indexOf("unknownPrice") !== -1, "Typeform HIPAA page should mark unpublished Enterprise prices");
+  (function () {
+    const scripts = tfHtml.match(/<script>([\s\S]*?)<\/script>/g) || [];
+    const body = scripts.map(function (s) { return s.replace(/<\/?script>/g, ""); }).find(function (s) {
+      return s.indexOf("function runPageCalc") !== -1;
+    });
+    const values = { "p-slider": 2500, "p-select": "hipaa" };
+    const els = {};
+    function makeHipaaEl(id) {
+      return {
+        id: id,
+        value: values[id] != null ? String(values[id]) : "",
+        textContent: "",
+        innerHTML: "",
+        style: {},
+        addEventListener: function () {},
+        setAttribute: function () {},
+        getAttribute: function () { return ""; },
+        querySelector: function () { return null; },
+        querySelectorAll: function () { return []; },
+        classList: { add: function () {}, remove: function () {}, toggle: function () {}, contains: function () { return false; } }
+      };
+    }
+    const h1 = makeHipaaEl("h1");
+    h1.textContent = "Is Typeform HIPAA compliant?";
+    const document = {
+      getElementById: function (id) {
+        if (!els[id]) els[id] = makeHipaaEl(id);
+        if (values[id] != null) els[id].value = String(values[id]);
+        return els[id];
+      },
+      querySelector: function (sel) { return sel === "h1" ? h1 : null; },
+      querySelectorAll: function () { return []; },
+      addEventListener: function () {},
+      body: makeHipaaEl("body")
+    };
+    const sandbox = { document: document, window: {}, console: console, Date: Date, Math: Math, Number: Number, parseInt: parseInt, parseFloat: parseFloat, isNaN: isNaN };
+    sandbox.window = sandbox;
+    vm.createContext(sandbox);
+    vm.runInContext(body, sandbox);
+    sandbox.runPageCalc();
+    const big = els["shell-big"] ? els["shell-big"].textContent : "";
+    const sub = els["shell-sub"] ? els["shell-sub"].textContent : "";
+    const product = els["shell-product"] ? els["shell-product"].textContent : "";
+    check(product.indexOf("Typeform Enterprise") !== -1, "HIPAA workbench should name Typeform Enterprise, got " + product);
+    check(big === "unknown", "HIPAA Typeform Enterprise must render as unknown, got " + big);
+    check(sub.indexOf("$0") === -1 && sub.toLowerCase().indexOf("unknown") !== -1, "HIPAA Typeform Enterprise must not claim $0 hidden fees, got " + sub);
+  })();
+
+  const hipaa = runPage("compliance/hipaa-baa-and-soc2-pricing-tiers/index.html", "updateSocCalc", [
+    { "soc-emp": 25, "soc-fw": 1.45, "soc-disc": 35 },
+    { "soc-emp": 100, "soc-fw": 1.45, "soc-disc": 35 }
+  ]);
+  check(hipaa[0] && hipaa[0].indexOf("$0 / year") === -1 && hipaa[0].indexOf("not published") !== -1, "25 employees should not show Vanta as $0, got " + hipaa[0]);
+  check(hipaa[1] && hipaa[1].indexOf("$0 / year") === -1 && hipaa[1].indexOf("not published") !== -1, "100 employees should not show Vanta as $0, got " + hipaa[1]);
+  const hipaaHtml = read("compliance/hipaa-baa-and-soc2-pricing-tiers/index.html");
+  check(hipaaHtml.indexOf("1 to 50 FTE") !== -1, "HIPAA page should describe Drata Foundation as 1 to 50 FTE");
+  check(hipaaHtml.indexOf("Drata Foundation at $15,000 for 12 months at 1 to 20 employees") === -1, "HIPAA page should not keep the old Drata 1 to 20 band");
+
+  const stripe = read("exit/stripe-shopify-paddle-frozen-funds-alternatives/index.html");
+  check(stripe.indexOf('id="gm-cap" min="0" max="30" step="1" value="15"') !== -1, "gm-cap should start at 15 with a step that can land on 15");
+
+  const zi = read("exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/index.html");
+  check(zi.indexOf("Starter") !== -1 && zi.indexOf(">Teams<") === -1, "ZoomInfo renewal page should say Starter");
+  check(zi.indexOf("This 60-day count is the March 6, 2024 Extension Date") !== -1, "default notice copy can still name the 60-day Extension Date");
+  check(zi.indexOf("notice === 60") !== -1, "notice copy should follow the slider");
+  check(zi.indexOf("perLabel") !== -1, "ZoomInfo headline unit should follow the term length");
+
+  const apollo = read("pricing/apollo-vs-zoominfo-vs-sales-navigator-year-1-cost/index.html");
+  check(apollo.indexOf("Starter starts at $3,000") !== -1, "Apollo page should say Starter");
+  check(apollo.indexOf("ZoomInfo estimate") === -1 && apollo.indexOf("labeled ZoomInfo estimate") === -1, "Apollo page should drop ZoomInfo estimate labels");
+  const home = read("index.html");
+  check(home.indexOf("labeled ZoomInfo estimate") === -1, "homepage card should drop the labeled ZoomInfo estimate wording");
+
+  const llms = fs.readFileSync(path.join(root, "llms.txt"), "utf8");
+  const llmsFull = fs.readFileSync(path.join(root, "llms-full.txt"), "utf8");
+  check(llms.indexOf("/pricing/chargeflow-vs-stripe-smart-disputes-year-1-cost/") !== -1, "llms.txt should list Chargeflow vs Stripe Smart Disputes");
+  check(llms.indexOf("/pricing/hubspot-payments-vs-stripe-platform-fee-year-1-cost/") !== -1, "llms.txt should list HubSpot payments vs Stripe");
+  check(llmsFull.indexOf("/pricing/chargeflow-vs-stripe-smart-disputes-year-1-cost/") !== -1, "llms-full.txt should list Chargeflow vs Stripe Smart Disputes");
+  check(llmsFull.indexOf("/pricing/hubspot-payments-vs-stripe-platform-fee-year-1-cost/") !== -1, "llms-full.txt should list HubSpot payments vs Stripe");
+  check(llms.indexOf("1 to 50 FTE") !== -1 && llmsFull.indexOf("1 to 50 FTE") !== -1, "llms files should describe Drata Foundation as 1 to 50 FTE");
+  check(llms.indexOf("Starter packages start at") !== -1, "llms.txt should rename ZoomInfo Teams to Starter");
 }
 
 function jotformWixTypeform() {
@@ -1125,6 +1234,7 @@ function main() {
   apolloYear();
   jotformWixTypeform();
   jotformTeamYear1();
+  factCheckFixes();
   cloudflareBeacon();
   if (errors.length) {
     console.error(errors.join("\n"));

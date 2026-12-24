@@ -150,6 +150,11 @@ PAGES = [
           {name: 'Pipedrive CRM (__PD_PREMIUM_LABEL__)', plan: '$__PD_PREMIUM_ANNUAL__/seat/mo annual', base: '$' + pipeYr.toLocaleString('en-US') + '/yr', hidden: '$0 onboarding (add-ons extra)', total: '$' + pipeYr.toLocaleString('en-US') + '/yr', url: 'https://www.pipedrive.com/en/pricing', cta: 'View Pipedrive pricing', vendor: 'pipedrive-crm', status: 'Verified', src: 'https://www.pipedrive.com/en/pricing'},
           {name: 'HubSpot Sales Hub Professional', plan: '$90/seat/mo annual', base: '$' + hsSeatsYr.toLocaleString('en-US') + '/yr', hidden: '+$1,500 mandatory onboarding fee', total: '$' + hsYr.toLocaleString('en-US') + '/yr', url: 'https://www.hubspot.com/pricing/sales', cta: 'View HubSpot pricing', vendor: 'hubspot-sales-pro', status: 'Last verified 25 Oct 2026', src: 'https://www.hubspot.com/pricing/sales'}
         ];
+        var lowestRow = rows.slice().sort(function (a, b) {
+          var na = Number(String(a.total).replace(/[^0-9.]/g, '')) || 0;
+          var nb = Number(String(b.total).replace(/[^0-9.]/g, '')) || 0;
+          return na - nb;
+        })[0];
         """,
         "faqs": [
             ("Does Close CRM charge an onboarding or implementation fee?", "No. Close CRM charges no mandatory onboarding on Essentials ($35/seat/mo annual), Growth ($99/seat/mo annual), or Scale ($139/seat/mo annual). Calling is extra: about $0.02 a minute and about $1 a number. Call Assistant is $50 a month plus $0.02 a minute."),
@@ -255,19 +260,25 @@ function calcStripeDisputes(mrr, txCount, disputePct) {
         const dsIncluded = users * 100;
         const dsOverageCount = Math.max(0, envYr - dsIncluded);
         const dsBaseYr = users * 40 * 12;
-        const dsLowYr = Math.round(dsOverageCount * 3.60);
+        const dsLowYr = Math.round(dsOverageCount * 5.80);
         const dsHighYr = Math.round(dsOverageCount * 7.80);
         const dsHiddenYr = dsLowYr;
         const dsYr = dsBaseYr + dsLowYr;
         const dsRange = dsOverageCount > 0 ? ('$' + (dsBaseYr + dsLowYr).toLocaleString('en-US') + ' to $' + (dsBaseYr + dsHighYr).toLocaleString('en-US') + '/yr') : ('$' + dsBaseYr.toLocaleString('en-US') + '/yr');
         const jfYr = 99 * 12;
         const pdYr = users * 49 * 12;
-        const saved = Math.max(0, dsYr - jfYr);
         const rows = [
           {name: 'Jotform Sign (Gold, 1 user)', plan: '$99/mo flat annual, single user', base: '$' + jfYr.toLocaleString('en-US') + '/yr', hidden: 'Gold is one user. It is not ' + users + ' senders.', total: '$' + jfYr.toLocaleString('en-US') + '/yr', url: '/go/jotform', cta: 'View Jotform HIPAA pricing', vendor: 'jotform-hipaa', status: 'Verified', src: 'https://www.jotform.com/hipaa/pricing/'},
           {name: 'PandaDoc (Business)', plan: '$49/seat/mo annual (' + users + ' seats)', base: '$' + pdYr.toLocaleString('en-US') + '/yr', hidden: '$0 envelope cap on manual sends', total: '$' + pdYr.toLocaleString('en-US') + '/yr', url: 'https://www.pandadoc.com/pricing/', cta: 'View PandaDoc pricing', vendor: 'pandadoc', status: 'Verified', src: 'https://www.pandadoc.com/pricing/'},
-          {name: 'DocuSign (Business Pro)', plan: '$40/user/mo annual (' + users + ' users)', base: '$' + dsBaseYr.toLocaleString('en-US') + '/yr', hidden: dsOverageCount > 0 ? (dsOverageCount + ' extra envelopes at $3.60 to $7.80 ($' + dsLowYr.toLocaleString('en-US') + ' to $' + dsHighYr.toLocaleString('en-US') + ')') : 'Within the ' + dsIncluded + ' envelope allowance', total: dsRange, url: 'https://www.docusign.com/products-and-pricing', cta: 'View DocuSign pricing', vendor: 'docusign', status: 'Verified', src: 'https://www.docusign.com/products-and-pricing'}
+          {name: 'DocuSign (Business Pro)', plan: '$40/user/mo annual (' + users + ' users)', base: '$' + dsBaseYr.toLocaleString('en-US') + '/yr', hidden: dsOverageCount > 0 ? (dsOverageCount + ' extra envelopes at $5.80 to $7.80 ($' + dsLowYr.toLocaleString('en-US') + ' to $' + dsHighYr.toLocaleString('en-US') + ')') : 'Within the ' + dsIncluded + ' envelope allowance', total: dsRange, url: 'https://www.docusign.com/products-and-pricing', cta: 'View DocuSign pricing', vendor: 'docusign', status: 'Verified', src: 'https://www.docusign.com/products-and-pricing'}
         ];
+        const validLowest = [];
+        if (users === 1) validLowest.push({row: rows[0], n: jfYr});
+        validLowest.push({row: rows[1], n: pdYr});
+        validLowest.push({row: rows[2], n: dsYr});
+        validLowest.sort(function (a, b) { return a.n - b.n; });
+        var lowestRow = validLowest[0].row;
+        const saved = Math.max(0, dsYr - validLowest[0].n);
         """,
         "faqs": [
             ("How many envelopes are included in DocuSign Standard and Business Pro in 2026?", "Both DocuSign Standard ($25/user/mo annual) and Business Pro ($40/user/mo annual) include an annual allowance of 100 sent envelopes per user per year (about 8 envelopes per month)."),
@@ -596,13 +607,14 @@ def build_all():
 function runPageCalc() {{
   var customSummaryHtml;
   {p["js_logic"].replace("__PD_PREMIUM_ANNUAL__", PD_PREMIUM_ANNUAL).replace("__PD_PREMIUM_LABEL__", PD_PREMIUM_LABEL)}
+  var lowestPick = (typeof lowestRow !== 'undefined' && lowestRow) ? lowestRow : rows[0];
   document.getElementById('{p["summary_id"]}').innerHTML = (typeof customSummaryHtml === 'string' && customSummaryHtml) ? customSummaryHtml : `
     <div class="summary-card result-card card-lowest">
       <div class="summary-label">Lowest modeled cost</div>
-      <div class="summary-metric">${{rows[0].total}}</div>
-      <div class="summary-scenario"><strong>${{rows[0].name}}</strong> &middot; Based on ${{document.getElementById('p-slider-val').textContent}}</div>
+      <div class="summary-metric">${{lowestPick.total}}</div>
+      <div class="summary-scenario"><strong>${{lowestPick.name}}</strong> &middot; Based on ${{document.getElementById('p-slider-val').textContent}}</div>
       <div class="summary-actions">
-        <a href="{p["winner_url"]}" target="_blank" rel="noopener" class="btn-cta" data-track="vendor-cta" data-vendor="{p["winner_vendor"]}" data-cta-location="subpage-summary">{p["winner_cta"]} &rarr;</a>
+        <a href="${{lowestPick.url}}" target="_blank" rel="noopener" class="btn-cta" data-track="vendor-cta" data-vendor="${{lowestPick.vendor}}" data-cta-location="subpage-summary">${{lowestPick.cta}} &rarr;</a>
       </div>
     </div>
   `;
@@ -647,6 +659,7 @@ function runPageCalc() {{
         focus = r;
       }}
     }});
+    var unknownFocus = !/\\$[0-9]/.test(String(focus.total || '')) && /unknown|not published|custom/i.test(String(focus.total || '') + ' ' + String(focus.plan || ''));
     var sticker = firstMoney(focus.base);
     var total = firstMoney(focus.total);
     var hidden = Math.max(Math.max(0, total - sticker), firstMoney(focus.hidden));
@@ -660,13 +673,16 @@ function runPageCalc() {{
         sticker: sticker,
         hidden: hidden,
         total: shown,
+        unknownPrice: unknownFocus,
+        unknownLabel: 'unknown',
+        unknownNote: String(focus.name || 'This plan') + ' price is unknown.',
         baseLabel: String(focus.plan || ''),
         hiddenLabel: String(focus.hidden || '').replace(/<[^>]+>/g, ''),
         mathHtml: math,
-        bestHtml: '<strong>Lowest Year-1 cost:</strong> ' + rows[0].name + ' at ' + rows[0].total + '.',
-        ctaHref: rows[0].url,
-        ctaLabel: rows[0].cta,
-        ctaVendor: rows[0].vendor
+        bestHtml: '<strong>Lowest Year-1 cost:</strong> ' + lowestPick.name + ' at ' + lowestPick.total + '.',
+        ctaHref: lowestPick.url,
+        ctaLabel: lowestPick.cta,
+        ctaVendor: lowestPick.vendor
       }});
     }}
   }})();

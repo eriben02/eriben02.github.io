@@ -317,7 +317,7 @@ function calcToolYear1(t, seats, aiVol, mode) {{
     monthlySoftware = flatAnnual / 12;
     calcSteps.push({{
       key: 'base_plan',
-      label: 'AWS Marketplace 12-month list (1 to 20 employees)',
+      label: t.id === 'drata-soc2' ? 'AWS Marketplace 12-month list (1 to 50 FTE)' : 'AWS Marketplace 12-month list (1 to 20 employees)',
       formula: t.aws_list_note || 'Vendor site price is not published',
       amount: flatAnnual
     }});
@@ -374,6 +374,8 @@ function calcToolYear1(t, seats, aiVol, mode) {{
     aiAnnual = packs * 49;
     aiNote = `500 1x free sessions, then $49/100 sessions (${{packs}} packs/yr)`;
     aiFormula = `ceil(max(0, ${{aiVol.toLocaleString()}}×12 - 500 free) / 100) = ${{packs}} packs × $49`;
+    var year2Packs = Math.ceil(annualSessions / 100);
+    var aiAnnualYear2 = year2Packs * 49;
   }} else {{
     const aiMonthly = (t.ai_per_resolution_usd || 0) * aiVol;
     aiAnnual = Math.round(aiMonthly * 12);
@@ -397,7 +399,8 @@ function calcToolYear1(t, seats, aiVol, mode) {{
     amount: aiAnnual
   }});
   const year1Total = annualSeatsCost + onboarding + aiAnnual;
-  const year2Total = annualSeatsCost + aiAnnual;
+  const year2Ai = (typeof aiAnnualYear2 === 'number') ? aiAnnualYear2 : aiAnnual;
+  const year2Total = annualSeatsCost + year2Ai;
   const hiddenFees = onboarding + aiAnnual + seatPaddingAnnual;
   return {{
     tool: t,
