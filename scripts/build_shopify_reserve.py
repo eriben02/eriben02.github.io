@@ -140,7 +140,12 @@ BODY = r"""
       An NDRP-inclusive chargeback rate of 1.5% or higher over the last 90 days can auto-enroll the store. Enrollment applies a 10% reserve and resolves disputes automatically: the order is reimbursed, a fee is charged, and you cannot submit evidence. If the 90-day rate is still above 1% after that reserve expires, Shopify says further reserves or payout holds may follow. The reserve's length is in the email, not in a published 90-day rule.
     </div>
   </div>
-  <p>Network lines, cited from Shopify's monitoring guide and Visa's VAMP fact sheet: Visa's excessive merchant ratio is 1.5% with at least 1,500 combined fraud reports and disputes outside CEMEA (2.2%, 150 events, and $75,000 in CEMEA). Shopify's table also lists a non-compliant column at 0.5% and a count of 5. Mastercard ECM is 100 to 299 chargebacks and a 1.5% to 2.99% ratio. HECM is 300 or more and 3% or higher. One test without the other does not place you in ECM. A count of disputes on all cards is not the same as Visa-only or Mastercard-only volume, so this page flags the ratio and tells you the count test is separate.</p>
+  <ul class="key-list">
+    <li>Network lines, cited from Shopify's monitoring guide and Visa's VAMP fact sheet: Visa's excessive merchant ratio is 1.5% with at least 1,500 combined fraud reports and disputes outside CEMEA (2.2%, 150 events, and $75,000 in CEMEA).</li>
+    <li>Shopify's table also lists a non-compliant column at 0.5% and a count of 5.</li>
+    <li>Mastercard ECM is 100 to 299 chargebacks and a 1.5% to 2.99% ratio. HECM is 300 or more and 3% or higher. One test without the other does not place you in ECM.</li>
+    <li>A count of disputes on all cards is not the same as Visa-only or Mastercard-only volume, so this page flags the ratio and tells you the count test is separate.</li>
+  </ul>
   <p>Sources: <a href="https://www.shopify.com/pricing" target="_blank" rel="noopener">Shopify pricing</a>, <a href="https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process" target="_blank" rel="noopener">Shopify chargeback fees</a>, <a href="https://help.shopify.com/en/manual/payments/chargebacks/network-dispute-resolution-programs" target="_blank" rel="noopener">Shopify NDRP</a>, <a href="https://help.shopify.com/en/manual/payments/shopify-payments/payouts/reserves" target="_blank" rel="noopener">Shopify reserves</a>, <a href="https://help.shopify.com/en/manual/payments/chargebacks/monitoring-programs" target="_blank" rel="noopener">Shopify network monitoring</a>, <a href="https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf" target="_blank" rel="noopener">Visa VAMP fact sheet</a>.</p>
 </section>
 
