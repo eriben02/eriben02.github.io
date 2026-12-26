@@ -96,9 +96,27 @@ CONTROLS = r"""
 REST = r"""
 <section>
   <h2>How the year is priced</h2>
-  <p>Apollo&rsquo;s year is the seat price times billed seats times 12, plus shortfall credits times an add-on price you type. An email is 1 credit, and never more than 1 credit per contact. A phone number is 8 credits. Credits are pooled, granted at the start of the billing cycle, and they do not roll over. A monthly plan checks each month on its own. An annual plan uses the year&rsquo;s upfront pool. Annual credits per seat are 900 on Free, 30,000 on Basic, and 48,000 on Professional. Monthly credits per seat are 75, 2,500, and 4,000. Organization is Custom, so its price and credit pool are not published. Every priced seat is on the same plan. Add-on credits renew until the slider is set back to zero. Apollo does not publish an add-on credit price, so a blank field stays unknown. An annual invoice cannot move to monthly mid-cycle. A downgrade is immediate and does not refund unused time. Cancellation takes effect at the end of the term. SSO is the Custom plan, which is a quote. Advanced Dialer is not in the total. This page does not price dialer minutes. Seat prices exclude tax. Basic and Professional list a 14-day trial. Checked 30 Nov 2026.</p>
-  <p>Sales Navigator uses the published yearly price, or 12 times the monthly price. LinkedIn sells up to five Advanced licenses online. The plan includes 50 InMail messages a month.</p>
-  <p>The ZoomInfo year is the package price. A per-seat amount is added only when you type one, times the seats you set. A blank seat field stays unknown and is not treated as $0. A Vendr median of $33,500 a year is a separate figure and is not this estimate. Luca Barberis published an independent ZoomInfo pricing breakdown. <span class="src-cluster"><a class="src-link" href="https://lucabarberis.com/resources/software-reviews/zoominfo-pricing/" target="_blank" rel="noopener noreferrer">Luca Barberis ZoomInfo pricing</a> <span class="src-date">Accessed 26 Dec 2026.</span></span> Renewal notice rules are on the <a href="../../exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/">ZoomInfo renewal notice page</a>. The May 1, 2025 terms say the agreement is not cancellable.</p>
+  <ul class="key-list">
+    <li>Apollo Year 1 is billed seats times the seat price times 12, plus shortfall credits times the add-on price you type. An email is 1 credit, and never more than 1 credit per contact. A phone number is 8 credits.</li>
+    <li>Credits are pooled and do not roll over. Annual credits per seat are 900 on Free, 30,000 on Basic, and 48,000 on Professional. Monthly credits per seat are 75, 2,500, and 4,000.</li>
+    <li>Organization is Custom, so its price and credit pool are not published. Apollo does not publish an add-on credit price, so a blank add-on field stays unknown. Advanced Dialer is not in the total. Seat prices exclude tax.</li>
+    <li>Sales Navigator uses the published yearly price, or 12 times the monthly price. LinkedIn sells up to five Advanced licenses online. The plan includes 50 InMail messages a month.</li>
+    <li>The ZoomInfo year is the package price. A typed per-seat fee is added times the seats you set. A blank seat field stays unknown. A Vendr median of $33,500 a year is a separate figure and is not this estimate. <span class="src-cluster"><a class="src-link" href="https://lucabarberis.com/resources/software-reviews/zoominfo-pricing/" target="_blank" rel="noopener noreferrer">Luca Barberis ZoomInfo pricing</a> <span class="src-date">Accessed 26 Dec 2026.</span></span></li>
+    <li>Renewal notice rules are on the <a href="../../exit/zoominfo-60-day-auto-renewal-notice-and-cancellation/">ZoomInfo renewal notice page</a>. The May 1, 2025 terms say the agreement is not cancellable.</li>
+  </ul>
+  <details class="full-table-disclosure below-disclosure">
+    <summary class="full-table-summary">
+      <span class="below-disclosure-title">Plan and contract notes</span>
+      <span class="full-table-toggle-pill" aria-hidden="true">&darr;</span>
+    </summary>
+    <div class="full-table-body">
+      <ul class="key-list">
+        <li>A monthly Apollo plan checks credits each month. An annual plan uses the year&rsquo;s upfront pool. Every priced seat is on the same plan.</li>
+        <li>An annual invoice cannot move to monthly mid-cycle. A downgrade is immediate and does not refund unused time. Cancellation takes effect at the end of the term.</li>
+        <li>SSO is the Custom plan, which is a quote. Basic and Professional list a 14-day trial. This page does not price dialer minutes.</li>
+      </ul>
+    </div>
+  </details>
 </section>
 <section>
   <h2>Year-1 cost</h2>
@@ -302,6 +320,21 @@ function apCount(value) {
   return Math.round(value).toLocaleString("en-US");
 }
 
+function fitBarAmounts() {
+  ["shell-amt-base", "shell-amt-seats", "shell-amt-hidden"].forEach(function (id) {
+    var el = document.getElementById(id);
+    var block = el.parentElement;
+    el.style.fontSize = "";
+    var size = parseFloat(window.getComputedStyle(el).fontSize);
+    var guard = 0;
+    while (el.scrollWidth > block.clientWidth - 4 && size > 8 && guard < 24) {
+      size -= 0.5;
+      el.style.fontSize = size + "px";
+      guard += 1;
+    }
+  });
+}
+
 function renderApolloYear() {
   var result = calcApolloYear({
     seats: document.getElementById("ap-seats").value,
@@ -330,6 +363,7 @@ function renderApolloYear() {
   setBar("shell-row-base", "shell-amt-base", result.apolloYear);
   setBar("shell-row-seats", "shell-amt-seats", result.snYear);
   setBar("shell-row-hidden", "shell-amt-hidden", result.ziYear);
+  fitBarAmounts();
   var best = document.getElementById("shell-best");
   if (result.apolloYear === null || result.snYear === null) {
     best.textContent = "";
@@ -373,6 +407,7 @@ function renderApolloYear() {
   el.addEventListener("change", renderApolloYear);
 });
 renderApolloYear();
+window.addEventListener("resize", renderApolloYear);
 </script>
 """
 
