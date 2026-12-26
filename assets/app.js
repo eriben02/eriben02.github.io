@@ -305,3 +305,37 @@ if (typeof window !== "undefined") window.quotePayProfile = quotePayProfile;
     observer.observe(document.body, { childList: true, subtree: true });
   }
 })();
+
+(function () {
+  function fitBarAmounts() {
+    var amounts = document.querySelectorAll(".wb-block-amount");
+    for (var i = 0; i < amounts.length; i++) {
+      var el = amounts[i];
+      var block = el.parentElement;
+      if (!block) continue;
+      el.style.fontSize = "";
+      var size = parseFloat(window.getComputedStyle(el).fontSize);
+      var guard = 0;
+      while (el.scrollWidth > block.clientWidth - 4 && size > 8 && guard < 24) {
+        size -= 0.5;
+        el.style.fontSize = size + "px";
+        guard += 1;
+      }
+    }
+  }
+  function scheduleFit() {
+    window.requestAnimationFrame(fitBarAmounts);
+  }
+  document.addEventListener("input", scheduleFit, true);
+  document.addEventListener("change", scheduleFit, true);
+  window.addEventListener("resize", scheduleFit);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", scheduleFit);
+  } else {
+    scheduleFit();
+  }
+  if (typeof MutationObserver === "function" && document.body) {
+    var fitObserver = new MutationObserver(scheduleFit);
+    fitObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+})();

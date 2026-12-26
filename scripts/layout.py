@@ -976,7 +976,7 @@ def render_page(rel_path, title, description, canonical_path, body_html, faqs=No
   <meta name="dcterms.issued" content="{pub_date}" />
   <link rel="canonical" href="{SITE_ORIGIN}{canonical_path}" />
   <link rel="icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="{prefix}assets/styles.css?v=20261030c" />
+  <link rel="stylesheet" href="{prefix}assets/styles.css?v=20261226a" />
   <link rel="alternate" type="text/plain" href="{SITE_ORIGIN}/llms.txt" title="SaaSBill LLMs.txt Summary" />
   <script>
     window.__saasbillEvents = window.__saasbillEvents || [];
@@ -1094,7 +1094,7 @@ def render_page(rel_path, title, description, canonical_path, body_html, faqs=No
   document.addEventListener('input', handleCalcControlEvent);
   document.addEventListener('change', handleCalcControlEvent);
   </script>
-  <script src="{prefix}assets/app.js?v=20261030a"></script>
+  <script src="{prefix}assets/app.js?v=20261226a"></script>
   {CF_WEB_ANALYTICS}
 </body>
 </html>"""

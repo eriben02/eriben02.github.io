@@ -80,7 +80,11 @@ REST = r"""
 
 <section>
   <h2>Stripe Chargeback Protection</h2>
-  <p>Stripe Chargeback Protection is not listed on the US pricing page checked 11 Nov 2026. The old product page redirects to Radar, which does not mention it. Terms last updated 3 June 2019 are still online and say the fee is sent by email or shown in the Dashboard. Current availability and the current price are unknown. Check your own Dashboard. A 2019 launch price is not used here. One Stripe user wrote on 18 Oct 2025 that Stripe said the service was being discontinued and refunded the charges. That is one account, not a Stripe notice.</p>
+  <ul class="key-list">
+    <li>Stripe Chargeback Protection is not listed on the US pricing page checked 11 Nov 2026. The old product page redirects to Radar, which does not mention it.</li>
+    <li>Terms last updated 3 June 2019 are still online and say the fee is sent by email or shown in the Dashboard. Current availability and the current price are unknown. Check your own Dashboard.</li>
+    <li>A 2019 launch price is not used here. One Stripe user wrote on 18 Oct 2025 that Stripe said the service was being discontinued and refunded the charges. That is one account, not a Stripe notice.</li>
+  </ul>
 </section>
 
 <section>
