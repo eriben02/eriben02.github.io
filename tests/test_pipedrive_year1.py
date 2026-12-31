@@ -141,6 +141,22 @@ class TestPipedriveYear1Pages(unittest.TestCase):
         self.assertIn("$6,900", hs)
         self.assertIn("Lowest Year-1 cost:</strong> Pipedrive Growth", hs)
 
+    def test_pipedrive_page_has_a_followed_onfolio_further_reading_link(self):
+        html = read(PD_REL)
+        root = os.path.join(ROOT, PD_REL)
+        with open(root, encoding="utf-8") as handle:
+            self.assertEqual(html, handle.read())
+        href = "https://onfolio.com/reviewed/pipedrive-vs-hubspot/"
+        self.assertIn(href, html)
+        tag = re.search(r'<a\b[^>]*href="%s"[^>]*>' % re.escape(href), html)
+        self.assertIsNotNone(tag)
+        rel = re.search(r'\brel="([^"]*)"', tag.group(0))
+        rel_tokens = rel.group(1).split() if rel else []
+        for banned in ("nofollow", "sponsored", "ugc"):
+            self.assertNotIn(banned, rel_tokens)
+        self.assertIn("Onfolio's Pipedrive vs HubSpot comparison", html)
+        self.assertNotIn(href, read(HS_REL))
+
 
 if __name__ == "__main__":
     unittest.main()

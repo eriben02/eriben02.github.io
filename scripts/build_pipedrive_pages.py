@@ -254,7 +254,7 @@ SHARED_TAIL = """
   </details>
   <p class="summary-interpretation"><a href="{sibling}" data-track="internal-audit">{sibling_label} &rarr;</a></p>
   <p class="summary-interpretation"><a href="{salesforce}" data-track="internal-audit">Pipedrive vs Salesforce Year-1 cost &rarr;</a></p>
-</section>
+{extra}</section>
 """
 
 
@@ -446,7 +446,14 @@ def table_section(rows, fine):
 """ % (rows, fine)
 
 
-def tail(pricing, hs, sibling, sibling_label, salesforce):
+PD_FURTHER_READING = (
+    '  <p class="summary-interpretation">Readers comparing features alongside Year-1 cost can check '
+    '<a href="https://onfolio.com/reviewed/pipedrive-vs-hubspot/" target="_blank" rel="noopener">'
+    "Onfolio's Pipedrive vs HubSpot comparison</a>.</p>\n"
+)
+
+
+def tail(pricing, hs, sibling, sibling_label, salesforce, extra=""):
     return SHARED_TAIL.format(
         pro=unit(hs["professional"]["annual"]),
         pro_on=money(hs["professional"]["onboarding"]),
@@ -460,6 +467,7 @@ def tail(pricing, hs, sibling, sibling_label, salesforce):
         sibling=sibling,
         sibling_label=sibling_label,
         salesforce=salesforce,
+        extra=extra,
     )
 
 
@@ -520,7 +528,7 @@ def build():
 </section>
 {shell_for(pd_controls(data), "/go/pipedrive", data["pipedrive"]["ctaLabel"], "pipedrive-crm", pd_run["best"], pd_run["scenario"], pd_run["cards"], "py-cards")}
 {table_section(pd_run["table"], fine)}
-{tail(pricing, hs, "../compare/pipedrive-vs-hubspot-sales-hub-year-1-cost/", "Compare Pipedrive with HubSpot Sales Hub", "../compare/pipedrive-vs-salesforce-starter-and-pro-suite-cost/")}
+{tail(pricing, hs, "../compare/pipedrive-vs-hubspot-sales-hub-year-1-cost/", "Compare Pipedrive with HubSpot Sales Hub", "../compare/pipedrive-vs-salesforce-starter-and-pro-suite-cost/", extra=PD_FURTHER_READING)}
 <script>
 {core}
 {PD_JS % PD_SLUG}
